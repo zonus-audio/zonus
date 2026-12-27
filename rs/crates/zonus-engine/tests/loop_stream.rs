@@ -5,7 +5,13 @@
 //! longer than the source's windows has long given up -- so the first block after each wrap was
 //! silent.
 
-use std::time::Duration;
+use std::cell::Cell;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use zonus_engine::runtime_clips::StreamMedia;
+use zonus_media::source::{AudioSource, ReadAhead, StreamAudioSource};
 
 use crate::devices_fixture;
 use devices_fixture::*;
@@ -13,13 +19,84 @@ use devices_fixture::*;
 /// The source's window, in frames: the clip (`LEN`) is sixteen of them.
 const WINDOW: usize = BLOCK;
 
-/// Plays `blocks` one at a time, as a device would, with time between them for the read-ahead
-/// thread; channel 0 of each. The thread looks every 20 ms, and a virtual machine's timers can be
-/// that late again.
-fn play_paced(rig: &mut LiveRig, blocks: usize) -> Vec<Vec<f32>> {
+/// The read-ahead thread, with a source of the test's own that tells when it has caught up. A fixed
+/// pause between blocks is not enough on a busy virtual machine.
+struct PacedReadAhead {
+    thread: Arc<ReadAhead>,
+    probe: Arc<StreamAudioSource>,
+    file: PathBuf,
+    asked: Cell<i64>,
+}
+
+impl Drop for PacedReadAhead {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.file);
+    }
+}
+
+impl PacedReadAhead {
+    const WINDOWS: i64 = 64;
+
+    fn start(name: &str) -> Self {
+        let wav = std::env::temp_dir().join(format!(
+            "zonus-loop-stream-probe-{name}-{}.wav",
+            std::process::id()
+        ));
+        let spec = zonus_wav::WavSpec {
+            channels: 1,
+            sample_rate: SR as u32,
+            format: zonus_wav::SampleFormat::Float32,
+        };
+        let dc = vec![1.0; Self::WINDOWS as usize * BLOCK];
+        zonus_wav::write_file(&wav, spec, None, &[&dc]).unwrap();
+        let probe = StreamAudioSource::open(&wav, BLOCK, SR).unwrap();
+        let thread = Arc::new(ReadAhead::start());
+        thread.attach(&probe);
+        PacedReadAhead {
+            thread,
+            probe,
+            file: wav,
+            asked: Cell::new(0),
+        }
+    }
+
+    fn media(&self, window_frames: usize) -> StreamMedia {
+        StreamMedia {
+            read_ahead: self.thread.clone(),
+            window_frames,
+            blocking_reads: false,
+        }
+    }
+
+    /// Returns once every source has been served after this call. A source is due again at most 20 ms
+    /// after it was served. So from the pause on, a pass of the thread serves them all: the first window
+    /// asked for may still come from a pass before it, the second comes from a full one, and the third
+    /// from the pass after that, when the full one is over.
+    fn catch_up(&self) {
+        std::thread::sleep(Duration::from_millis(25));
+        for _ in 0..3 {
+            let window = (self.asked.get() + 1) % Self::WINDOWS;
+            self.asked.set(window);
+            let at = window * BLOCK as i64;
+            self.probe.request(at);
+            let since = Instant::now();
+            while self.probe.sample(0, at) == 0.0 {
+                assert!(
+                    since.elapsed() < Duration::from_secs(30),
+                    "the read-ahead thread stands"
+                );
+                std::thread::sleep(Duration::from_millis(1));
+            }
+        }
+    }
+}
+
+/// Plays `blocks` one at a time, as a device would, with the read-ahead thread's work done between
+/// them; channel 0 of each.
+fn play_paced(rig: &mut LiveRig, reader: &PacedReadAhead, blocks: usize) -> Vec<Vec<f32>> {
     (0..blocks)
         .map(|_| {
-            std::thread::sleep(Duration::from_millis(100));
+            reader.catch_up();
             rig.play(1)
         })
         .collect()
@@ -29,12 +106,8 @@ fn play_paced(rig: &mut LiveRig, blocks: usize) -> Vec<Vec<f32>> {
 fn a_loop_over_streamed_media_comes_back_without_a_gap() {
     let (mut p, _) = project("loop-stream");
     let mut rig = live_rig(FakeFactory::default());
-    rig.handle
-        .set_stream_media(Some(zonus_engine::runtime_clips::StreamMedia {
-            read_ahead: std::sync::Arc::new(zonus_media::source::ReadAhead::start()),
-            window_frames: WINDOW,
-            blocking_reads: false,
-        }));
+    let reader = PacedReadAhead::start("one-clip");
+    rig.handle.set_stream_media(Some(reader.media(WINDOW)));
     rig.handle.rebuild(&mut p).unwrap();
     // Twelve blocks a pass: twelve windows, three times what a source keeps.
     let (start, end) = (0, 12 * BLOCK as i64);
@@ -44,7 +117,7 @@ fn a_loop_over_streamed_media_comes_back_without_a_gap() {
     t.set_position(start);
     rig.handle.prime(start, end);
     t.play();
-    let blocks = play_paced(&mut rig, 3 * 12);
+    let blocks = play_paced(&mut rig, &reader, 3 * 12);
     // Every block after the first plays the clip's 0.5 whole: no silent run at a pass's head.
     let silent: Vec<(usize, usize)> = blocks
         .iter()
@@ -98,12 +171,8 @@ fn gaps_of_two_tracks_on_one_file(name: &str, looping: bool) -> Vec<(usize, usiz
     p.ensure_master_track();
 
     let mut rig = live_rig(FakeFactory::default());
-    rig.handle
-        .set_stream_media(Some(zonus_engine::runtime_clips::StreamMedia {
-            read_ahead: std::sync::Arc::new(zonus_media::source::ReadAhead::start()),
-            window_frames: window,
-            blocking_reads: false,
-        }));
+    let reader = PacedReadAhead::start(name);
+    rig.handle.set_stream_media(Some(reader.media(window)));
     rig.handle.rebuild(&mut p).unwrap();
     let pass = 6 * SHARED_WINDOW;
     let t = rig.handle.transport().clone();
@@ -112,7 +181,7 @@ fn gaps_of_two_tracks_on_one_file(name: &str, looping: bool) -> Vec<(usize, usiz
     t.set_position(0);
     rig.handle.prime(0, BLOCK as i64);
     t.play();
-    let blocks = play_paced(&mut rig, if looping { 2 * pass } else { pass });
+    let blocks = play_paced(&mut rig, &reader, if looping { 2 * pass } else { pass });
     let _ = std::fs::remove_dir_all(&dir);
     // Both tracks sound 0.5 together; one of them alone 0.25.
     blocks
