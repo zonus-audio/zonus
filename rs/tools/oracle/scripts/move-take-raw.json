@@ -1,0 +1,12 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addTrack", "name": "Double", "as": "b"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 96000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 96000, "offset": 0, "length": 96000, "as": "cb"},
+  {"op": "addClip", "track": "$b", "name": "take-c.wav", "sourceFile": "take-c.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "cc"},
+  {"op": "setClipFadeIn", "clip": "$ca", "length": 4800, "curve": 2},
+  {"op": "clipsToComp", "clips": ["$ca", "$cb"], "as": "cg1"},
+  {"op": "clipsToComp", "clips": ["$cc"], "as": "cg2"},
+  {"op": "bindTake", "comp": "$cg1", "index": 0, "as": "k"},
+  {"op": "moveTakeToComp", "take": "$k", "comp": "$cg2", "lane": 1, "at": 12000, "as": "m"}
+] }

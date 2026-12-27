@@ -1,0 +1,149 @@
+# Clippy with warnings as errors, the tests, and cargo-deny for both Rust workspaces: rs/ (the app)
+# and devices/ (the native devices). Pull requests and main run on Linux. A run started by hand
+# picks the system, and can build its package too. The release workflow calls it for each system.
+#
+# Both build against the library repositories pinned in rs/libs.toml.
+name: CI
+# A run started by hand says what it does; the others keep GitHub's own title.
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && format('{0}{1}{2} on {3}',
+  inputs.tests && 'Tests' || '', inputs.tests && inputs.package && ' and ' || '',
+  inputs.package && 'Package' || '', inputs.system) || '' }}
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: System
+        type: choice
+        options: [ubuntu-24.04, windows-2025, macos-15]
+      tests:
+        description: Run clippy, the tests and cargo-deny
+        type: boolean
+        default: true
+      package:
+        description: Build the package
+        type: boolean
+        default: false
+
+  workflow_call:
+    inputs:
+      system:
+        type: string
+        required: true
+      tests:
+        type: boolean
+        default: true
+      package:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ inputs.system }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # Backtraces keep their lines, and the build fits on the runner's disk.
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+
+jobs:
+  test:
+    name: ${{ matrix.workspace }} (${{ inputs.system || 'ubuntu-24.04' }})
+    # A pull request and a push have no inputs.
+    if: ${{ !inputs.system || inputs.tests }}
+    runs-on: ${{ inputs.system || 'ubuntu-24.04' }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - workspace: rs
+            opt-level: "0"
+          # The renders of the device tests take five times as long without optimisation.
+          - workspace: devices
+            opt-level: "1"
+    env:
+      CARGO_PROFILE_DEV_OPT_LEVEL: ${{ matrix.opt-level }}
+    steps:
+      # Windows runners turn line ends into CRLF otherwise.
+      - run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/prepare
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            rs
+            devices
+
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-deny@0.20.2
+
+      - name: Clippy
+        working-directory: ${{ matrix.workspace }}
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      # The oracle plays a project through the packaged devices.
+      - name: Build the devices for the app's tests
+        if: ${{ !cancelled() && matrix.workspace == 'rs' }}
+        run: devices/scripts/build-rust-bundle.sh --debug --no-checks
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        working-directory: ${{ matrix.workspace }}
+        run: cargo test --locked --workspace --no-fail-fast
+
+      - name: Dependency licences, sources and advisories
+        if: ${{ !cancelled() }}
+        working-directory: ${{ matrix.workspace }}
+        run: cargo deny check licenses bans sources advisories
+
+  package:
+    name: package (${{ inputs.system }})
+    if: ${{ inputs.package }}
+    runs-on: ${{ inputs.system }}
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/prepare
+
+      # The libraries are in place; the test job runs the device checks.
+      - name: Build
+        run: rs/scripts/build.sh --deps archive --no-checks
+
+      - name: Pack
+        id: pack
+        run: |
+          rs/scripts/pack-release.sh out
+          name="$(basename out/Zonus-*)"
+          for extension in .dmg .zip .tar.gz; do name="${name%"$extension"}"; done
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.pack.outputs.name }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 3

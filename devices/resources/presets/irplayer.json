@@ -1,0 +1,15 @@
+{
+  "device": "irplayer",
+  "presets": [
+    { "name": "Whole response",        "params": { "start": 0, "length": 4000, "mix": 1.0, "lowcut": 20, "highcut": 20000, "output": 0 } },
+    { "name": "Cabinet length (30 ms)", "tags": ["guitar"], "params": { "start": 0, "length": 30, "mix": 1.0 } },
+    { "name": "Short room (250 ms)",   "params": { "start": 0, "length": 250, "mix": 1.0 } },
+    { "name": "Tail only, no attack",  "params": { "start": 25, "length": 2000, "mix": 1.0 } },
+    { "name": "Tight, cut the rumble", "tags": ["tight"], "params": { "lowcut": 90, "highcut": 20000, "length": 4000 } },
+    { "name": "Dark, cut the fizz", "tags": ["dark"],    "params": { "lowcut": 20, "highcut": 6000, "length": 4000 } },
+    { "name": "Guitar cab shaping", "tags": ["guitar"],    "params": { "lowcut": 80, "highcut": 6500, "length": 40, "mix": 1.0 } },
+    { "name": "Reverb, half wet", "tags": ["lush"],      "params": { "length": 4000, "mix": 0.45, "lowcut": 120 } },
+    { "name": "Parallel colour", "tags": ["subtle"],       "params": { "length": 200, "mix": 0.25, "output": 3 } },
+    { "name": "Gated, very short", "tags": ["tight"],     "params": { "start": 0, "length": 90, "mix": 1.0, "output": 3 } }
+  ]
+}

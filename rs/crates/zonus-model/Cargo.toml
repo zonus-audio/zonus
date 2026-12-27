@@ -1,0 +1,21 @@
+[package]
+# The tests are one binary, `tests/model.rs`.
+autotests = false
+name = "zonus-model"
+description = "The Zonus project: schema, bundle I/O, import, templates, presets."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+zonus-box = { path = "../zonus-box" }
+zonus-media.workspace = true
+# Exact pin: high churn, every bump reviewed (docs/rust-phases/README.md). Deflate only: what a
+# .zonus archive uses (stored WAVs, deflated JSON).
+zip = { version = "=9.0.5", default-features = false, features = ["deflate"] }
+
+[[test]]
+name = "model"
+path = "tests/model.rs"

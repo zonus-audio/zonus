@@ -1,0 +1,9 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 192000, "offset": 0, "length": 192000, "as": "cb"},
+  {"op": "setClipFollowTempo", "clip": "$ca", "value": true},
+  {"op": "clipsToComp", "clips": ["$ca", "$cb"], "as": "cg"},
+  {"op": "addTempoPoint", "beat": 4.0, "bpm": 120.0},
+  {"op": "setTempoPointBpm", "index": 1, "bpm": 150.0}
+] }

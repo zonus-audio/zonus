@@ -1,0 +1,14 @@
+{ "ops": [
+  {"op": "setFollowTempoRealtime", "value": false},
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 192000, "offset": 0, "length": 192000, "as": "cb"},
+  {"op": "clipsToComp", "clips": ["$ca", "$cb"], "as": "cg"},
+  {"op": "setCompSegments", "comp": "$cg", "segments": [{"from": 0, "to": 192000, "lane": 0}, {"from": 192000, "to": 384000, "lane": 1}]},
+  {"op": "setCompFollowTempo", "comp": "$cg", "value": true},
+  {"op": "addTempoPoint", "beat": 4.0, "bpm": 120.0},
+  {"op": "addTempoPoint", "beat": 8.0, "bpm": 120.0},
+  {"op": "addTempoPoint", "beat": 12.0, "bpm": 120.0},
+  {"op": "setTempoPointBpm", "index": 2, "bpm": 150.0},
+  {"op": "setTempoPointBpm", "index": 3, "bpm": 96.0}
+] }

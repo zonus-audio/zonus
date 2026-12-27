@@ -1,0 +1,21 @@
+{ "ops": [
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addClip", "track": "$a", "name": "c", "start": 0, "offset": 0, "length": 96000, "as": "c" },
+  { "op": "setClipStretchRatio", "clip": "$c", "ratio": 1.25 },
+  { "op": "addWarpMarker", "clip": "$c", "source": 24000 },
+  { "op": "addWarpMarker", "clip": "$c", "source": 24500 },
+  { "op": "addWarpMarker", "clip": "$c", "source": 200000 },
+  { "op": "addWarpMarkerAtOutput", "clip": "$c", "output": 70000 },
+  { "op": "addWarpMarkerAtOutput", "clip": "$c", "output": 100000 },
+  { "op": "moveWarpMarker", "clip": "$c", "index": 0, "dst": 40000 },
+  { "op": "moveWarpMarker", "clip": "$c", "index": 1, "dst": 1 },
+  { "op": "moveWarpMarker", "clip": "$c", "index": 2, "dst": 999999 },
+  { "op": "undo" },
+  { "op": "setClipStretchRatio", "clip": "$c", "ratio": 0.8 },
+  { "op": "removeWarpMarkerNear", "clip": "$c", "output": 32000, "tolerance": 5000 },
+  { "op": "removeWarpMarker", "clip": "$c", "index": 0 },
+  { "op": "addWarpMarker", "clip": "$c", "source": 50000 },
+  { "op": "addWarpMarker", "clip": "$c", "source": 60000 },
+  { "op": "clearWarpMarkers", "clip": "$c" },
+  { "op": "undo" }
+] }

@@ -1,0 +1,13 @@
+{
+  "device": "bitcrusher",
+  "presets": [
+    { "name": "8-bit", "tags": ["lofi"], "params": { "bits": 8, "mix": 1, "output": 0, "rate": 200000 } },
+    { "name": "12-bit Sampler", "tags": ["lofi", "vintage"], "params": { "bits": 12, "mix": 1, "output": 0, "rate": 26040 } },
+    { "name": "Telephone", "tags": ["lofi"], "params": { "bits": 10, "mix": 1, "output": 0, "rate": 8000 } },
+    { "name": "Old Sampler", "tags": ["lofi", "vintage"], "params": { "bits": 12, "mix": 1, "output": 0, "rate": 22050 } },
+    { "name": "Chiptune", "tags": ["lofi"], "params": { "bits": 4, "mix": 1, "output": -2, "rate": 11025 } },
+    { "name": "Radio", "tags": ["lofi"], "params": { "bits": 6, "mix": 0.8, "output": 0, "rate": 6000 } },
+    { "name": "Grit Blend", "tags": ["lofi", "subtle"], "params": { "bits": 5, "mix": 0.3, "output": 0, "rate": 200000 } },
+    { "name": "Destroy", "tags": ["lofi", "aggressive"], "params": { "bits": 2, "mix": 1, "output": -6, "rate": 3000 } }
+  ]
+}

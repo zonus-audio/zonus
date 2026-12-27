@@ -1,0 +1,9 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 48000, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "setClipGain", "clip": "$ca", "value": 0.6},
+  {"op": "setClipFadeIn", "clip": "$ca", "length": 4800, "curve": 2},
+  {"op": "setClipFadeOut", "clip": "$ca", "length": 9600, "curve": 1},
+  {"op": "setClipColour", "clip": "$ca", "argb": 4294901760},
+  {"op": "clipsToComp", "clips": ["$ca"], "as": "cg"}
+] }

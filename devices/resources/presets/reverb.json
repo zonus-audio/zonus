@@ -1,0 +1,14 @@
+{
+  "device": "reverb",
+  "presets": [
+    { "name": "Small Room", "tags": ["tight"], "params": { "damping": 0.5, "dry": 0.6, "roomSize": 0.25, "wet": 0.25, "width": 1 } },
+    { "name": "Medium Room", "params": { "damping": 0.4, "dry": 0.55, "roomSize": 0.45, "wet": 0.3, "width": 1 } },
+    { "name": "Large Hall", "tags": ["lush"], "params": { "damping": 0.25, "dry": 0.45, "roomSize": 0.8, "wet": 0.4, "width": 1 } },
+    { "name": "Cathedral", "tags": ["lush"], "params": { "damping": 0.15, "dry": 0.4, "roomSize": 0.95, "wet": 0.5, "width": 1 } },
+    { "name": "Plate", "tags": ["vintage"], "params": { "damping": 0.7, "dry": 0.5, "roomSize": 0.6, "wet": 0.35, "width": 0.9 } },
+    { "name": "Vocal Plate", "tags": ["vocal"], "params": { "damping": 0.6, "dry": 0.6, "roomSize": 0.5, "wet": 0.28, "width": 0.8 } },
+    { "name": "Drum Room", "tags": ["drums"], "params": { "damping": 0.45, "dry": 0.65, "roomSize": 0.35, "wet": 0.22, "width": 1 } },
+    { "name": "Ambience", "tags": ["subtle"], "params": { "damping": 0.5, "dry": 0.7, "roomSize": 0.3, "wet": 0.15, "width": 1 } },
+    { "name": "Huge Wash", "tags": ["lush"], "params": { "damping": 0.1, "dry": 0.3, "roomSize": 1, "wet": 0.6, "width": 1 } }
+  ]
+}

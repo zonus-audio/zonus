@@ -1,0 +1,15 @@
+{
+  "device": "delay",
+  "presets": [
+    { "name": "Default", "params": { "feedback": 0.35, "mix": 0.3, "sync": 0, "time": 300 } },
+    { "name": "Slapback", "tags": ["vintage"], "params": { "feedback": 0.1, "highcut": 6000, "mix": 0.35, "sync": 0, "time": 90 } },
+    { "name": "Tight Double", "tags": ["tight"], "params": { "feedback": 0, "mix": 0.5, "sync": 0, "time": 40 } },
+    { "name": "1/8 Sync", "params": { "div": 3, "dmod": 0, "feedback": 0.4, "mix": 0.28, "sync": 1 } },
+    { "name": "Dotted 1/8", "params": { "div": 3, "dmod": 1, "feedback": 0.45, "highcut": 8000, "mix": 0.3, "sync": 1 } },
+    { "name": "1/4 Triplet", "params": { "div": 2, "dmod": 2, "feedback": 0.4, "mix": 0.28, "sync": 1 } },
+    { "name": "Ping-Pong 1/8", "tags": ["wide"], "params": { "div": 3, "feedback": 0.5, "mix": 0.35, "mode": 1, "offset": 0, "sync": 1 } },
+    { "name": "Dub Echo", "tags": ["vintage", "dark"], "params": { "div": 2, "dmod": 1, "feedback": 0.72, "highcut": 3200, "lowcut": 180, "mix": 0.4, "sync": 1 } },
+    { "name": "Analog Trails", "tags": ["vintage", "warm"], "params": { "feedback": 0.6, "highcut": 2600, "lowcut": 120, "mix": 0.35, "offset": 8, "sync": 0, "time": 420 } },
+    { "name": "Wide Ambient", "tags": ["wide", "lush"], "params": { "div": 1, "feedback": 0.6, "highcut": 5000, "mix": 0.5, "mode": 1, "offset": 12, "sync": 1 } }
+  ]
+}

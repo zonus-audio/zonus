@@ -1,0 +1,352 @@
+{
+  "name": "High Contrast",
+  "base": "Dark",
+  "colours": {
+    "button.bottom": "#000000",
+    "button.bottom:disabled": "#000000",
+    "button.bottom:hovered": "#262626",
+    "button.bottom:pressed": "#ffd400",
+    "button.edge": "#ffffff",
+    "button.edge:disabled": "#8c8c8c",
+    "button.flat:hovered": "#333333",
+    "button.flat:pressed": "#555555",
+    "button.icon": "#ffffff",
+    "button.icon:disabled": "#8c8c8c",
+    "button.icon:pressed": "#000000",
+    "button.shadow": "#00000000",
+    "button.top": "#000000",
+    "button.top:disabled": "#000000",
+    "button.top:hovered": "#262626",
+    "button.top:pressed": "#ffd400",
+    "check.border": "#ffffff",
+    "check.border:checked": "#ffd400",
+    "check.border:disabled": "#8c8c8c",
+    "check.border:hovered": "#ffd400",
+    "check.box": "#000000",
+    "check.box:checked": "#ffd400",
+    "check.box:disabled": "#000000",
+    "dialog.error": "#ff5050",
+    "dialog.info": "#4da6ff",
+    "dialog.scrim": "#000000c0",
+    "dialog.warning": "#ffd400",
+    "dock.button": "#00000000",
+    "dock.button:hovered": "#333333",
+    "dock.button:pressed": "#4d4d4d",
+    "dock.divider": "#ffffff",
+    "dock.grip": "#ffffff",
+    "dock.grip:hovered": "#ffd400",
+    "dock.header": "#000000",
+    "dock.overlay": "#ffd40040",
+    "dock.overlay.edge": "#ffd400",
+    "dock.pin": "#ffd400",
+    "dock.tab": "#000000",
+    "dock.tab:hovered": "#262626",
+    "dock.tab:selected": "#ffd400",
+    "field.background": "#000000",
+    "field.border": "#ffffff",
+    "field.border:focused": "#ffd400",
+    "field.caret": "#ffffff",
+    "field.selection": "#ffd40060",
+    "focus.ring": "#ffd400",
+    "fader.groove": "#8c8c8c",
+    "fader.groove.edge": "#ffffff",
+    "fader.fill": "#ffd400",
+    "fader.fill:disabled": "#808080",
+    "fader.tick": "#c8c8c8",
+    "fader.detent.off": "#8a8a8a",
+    "fader.cap": "#e6e6e6",
+    "fader.cap.edge": "#8c8c8c",
+    "fader.index": "#ffd400",
+    "fader.index:disabled": "#808080",
+    "knob.well": "#000000",
+    "knob.ring": "#3a3a3a",
+    "knob.ring.lit": "#ffd400",
+    "knob.ring.lit:disabled": "#808080",
+    "knob.gap": "#000000",
+    "knob.cap": "#4a4a4a",
+    "knob.cap:hovered": "#575757",
+    "knob.cap:pressed": "#636363",
+    "knob.cap.shade": "#1a1a1a",
+    "knob.needle": "#ffffff",
+    "knob.detent.off": "#8a8a8a",
+    "menu.background": "#000000",
+    "menu.bar.hover": "#4d4d4d",
+    "menu.border": "#ffffff",
+    "menu.highlight": "#ffd400",
+    "menu.separator.line": "#ffffff",
+    "menu.shadow": "#00000000",
+    "meter.background": "#1f1f1f",
+    "number.background": "#000000",
+    "number.border": "#ffffff",
+    "number.border:hovered": "#ffd400",
+    "panel": "#000000",
+    "picker.mark": "#ffffff",
+    "progress.fill": "#ffd400",
+    "progress.track": "#404040",
+    "radio.dot": "#000000",
+    "row.alt": "#ffffff10",
+    "row.selected": "#ffd400",
+    "scroll.grip": "#000000",
+    "scroll.grip:hovered": "#000000",
+    "scroll.thumb": "#ffffff",
+    "scroll.thumb:hovered": "#ffd400",
+    "scroll.thumb:pressed": "#ffd400",
+    "scroll.track": "#000000",
+    "slider.fill": "#ffd400",
+    "slider.fill:disabled": "#808080",
+    "slider.scale": "#6a6a6a",
+    "slider.detent.off": "#8a8a8a",
+    "slider.groove": "#404040",
+    "slider.thumb": "#ffffff",
+    "slider.thumb.edge": "#ffffff",
+    "slider.thumb:hovered": "#ffd400",
+    "slider.thumb:pressed": "#ffd400",
+    "swatch.edge": "#ffffff",
+    "swatch.edge:hovered": "#ffd400",
+    "tab": "#00000000",
+    "tab.strip": "#000000",
+    "tab:hovered": "#262626",
+    "tab:selected": "#ffd400",
+    "table.header": "#000000",
+    "table.header:hovered": "#262626",
+    "table.rule": "#ffffff",
+    "toggle.thumb": "#ffffff",
+    "toggle.thumb:checked": "#000000",
+    "toggle.thumb:disabled": "#8c8c8c",
+    "toggle.track": "#595959",
+    "toggle.track:checked": "#ffd400",
+    "toggle.track:disabled": "#000000",
+    "toggle.track:hovered": "#737373",
+    "tooltip.background": "#000000",
+    "tooltip.border": "#ffffff",
+    "window": "#000000",
+    "window.frameless.edge": "#ffffff",
+    "zonus.accent": "#ffd400",
+    "zonus.accent.light": "#ffe680",
+    "zonus.always.live": "#00e5ff",
+    "zonus.cable.veil": "#000000b0",
+    "zonus.divider": "#ffffff",
+    "zonus.envelope.header": "#0d0d0d",
+    "zonus.envelope.neutral": "#8c8c8c",
+    "zonus.envelope.sub": "#4d4d4d99",
+    "zonus.fx.accent": "#ffd400",
+    "zonus.fx.badge.bypass": "#ff9a00",
+    "zonus.fx.badge.dry": "#80c0ff",
+    "zonus.fx.badge.ink": "#000000",
+    "zonus.fx.badge.mute": "#ff7070",
+    "zonus.fx.badge.solo": "#ffff00",
+    "zonus.fx.block": "#000000",
+    "zonus.fx.block.selected": "#003a80",
+    "zonus.fx.bypassed": "#ff9a00",
+    "zonus.fx.danger": "#ff5050",
+    "zonus.fx.edge": "#ffffff",
+    "zonus.fx.frozen.hatch": "#8c8c8c60",
+    "zonus.fx.frozen.label": "#000000e8",
+    "zonus.fx.frozen.veil": "#000000b0",
+    "zonus.fx.ground": "#000000",
+    "zonus.fx.link": "#ffffff",
+    "zonus.fx.midi": "#c8a0ff",
+    "zonus.fx.missing.edge": "#ff5050",
+    "zonus.fx.missing.ground": "#200000",
+    "zonus.fx.missing.hatch": "#ff505040",
+    "zonus.fx.missing.tag": "#ff9a00",
+    "zonus.fx.on": "#40ff60",
+    "zonus.fx.text": "#ffffff",
+    "zonus.fx.text.bright": "#ffffff",
+    "zonus.fx.text.muted": "#d0d0d0",
+    "zonus.fx.veil": "#000000a0",
+    "zonus.fx.warning": "#ff9a00",
+    "zonus.grid.bar": "#8c8c8c",
+    "zonus.grid.beat": "#4d4d4d",
+    "zonus.grid.sub": "#4d4d4d99",
+    "zonus.header": "#000000",
+    "zonus.header.row": "#101010",
+    "zonus.header.selected": "#003a80",
+    "zonus.ink.dark": "#000000",
+    "zonus.knob.level": "#00e676",
+    "zonus.lane": "#000000",
+    "zonus.lane.edge": "#ffffff",
+    "zonus.lane.even": "#000000",
+    "zonus.lane.odd": "#0d0d0d",
+    "zonus.loop": "#c8a0ff",
+    "zonus.lost.channels": "#ffa500",
+    "zonus.piano.whiteKey": "#ffffff",
+    "zonus.piano.blackKey": "#000000",
+    "zonus.piano.keyInk": "#000000",
+    "zonus.piano.blackRow": "#0d0d0d",
+    "zonus.piano.ground": "#000000",
+    "zonus.piano.keysGround": "#101010",
+    "zonus.piano.seam": "#ffffff",
+    "zonus.piano.laneGround": "#000000",
+    "zonus.piano.lineBeat": "#8c8c8c",
+    "zonus.piano.line": "#4d4d4d",
+    "zonus.marker": "#40ffe0",
+    "zonus.matrix.badge": "#000000",
+    "zonus.meter.high": "#ff3030",
+    "zonus.meter.low": "#40ff60",
+    "zonus.meter.mid": "#ffff00",
+    "zonus.meter.trough": "#000000",
+    "zonus.midi": "#c8a0ff",
+    "zonus.mixer.cap": "#e6e6e6",
+    "zonus.mixer.groove": "#8c8c8c",
+    "zonus.mixer.master": "#1a1408",
+    "zonus.mixer.strip": "#000000",
+    "zonus.mixer.tick": "#c8c8c8",
+    "zonus.pad": "#000000",
+    "zonus.pad.edge": "#ffffff",
+    "zonus.pad.ink": "#ffffff",
+    "zonus.pad.ink.lit": "#000000",
+    "zonus.peek.dim": "#000000a0",
+    "zonus.peek.strike": "#ff9a00",
+    "zonus.pip.arm": "#ff3030",
+    "zonus.pip.monitor": "#ffff00",
+    "zonus.pip.mute": "#ff9a00",
+    "zonus.pip.off": "#5a5a5a",
+    "zonus.pip.solo": "#ffe040",
+    "zonus.playhead": "#ffffff",
+    "zonus.record": "#ff3030",
+    "zonus.route.leaves": "#40ff60",
+    "zonus.route.parent": "#ff9a00",
+    "zonus.ruler": "#000000",
+    "zonus.ruler.text": "#ffffff",
+    "zonus.send.mute": "#ff9a00",
+    "zonus.settings.beat.accent": "#1565c0",
+    "zonus.settings.beat.beat": "#0d3a66",
+    "zonus.settings.beat.downbeat": "#1e90ff",
+    "zonus.settings.beat.off": "#000000",
+    "zonus.settings.beat.subdivision": "#0a2440",
+    "zonus.settings.danger": "#ff5050",
+    "zonus.settings.ground": "#000000",
+    "zonus.settings.row": "#000000",
+    "zonus.settings.row.alt": "#0d0d0d",
+    "zonus.settings.section": "#1a1a1a",
+    "zonus.text": "#ffffff",
+    "zonus.text.bright": "#ffffff",
+    "zonus.text.brighter": "#ffffff",
+    "zonus.text.muted": "#d0d0d0",
+    "zonus.text.secondary": "#e6e6e6",
+    "zonus.vca.on": "#ffff00"
+  },
+  "text": {
+    "button.text": {
+      "colour": "#ffffff"
+    },
+    "button.text:disabled": {
+      "colour": "#8c8c8c"
+    },
+    "button.text:pressed": {
+      "colour": "#000000"
+    },
+    "check.mark": {
+      "colour": "#000000"
+    },
+    "control.detail": {
+      "colour": "#bfbfbf"
+    },
+    "control.detail:disabled": {
+      "colour": "#8c8c8c"
+    },
+    "control.text": {
+      "colour": "#ffffff"
+    },
+    "control.text:disabled": {
+      "colour": "#8c8c8c"
+    },
+    "dock.button.text": {
+      "colour": "#ffffff"
+    },
+    "dock.tab.text": {
+      "colour": "#ffffff"
+    },
+    "dock.tab.text:selected": {
+      "colour": "#000000"
+    },
+    "field.caption": {
+      "colour": "#bfbfbf"
+    },
+    "field.text": {
+      "colour": "#ffffff"
+    },
+    "menu.shortcut": {
+      "colour": "#ffffff"
+    },
+    "menu.shortcut:selected": {
+      "colour": "#000000"
+    },
+    "menu.text": {
+      "colour": "#ffffff"
+    },
+    "menu.text:disabled": {
+      "colour": "#8c8c8c"
+    },
+    "menu.text:selected": {
+      "colour": "#000000"
+    },
+    "number.text": {
+      "colour": "#ffffff"
+    },
+    "number.text:disabled": {
+      "colour": "#8c8c8c"
+    },
+    "row.text": {
+      "colour": "#ffffff"
+    },
+    "row.text:selected": {
+      "colour": "#000000"
+    },
+    "tab.text": {
+      "colour": "#ffffff"
+    },
+    "tab.text:selected": {
+      "colour": "#000000"
+    },
+    "table.header.text": {
+      "colour": "#ffffff"
+    },
+    "text.body": {
+      "colour": "#ffffff"
+    },
+    "tooltip.text": {
+      "colour": "#ffffff"
+    },
+    "zonus.fx.caption": {
+      "colour": "#ffffff"
+    },
+    "zonus.fx.caption.missing": {
+      "colour": "#ff9a00"
+    },
+    "zonus.fx.heading": {
+      "colour": "#ffd400"
+    },
+    "zonus.fx.small": {
+      "colour": "#e6e6e6"
+    },
+    "zonus.fx.title": {
+      "colour": "#ffffff"
+    },
+    "zonus.settings.heading": {
+      "colour": "#ffd400"
+    },
+    "zonus.settings.hint": {
+      "colour": "#e6e6e6"
+    },
+    "zonus.settings.label": {
+      "colour": "#ffffff"
+    },
+    "zonus.settings.name": {
+      "colour": "#ffffff"
+    },
+    "zonus.settings.name.main": {
+      "colour": "#ffd400"
+    },
+    "zonus.settings.section.text": {
+      "colour": "#e6e6e6"
+    },
+    "zonus.settings.status": {
+      "colour": "#e6e6e6"
+    },
+    "zonus.settings.warning": {
+      "colour": "#ff9a00"
+    }
+  }
+}

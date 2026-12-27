@@ -1,0 +1,148 @@
+{
+  "device": "cab",
+  "presets": [
+    {
+      "name": "57 on the cap, vintage",
+      "tags": ["guitar", "vintage", "bright"],
+      "params": {
+        "spk": 0,
+        "res": 75,
+        "top": 5000,
+        "mic1": 0,
+        "pos1": 0.15,
+        "dist1": 2,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    },
+    {
+      "name": "57 off the cap, modern",
+      "tags": ["guitar", "modern"],
+      "params": {
+        "spk": 2,
+        "res": 75,
+        "top": 5000,
+        "mic1": 0,
+        "pos1": 0.35,
+        "dist1": 3,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    },
+    {
+      "name": "57 and ribbon, the pair",
+      "tags": ["guitar"],
+      "params": {
+        "spk": 2,
+        "res": 75,
+        "mic1": 0,
+        "pos1": 0.25,
+        "dist1": 2,
+        "lvl1": 0,
+        "mic2": 2,
+        "pos2": 0.45,
+        "dist2": 4,
+        "lvl2": -2
+      }
+    },
+    {
+      "name": "Ribbon alone, dark",
+      "tags": ["guitar", "dark"],
+      "params": {
+        "spk": 0,
+        "res": 75,
+        "mic1": 2,
+        "pos1": 0.55,
+        "dist1": 4,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    },
+    {
+      "name": "421 on a big cab",
+      "tags": ["guitar"],
+      "params": {
+        "spk": 1,
+        "res": 85,
+        "mic1": 1,
+        "pos1": 0.3,
+        "dist1": 3,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    },
+    {
+      "name": "Close and room condenser",
+      "tags": ["guitar"],
+      "params": {
+        "spk": 1,
+        "res": 85,
+        "mic1": 0,
+        "pos1": 0.25,
+        "dist1": 2,
+        "lvl1": 0,
+        "mic2": 3,
+        "pos2": 0.5,
+        "dist2": 70,
+        "lvl2": -8
+      }
+    },
+    {
+      "name": "Phase trick, thin",
+      "tags": ["guitar"],
+      "params": {
+        "spk": 0,
+        "mic1": 0,
+        "pos1": 0.3,
+        "dist1": 3,
+        "lvl1": 0,
+        "mic2": 0,
+        "pos2": 0.3,
+        "dist2": 9,
+        "lvl2": 0,
+        "inv": 1
+      }
+    },
+    {
+      "name": "Alnico, smooth",
+      "tags": ["guitar", "warm"],
+      "params": {
+        "spk": 4,
+        "res": 75,
+        "top": 5000,
+        "mic1": 1,
+        "pos1": 0.45,
+        "dist1": 6,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    },
+    {
+      "name": "Studio flat, distant",
+      "tags": ["guitar", "clean"],
+      "params": {
+        "spk": 3,
+        "res": 94,
+        "mic1": 3,
+        "pos1": 0.4,
+        "dist1": 60,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    },
+    {
+      "name": "Tight and modern",
+      "tags": ["guitar", "tight", "modern"],
+      "params": {
+        "spk": 2,
+        "res": 120,
+        "top": 6500,
+        "mic1": 0,
+        "pos1": 0.2,
+        "dist1": 4,
+        "lvl1": 0,
+        "lvl2": -60
+      }
+    }
+  ]
+}

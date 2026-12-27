@@ -1,0 +1,15 @@
+{
+  "device": "octaver",
+  "presets": [
+    { "name": "Classic Octave Down", "tags": ["guitar"], "params": { "direct": 0, "oct1": -4, "oct2": -60, "track": 320, "tone": 1800, "gate": -48, "output": 0 } },
+    { "name": "Two Octaves", "tags": ["guitar"], "params": { "direct": 0, "oct1": -6, "oct2": -8, "track": 280, "tone": 1200, "gate": -48, "output": 0 } },
+    { "name": "Sub Only", "tags": ["bass"], "params": { "direct": -60, "oct1": 0, "oct2": -60, "track": 260, "tone": 900, "gate": -48, "output": 0 } },
+    { "name": "Bass Reinforcement", "tags": ["bass"], "params": { "direct": 0, "oct1": -9, "oct2": -60, "track": 200, "tone": 700, "gate": -48, "output": 0 } },
+    { "name": "Fat Lead", "tags": ["guitar", "warm"], "params": { "direct": -2, "oct1": -2, "oct2": -60, "track": 700, "tone": 3000, "gate": -48, "output": 0 } },
+    { "name": "Chase the Top", "tags": ["guitar"], "params": { "direct": 0, "oct1": -5, "oct2": -60, "track": 1200, "tone": 3500, "gate": -52, "output": 0 } },
+    { "name": "Low Strings Only", "tags": ["bass"], "params": { "direct": 0, "oct1": -3, "oct2": -60, "track": 140, "tone": 1400, "gate": -48, "output": 0 } },
+    { "name": "Synth Bass", "tags": ["bass", "keys"], "params": { "direct": -60, "oct1": 0, "oct2": -6, "track": 220, "tone": 600, "gate": -48, "output": -2 } },
+    { "name": "Tight Gate", "tags": ["tight"], "params": { "direct": 0, "oct1": -4, "oct2": -60, "track": 300, "tone": 1800, "gate": -32, "output": 0 } },
+    { "name": "Buzzy Octave", "tags": ["aggressive", "lofi"], "params": { "direct": 0, "oct1": -3, "oct2": -60, "track": 500, "tone": 8000, "gate": -48, "output": 0 } }
+  ]
+}

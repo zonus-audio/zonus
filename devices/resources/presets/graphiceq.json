@@ -1,0 +1,296 @@
+{
+  "device": "graphiceq",
+  "presets": [
+    {
+      "name": "Flat",
+      "tags": ["clean"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 0,
+        "b2gain": 0,
+        "b3gain": 0,
+        "b4gain": 0,
+        "b5gain": 0,
+        "b6gain": 0,
+        "b7gain": 0,
+        "b8gain": 0,
+        "b9gain": 0,
+        "b10gain": 0,
+        "output": 0
+      }
+    },
+    {
+      "name": "Smile",
+      "tags": ["modern"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 4,
+        "b2gain": 5,
+        "b3gain": 3,
+        "b4gain": 0,
+        "b5gain": -3,
+        "b6gain": -4,
+        "b7gain": -2,
+        "b8gain": 2,
+        "b9gain": 5,
+        "b10gain": 5,
+        "output": -2
+      }
+    },
+    {
+      "name": "Mid Scoop",
+      "tags": ["modern"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 0,
+        "b2gain": 2,
+        "b3gain": 0,
+        "b4gain": -4,
+        "b5gain": -7,
+        "b6gain": -5,
+        "b7gain": 0,
+        "b8gain": 2,
+        "b9gain": 2,
+        "b10gain": 0,
+        "output": 0
+      }
+    },
+    {
+      "name": "Presence Lift",
+      "tags": ["bright"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 0,
+        "b2gain": 0,
+        "b3gain": 0,
+        "b4gain": 0,
+        "b5gain": 0,
+        "b6gain": 1,
+        "b7gain": 3,
+        "b8gain": 4,
+        "b9gain": 2,
+        "b10gain": 0,
+        "output": -1
+      }
+    },
+    {
+      "name": "Rumble Cut",
+      "tags": ["tight"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": -12,
+        "b2gain": -6,
+        "b3gain": -2,
+        "b4gain": 0,
+        "b5gain": 0,
+        "b6gain": 0,
+        "b7gain": 0,
+        "b8gain": 0,
+        "b9gain": 0,
+        "b10gain": 0,
+        "output": 0
+      }
+    },
+    {
+      "name": "Air",
+      "tags": ["bright"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 0,
+        "b2gain": 0,
+        "b3gain": 0,
+        "b4gain": 0,
+        "b5gain": 0,
+        "b6gain": 0,
+        "b7gain": 0,
+        "b8gain": 1,
+        "b9gain": 3,
+        "b10gain": 5,
+        "output": -1
+      }
+    },
+    {
+      "name": "Telephone",
+      "tags": ["lofi"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": -12,
+        "b2gain": -12,
+        "b3gain": -8,
+        "b4gain": 0,
+        "b5gain": 4,
+        "b6gain": 5,
+        "b7gain": 2,
+        "b8gain": -8,
+        "b9gain": -12,
+        "b10gain": -12,
+        "output": 3
+      }
+    },
+    {
+      "name": "Warm Up",
+      "tags": ["warm"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 1,
+        "b2gain": 3,
+        "b3gain": 2,
+        "b4gain": 1,
+        "b5gain": 0,
+        "b6gain": -1,
+        "b7gain": -2,
+        "b8gain": -1,
+        "b9gain": 0,
+        "b10gain": 0,
+        "output": -1
+      }
+    },
+    {
+      "name": "Guitar Cab Tame",
+      "tags": ["guitar", "dark"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": -6,
+        "b2gain": -2,
+        "b3gain": 0,
+        "b4gain": 1,
+        "b5gain": 0,
+        "b6gain": -2,
+        "b7gain": -4,
+        "b8gain": -3,
+        "b9gain": -6,
+        "b10gain": -8,
+        "output": 2
+      }
+    },
+    {
+      "name": "Loudness",
+      "tags": ["master"],
+      "params": {
+        "type": 0,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": 6,
+        "b2gain": 4,
+        "b3gain": 1,
+        "b4gain": 0,
+        "b5gain": 0,
+        "b6gain": 0,
+        "b7gain": 1,
+        "b8gain": 3,
+        "b9gain": 5,
+        "b10gain": 4,
+        "output": -3
+      }
+    },
+    {
+      "name": "7-Band Guitar",
+      "tags": ["guitar"],
+      "params": {
+        "type": 3,
+        "cq": 1,
+        "mq": 1,
+        "b1gain": -2,
+        "b2gain": 0,
+        "b3gain": 2,
+        "b4gain": -3,
+        "b5gain": 1,
+        "b6gain": 3,
+        "b7gain": 0,
+        "output": 0
+      }
+    },
+    {
+      "name": "5-Band Broad",
+      "params": {
+        "type": 4,
+        "cq": 0,
+        "mq": 0.7,
+        "b1gain": 3,
+        "b2gain": -2,
+        "b3gain": -4,
+        "b4gain": 1,
+        "b5gain": 3,
+        "output": -1
+      }
+    },
+    {
+      "name": "Passive Tone Stack",
+      "tags": ["vintage"],
+      "params": {
+        "type": 7,
+        "cq": 0,
+        "mq": 1,
+        "b1gain": 4,
+        "b2gain": -3,
+        "b3gain": 3,
+        "output": -1
+      }
+    },
+    {
+      "name": "Console Strip",
+      "tags": ["mix", "vintage"],
+      "params": {
+        "type": 8,
+        "cq": 0,
+        "mq": 1,
+        "b1gain": 2,
+        "b2gain": -2,
+        "b3gain": 3,
+        "output": -1
+      }
+    },
+    {
+      "name": "Passive 5 Warm",
+      "tags": ["vintage", "warm"],
+      "params": {
+        "type": 5,
+        "cq": 0,
+        "mq": 1,
+        "b1gain": 3,
+        "b2gain": 2,
+        "b3gain": -1,
+        "b4gain": -2,
+        "b5gain": 1,
+        "output": -1
+      }
+    },
+    {
+      "name": "Two-Thirds Detail",
+      "params": {
+        "type": 1,
+        "cq": 1,
+        "mq": 1.4,
+        "b1gain": 0,
+        "b2gain": -3,
+        "b3gain": 0,
+        "b4gain": 2,
+        "b5gain": 0,
+        "b6gain": -2,
+        "b7gain": 0,
+        "b8gain": 3,
+        "b9gain": 1,
+        "b10gain": 0,
+        "output": 0
+      }
+    }
+  ]
+}

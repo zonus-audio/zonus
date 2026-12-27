@@ -1,0 +1,13 @@
+{
+  "device": "shimmer",
+  "presets": [
+    { "name": "Octave Shimmer", "tags": ["bright", "lush"], "params": { "damping": 0.4, "feedback": 0.55, "highcut": 7000, "lowcut": 220, "mix": 0.4, "shift": 12, "size": 0.8, "width": 1 } },
+    { "name": "Cathedral", "tags": ["lush"], "params": { "damping": 0.25, "feedback": 0.72, "highcut": 6000, "lowcut": 180, "mix": 0.5, "shift": 12, "size": 0.95, "width": 1 } },
+    { "name": "Fifth Above", "tags": ["bright"], "params": { "damping": 0.4, "feedback": 0.6, "highcut": 7500, "lowcut": 200, "mix": 0.35, "shift": 7, "size": 0.8, "width": 1 } },
+    { "name": "Two Octaves", "tags": ["bright"], "params": { "damping": 0.5, "feedback": 0.5, "highcut": 9000, "lowcut": 300, "mix": 0.35, "shift": 24, "size": 0.85, "width": 1 } },
+    { "name": "Sub Bloom", "tags": ["bass", "lush"], "params": { "damping": 0.6, "feedback": 0.55, "highcut": 2500, "lowcut": 40, "mix": 0.35, "shift": -12, "size": 0.85, "width": 0.8 } },
+    { "name": "Ice", "tags": ["bright", "lush"], "params": { "damping": 0.2, "feedback": 0.65, "highcut": 11000, "lowcut": 400, "mix": 0.45, "shift": 19, "size": 0.9, "width": 1 } },
+    { "name": "Subtle Air", "tags": ["subtle", "bright"], "params": { "damping": 0.5, "feedback": 0.3, "highcut": 8000, "lowcut": 500, "mix": 0.18, "shift": 12, "size": 0.6, "width": 1 } },
+    { "name": "Runaway", "tags": ["aggressive"], "params": { "damping": 0.3, "feedback": 0.9, "highcut": 5500, "lowcut": 250, "mix": 0.5, "shift": 12, "size": 0.95, "width": 1 } }
+  ]
+}

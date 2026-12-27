@@ -1,0 +1,27 @@
+{
+  "device": "arp",
+  "presets": [
+    { "name": "Default", "params": { "div": 3, "dmod": 0, "style": 0, "octaves": 1, "offset": 0, "gate": 0.5, "swing": 0.5, "hold": 0, "retrig": 1, "repeats": 0, "transmode": 0, "veldecay": 0 } },
+
+    { "name": "Classic Up", "tags": ["keys", "clean"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 2, "gate": 0.45, "swing": 0.5, "retrig": 1, "veldecay": 0 } },
+    { "name": "Two-Octave Bounce", "tags": ["keys", "bright"], "params": { "div": 4, "dmod": 0, "style": 2, "octaves": 2, "gate": 0.5, "retrig": 1 } },
+    { "name": "Shuffled Sixteenths", "tags": ["keys", "vintage"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 1, "gate": 0.42, "swing": 0.64, "retrig": 1 } },
+    { "name": "Triplet Cascade", "tags": ["keys", "lush"], "params": { "div": 3, "dmod": 2, "style": 6, "octaves": 2, "gate": 0.55, "retrig": 1 } },
+
+    { "name": "Pinky Ostinato", "tags": ["keys", "tight"], "params": { "div": 4, "dmod": 0, "style": 9, "octaves": 1, "gate": 0.4, "retrig": 1 } },
+    { "name": "Thumb Bassline", "tags": ["bass", "tight"], "params": { "div": 4, "dmod": 0, "style": 11, "octaves": 1, "gate": 0.35, "retrig": 1, "veldecay": 0 } },
+    { "name": "Converge Harp", "tags": ["keys", "lush"], "params": { "div": 5, "dmod": 0, "style": 6, "octaves": 3, "gate": 0.7, "retrig": 1 } },
+
+    { "name": "Fading Repeat", "tags": ["keys", "subtle"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 2, "gate": 0.4, "retrig": 1, "veldecay": 0.8, "veltarget": 25 } },
+    { "name": "Four And Stop", "tags": ["keys", "tight"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 1, "gate": 0.4, "retrig": 1, "repeats": 4 } },
+
+    { "name": "Rising Thirds", "tags": ["keys", "bright"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 1, "gate": 0.45, "retrig": 1, "transmode": 2, "transdist": 2, "transsteps": 3, "transroot": 0 } },
+    { "name": "Minor Ladder", "tags": ["keys", "dark"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 1, "gate": 0.45, "retrig": 1, "transmode": 3, "transdist": 2, "transsteps": 4, "transroot": 9 } },
+
+    { "name": "Held Chord Pulse", "tags": ["keys", "wide"], "params": { "div": 4, "dmod": 0, "style": 14, "octaves": 1, "gate": 0.3, "retrig": 1, "hold": 1 } },
+    { "name": "Random Sparkle", "tags": ["keys", "modern"], "params": { "div": 5, "dmod": 0, "style": 16, "octaves": 3, "gate": 0.35, "retrig": 0 } },
+    { "name": "Locked To The Bar", "tags": ["mix", "tight"], "params": { "div": 4, "dmod": 0, "style": 0, "octaves": 2, "gate": 0.45, "retrig": 2, "retrigbeats": 4 } },
+
+    { "name": "Slow Aggressive", "tags": ["bass", "aggressive"], "params": { "div": 3, "dmod": 0, "style": 1, "octaves": 1, "gate": 0.9, "retrig": 1, "veldecay": 0 } }
+  ]
+}

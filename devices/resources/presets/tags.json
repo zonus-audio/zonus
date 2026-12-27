@@ -1,0 +1,73 @@
+{
+  "_comment": [
+    "The tag vocabulary — the closed set every preset bank in this folder may draw from,",
+    "and the grouping a browser renders its filters from. Not a bank: it has no 'presets'",
+    "array, so the bank parser reads it as empty and no device can be filed under it.",
+    "",
+    "Closed rather than free-form for the reason the parameter ids are checked: a tag is",
+    "hand-written data that nothing compiles, so 'gtr' beside 'guitar' costs nothing to",
+    "write and silently halves a filter's results. Tests_Presets holds every bank to this",
+    "list, and holds this list to being fully used — an aspirational tag nobody applied is",
+    "a filter chip that returns nothing.",
+    "",
+    "The grouping cannot be derived from the tags, which is the only reason this file is",
+    "embedded rather than being a test fixture. What a preset DOES is not in here on",
+    "purpose: the device registry already carries a category per device (Dynamics, EQ,",
+    "Time, Modulation, Colour, Stereo, Metering, Utility), and repeating it per preset",
+    "would be a second copy to disagree with the first.",
+    "",
+    "A display name per tag rather than title-casing the id in the UI, because 'lofi'",
+    "title-cases to 'Lofi'."
+  ],
+  "groups": [
+    {
+      "id": "source",
+      "name": "Source",
+      "tags": [
+        { "id": "guitar", "name": "Guitar" },
+        { "id": "bass",   "name": "Bass" },
+        { "id": "drums",  "name": "Drums" },
+        { "id": "vocal",  "name": "Vocal" },
+        { "id": "keys",   "name": "Keys" },
+        { "id": "mix",    "name": "Mix bus" },
+        { "id": "master", "name": "Master" }
+      ]
+    },
+    {
+      "id": "character",
+      "name": "Character",
+      "tags": [
+        { "id": "clean",      "name": "Clean" },
+        { "id": "warm",       "name": "Warm" },
+        { "id": "bright",     "name": "Bright" },
+        { "id": "dark",       "name": "Dark" },
+        { "id": "wide",       "name": "Wide" },
+        { "id": "tight",      "name": "Tight" },
+        { "id": "lush",       "name": "Lush" },
+        { "id": "subtle",     "name": "Subtle" },
+        { "id": "aggressive", "name": "Aggressive" },
+        { "id": "vintage",    "name": "Vintage" },
+        { "id": "modern",     "name": "Modern" },
+        { "id": "lofi",       "name": "Lo-fi" }
+      ]
+    },
+    {
+      "id": "type",
+      "name": "Type",
+      "tags": [
+        { "id": "piano",      "name": "Piano / Keys" },
+        { "id": "bell",       "name": "Bell / Mallet" },
+        { "id": "pluck",      "name": "Pluck" },
+        { "id": "bass",       "name": "Bass" },
+        { "id": "pad",        "name": "Pad" },
+        { "id": "strings",    "name": "Strings / Brass" },
+        { "id": "lead",       "name": "Lead" },
+        { "id": "organ",      "name": "Organ" },
+        { "id": "percussion", "name": "Percussion" },
+        { "id": "fx",         "name": "FX" },
+        { "id": "vocal",      "name": "Vocal / Choir" },
+        { "id": "arp",        "name": "Arp / Sequence" }
+      ]
+    }
+  ]
+}

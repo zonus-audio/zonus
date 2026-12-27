@@ -1,0 +1,15 @@
+{
+  "device": "rta",
+  "presets": [
+    { "name": "Mix Balance", "tags": ["mix"], "params": { "bands": 1, "src": 0, "window": 0, "decay": 35, "tilt": 4.5, "hold": 0, "range": -90 } },
+    { "name": "Fast Peaks", "params": { "bands": 2, "src": 0, "window": 0, "decay": 120, "tilt": 4.5, "hold": 1, "range": -90 } },
+    { "name": "Slow Average", "params": { "bands": 0, "src": 0, "window": 0, "decay": 8, "tilt": 4.5, "hold": 0, "range": -90 } },
+    { "name": "Flat, No Tilt", "params": { "bands": 1, "src": 0, "window": 0, "decay": 35, "tilt": 0, "hold": 0, "range": -90 } },
+    { "name": "Find a Whistle", "params": { "bands": 2, "src": 0, "window": 3, "decay": 80, "tilt": 0, "hold": 0, "range": -110 } },
+    { "name": "Quiet Partial Hunt", "params": { "bands": 2, "src": 0, "window": 2, "decay": 15, "tilt": 0, "hold": 0, "range": -110 } },
+    { "name": "Coarse Glance", "params": { "bands": 0, "src": 0, "window": 0, "decay": 25, "tilt": 4.5, "hold": 0, "range": -90 } },
+    { "name": "Left Channel", "params": { "bands": 1, "src": 1, "window": 0, "decay": 35, "tilt": 4.5, "hold": 0, "range": -90 } },
+    { "name": "Right Channel", "params": { "bands": 1, "src": 2, "window": 0, "decay": 35, "tilt": 4.5, "hold": 0, "range": -90 } },
+    { "name": "Hold Everything", "params": { "bands": 2, "src": 0, "window": 0, "decay": 200, "tilt": 4.5, "hold": 1, "range": -100 } }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "device": "vocoder",
+  "presets": [
+    { "name": "Classic Vocoder", "tags": ["vocal", "vintage"], "params": { "bands": 2, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.5, "shift": 0, "attack": 3, "decay": 40, "freeze": 0, "hpmix": 0.15, "tilt": 0, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Fine 24 Band", "tags": ["vocal"], "params": { "bands": 4, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.65, "shift": 0, "attack": 2, "decay": 30, "freeze": 0, "hpmix": 0.2, "tilt": 0, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Coarse 8 Band", "tags": ["vocal", "lofi"], "params": { "bands": 0, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.4, "shift": 0, "attack": 3, "decay": 60, "freeze": 0, "hpmix": 0.1, "tilt": 0, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Robot Chorus", "tags": ["vocal"], "params": { "bands": 3, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.7, "shift": 0, "attack": 3, "decay": 40, "freeze": 0, "hpmix": 0.18, "tilt": 0, "width": 0.8, "mix": 1, "output": 6 } },
+    { "name": "Chipmunk", "tags": ["vocal"], "params": { "bands": 3, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.6, "shift": 12, "attack": 3, "decay": 40, "freeze": 0, "hpmix": 0.25, "tilt": 0.3, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Mob Informant", "tags": ["vocal", "dark"], "params": { "bands": 3, "anch": 0, "minhz": 90, "maxhz": 6000, "reso": 0.6, "shift": -12, "attack": 3, "decay": 40, "freeze": 0, "hpmix": 0.15, "tilt": -0.35, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Bright Talk", "tags": ["vocal", "bright"], "params": { "bands": 2, "anch": 0, "minhz": 120, "maxhz": 11000, "reso": 0.5, "shift": 0, "attack": 1.5, "decay": 25, "freeze": 0, "hpmix": 0.35, "tilt": 0.5, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Dark Whisper", "tags": ["vocal", "dark"], "params": { "bands": 2, "anch": 0, "minhz": 120, "maxhz": 5000, "reso": 0.5, "shift": 0, "attack": 3, "decay": 90, "freeze": 0, "hpmix": 0.05, "tilt": -0.6, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Fast Consonants", "tags": ["vocal"], "params": { "bands": 4, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.7, "shift": 0, "attack": 0.5, "decay": 12, "freeze": 0, "hpmix": 0.4, "tilt": 0, "width": 0, "mix": 1, "output": 6 } },
+    { "name": "Held Vowel", "tags": ["vocal"], "params": { "bands": 3, "anch": 0, "minhz": 120, "maxhz": 8000, "reso": 0.7, "shift": 0, "attack": 3, "decay": 40, "freeze": 1, "hpmix": 0, "tilt": 0, "width": 0, "mix": 1, "output": 6 } }
+  ]
+}

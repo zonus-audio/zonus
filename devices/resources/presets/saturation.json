@@ -1,0 +1,15 @@
+{
+  "device": "saturation",
+  "presets": [
+    { "name": "Warm Tape", "tags": ["warm", "vintage"], "params": { "bias": 0, "character": 0, "drive": 6, "mix": 1, "os": 1, "output": 0 } },
+    { "name": "Tape Glue", "tags": ["mix", "warm"], "params": { "bias": 0, "character": 0, "drive": 3, "mix": 0.5, "os": 1, "output": 0 } },
+    { "name": "Tube Warmth", "tags": ["warm", "vintage"], "params": { "bias": 0.25, "character": 1, "drive": 9, "mix": 1, "os": 1, "output": 0 } },
+    { "name": "Vocal Thicken", "tags": ["vocal", "warm"], "params": { "bias": 0.35, "character": 1, "drive": 12, "mix": 0.4, "os": 2, "output": 0 } },
+    { "name": "Guitar Overdrive", "tags": ["guitar"], "params": { "bias": 0.15, "character": 2, "drive": 14, "mix": 1, "os": 2, "output": -2 } },
+    { "name": "Drum Crunch", "tags": ["drums", "aggressive"], "params": { "bias": 0.1, "character": 3, "drive": 15, "mix": 0.6, "os": 2, "output": -1 } },
+    { "name": "Hard Clip", "tags": ["aggressive"], "params": { "bias": 0, "character": 4, "drive": 24, "mix": 1, "os": 2, "output": -3 } },
+    { "name": "Fuzz Box", "tags": ["guitar", "aggressive"], "params": { "bias": 0.2, "character": 5, "drive": 28, "mix": 1, "os": 2, "output": -6 } },
+    { "name": "Fold Destroy", "tags": ["aggressive"], "params": { "bias": 0, "character": 6, "drive": 20, "mix": 1, "os": 2, "output": -6 } },
+    { "name": "Lo-fi Alias", "tags": ["lofi"], "params": { "bias": 0.2, "character": 6, "drive": 14, "mix": 0.7, "os": 0, "output": -3 } }
+  ]
+}

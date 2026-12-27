@@ -1,0 +1,30 @@
+# The devices in Rust (phase P9). The C++ devices stay the reference until each one's null test
+# passes; this workspace grows one device at a time and replaces the C++ bundle at the end.
+[workspace]
+resolver = "3"
+# The libraries under .deps/ belong to their own workspaces.
+exclude = [".deps"]
+members = ["crates/zonus-arp", "crates/zonus-device-ui", "crates/zonus-devices", "crates/zonus-fx", "crates/zonus-stretch"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+license = "GPL-3.0-only"
+repository = "https://github.com/zonus-audio/zonus"
+
+# The library repositories are siblings under .deps/, as in the Rust app (`../rs/libs.toml` pins
+# the tag). The plugin layer and the test host are the SDK's.
+[workspace.dependencies]
+zonus-arp = { path = "crates/zonus-arp" }
+zonus-fx = { path = "crates/zonus-fx" }
+zonus-stretch = { path = "crates/zonus-stretch" }
+zonus-device-sdk = { path = ".deps/zonus-device-sdk/crates/zonus-device-sdk" }
+zonus-dsp = { path = ".deps/zonus-device-sdk/crates/zonus-dsp" }
+zonus-device-testkit = { path = ".deps/zonus-device-sdk/crates/zonus-device-testkit" }
+zonus-theme = { path = ".deps/zonus-device-sdk/crates/zonus-theme" }
+zonus-ui = { path = ".deps/zonus-ui/crates/zonus-ui" }
+zonus-ui-wgpu = { path = ".deps/zonus-ui/crates/zonus-ui-wgpu" }
+zonus-ui-baseview = { path = ".deps/zonus-ui/crates/zonus-ui-baseview" }
+zonus-ui-raster = { path = ".deps/zonus-ui/crates/zonus-ui-raster" }
+zonus-device-ui = { path = "crates/zonus-device-ui" }

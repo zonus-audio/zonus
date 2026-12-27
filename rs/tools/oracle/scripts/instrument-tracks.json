@@ -1,0 +1,13 @@
+{ "ops": [
+  { "op": "ensureMasterTrack", "as": "m" },
+  { "op": "addTrack", "name": "", "as": "t1" },
+  { "op": "addInstrumentTrack", "plugin": { "format": "vst3", "id": "Synth-1", "name": "Synth" }, "name": "Synth", "as": "s" },
+  { "op": "addInstrumentTrack", "plugin": { "format": "vst3", "id": "Synth-2", "name": "" }, "name": "", "as": "u" },
+  { "op": "addInstrumentTrack", "plugin": "", "name": "Nothing" },
+  { "op": "addInstrumentTrack", "plugin": { "format": "vst3", "id": "Synth-1", "name": "Synth" }, "name": "Synth", "as": "s2" },
+  { "op": "undo" },
+  { "op": "redo" },
+  { "op": "addEffect", "track": "$s", "device": "fmsix", "anchor": "", "placement": 0, "tree": "" },
+  { "op": "setTrackArmed", "track": "$s", "value": false },
+  { "op": "undo" }
+] }

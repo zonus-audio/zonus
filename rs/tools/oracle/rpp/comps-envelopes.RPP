@@ -1,0 +1,188 @@
+<REAPER_PROJECT 0.1 "7.09/OSX64" 1700000000 0
+  SAMPLERATE 48000 0 0
+  TEMPO 117 4 4
+  MASTER_NCH 6 0
+  MASTERMUTESOLO 1
+  <MASTERFXLIST
+    <VST "VST: ReaEQ (Cockos)" reaeq.vst.dylib 0 "" 1919247729
+      ZXFlcu9e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAACAAAAAQAAAAAAAAACAAAAAAAAAEEAAAAAAQAAAA==
+    >
+    <JS "utility/volume" ""
+      0 - - - - - - - -
+    >
+  >
+  <TEMPOENVEX
+    ACT 1 -1
+    PT 0 117 1
+    PT 8.2051282 117 0 458756 0 1
+    PT 20 90 0
+    PT 30 140 1 393224
+    PT 40 140 0 0 0 3
+  >
+  MARKER 1 0 "Count" 0 0 1 R {00000000-0000-0000-0000-000000000001} 0
+  MARKER 2 10.5 "Bridge" 1 33554431 1 B {00000000-0000-0000-0000-000000000002} 0
+  MARKER 3 12.25 "" 1
+  MARKER 2 14 "" 1
+  MARKER 4 30 "Dangling" 1 16777471 1
+  MARKER 5 31 Outro 0 16842752
+  <TRACK {00000000-0000-0000-0000-00000000000A}
+    NAME "Vox comp"
+    PEAKCOL 18415615
+    VOLPAN 0.8 0.1 -1 -1 1
+    MUTESOLO 0 2 1
+    FIXEDLANES 9 0 0 0 0
+    LANESOLO 2 0 0 0 0 0 0 0
+    LANEREC 0 -1 -1 0
+    LANENAME "" C1 "" "" C2
+    NCHAN 2
+    <VOLENV2
+      EGUID {00000000-0000-0000-0000-0000000000E1}
+      ACT 1 -1
+      VIS 1 1 1
+      PT 2 0.5 0
+      PT 1 1 1
+      PT 3 0.25 2
+      PT 4 0.75 5
+    >
+    <PANENV
+      ACT 0 -1
+      PT 0 -0.5 3
+      PT 5 0.5 4
+    >
+    <MUTEENV
+      ACT 1 -1
+    >
+    <PARMENV 1 0 1 0.5
+      ACT 1 -1
+      PT 0 0.3 0
+    >
+    <WIDTHENV2
+      ACT 1 -1
+      PT 0 1 0
+    >
+    LINKEDLANE 0 2 0 1 1 0 0.01
+    LINKEDLANE 2 4.5 2 1 1 0.02 0
+    LINKEDLANE 4.5 4.5 3 1 1 0 0
+    LINKEDLANE 4.5 6 1 1 3 0 0
+    LINKEDLANE 1 3 4 4 3 0 0
+    LINKEDLANE 3 5 4 4 1 0 0
+    LINKEDLANE 5 7 1 4 4 0 0
+    <ITEM
+      POSITION 0
+      LENGTH 6
+      YPOS 0 0.2 0
+      NAME "take A"
+      <SOURCE WAVE
+        FILE "takes/a.wav"
+      >
+    >
+    <ITEM
+      POSITION 0
+      LENGTH 2
+      YPOS 0.2 0.2 0
+      NAME "comped piece"
+      <SOURCE WAVE
+        FILE "takes/a.wav"
+      >
+    >
+    <ITEM
+      POSITION 0
+      LENGTH 6
+      YPOS 0.4 0.2 0
+      NAME "take B"
+      COLOR 21036339 B
+      CHANMODE 4
+      <SOURCE WAVE
+        FILE "takes/b.wav"
+      >
+    >
+    <ITEM
+      POSITION 0
+      LENGTH 6
+      YPOS 0.6 0.2 0
+      NAME "take C"
+      CHANMODE 70
+      <SOURCE FLAC
+        FILE "takes\c.flac"
+      >
+    >
+    <ITEM
+      POSITION 0
+      LENGTH 6
+      YPOS 0.8 0.2 0
+      NAME "C2 piece"
+      <SOURCE WAVE
+        FILE "takes/a.wav"
+      >
+    >
+    <ITEM
+      POSITION 8
+      LENGTH 2
+      NAME "plain"
+      CHANMODE 2
+      <SOURCE WAVE
+        FILE "~/plain.wav"
+      >
+    >
+  >
+  <TRACK {00000000-0000-0000-0000-00000000000B}
+    NAME "Stale"
+    FIXEDLANES 9 0 0 0 0
+    LANENAME C1 ""
+    LINKEDLANE 0 2 1 0 0 0 0
+    LINKEDLANE 0 2 0 0 0 0 0
+  >
+  <TRACK {00000000-0000-0000-0000-00000000000C}
+    NAME "Parked"
+    FIXEDLANES 9 0 0 0 0
+    <ITEM
+      POSITION 1
+      LENGTH 1
+      YPOS 0.5 0.5 0
+      <SOURCE WAVE
+        FILE "../stems/parked.wav"
+      >
+    >
+    <ITEM
+      POSITION 2
+      LENGTH 1
+      <SOURCE VIDEO
+        FILE ""
+      >
+    >
+    <ITEM
+      POSITION 3
+      LENGTH 1
+      <SOURCE EMPTY
+      >
+    >
+    <ITEM
+      POSITION 4
+      LENGTH 1
+      NAME "no source"
+    >
+    <ITEM
+      POSITION 5
+      LENGTH 0
+      <SOURCE WAVE
+        FILE "zero.wav"
+      >
+    >
+    <ITEM
+      POSITION 6
+      LENGTH 2
+      PLAYRATE 0.5 0 -2 -1 0 0.0025
+      FADEIN 3 0.5 0 1 0 0
+      FADEOUT 6 0.25 0 1 0 0
+      VOLPAN 0.5 0 -2 -1
+      <SOURCE SECTION
+        LENGTH 1
+        MODE 2
+        STARTPOS 0.75
+        <SOURCE WAVE
+          FILE "/abs/./dir/../x.wav"
+        >
+      >
+    >
+  >
+>

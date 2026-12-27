@@ -1,0 +1,15 @@
+{
+  "device": "crossover",
+  "presets": [
+    { "name": "Straight Through", "tags": ["clean"], "params": { "freq": 800, "loLlvl": 0, "loLpan": -1, "hiLlvl": 0, "hiLpan": -1, "loRlvl": 0, "loRpan": 1, "hiRlvl": 0, "hiRpan": 1, "output": 0 } },
+    { "name": "Two Amps L/R", "tags": ["guitar", "wide"], "params": { "freq": 700, "loLlvl": 0, "loLpan": -1, "hiLlvl": 0, "hiLpan": 1, "loRlvl": 0, "loRpan": -1, "hiRlvl": 0, "hiRpan": 1, "output": 0 } },
+    { "name": "Bass Mono, Top Wide", "tags": ["wide", "tight"], "params": { "freq": 140, "loLlvl": 0, "loLpan": 0, "hiLlvl": 0, "hiLpan": -1, "loRlvl": 0, "loRpan": 0, "hiRlvl": 0, "hiRpan": 1, "output": 0 } },
+    { "name": "Lows Only", "tags": ["bass"], "params": { "freq": 250, "loLlvl": 0, "loLpan": -1, "hiLlvl": -60, "hiLpan": -1, "loRlvl": 0, "loRpan": 1, "hiRlvl": -60, "hiRpan": 1, "output": 0 } },
+    { "name": "Highs Only", "tags": ["bright"], "params": { "freq": 250, "loLlvl": -60, "loLpan": -1, "hiLlvl": 0, "hiLpan": -1, "loRlvl": -60, "loRpan": 1, "hiRlvl": 0, "hiRpan": 1, "output": 0 } },
+    { "name": "Sub Boost Split", "tags": ["bass"], "params": { "freq": 90, "loLlvl": 4, "loLpan": 0, "hiLlvl": 0, "hiLpan": -1, "loRlvl": 4, "loRpan": 0, "hiRlvl": 0, "hiRpan": 1, "output": 0 } },
+    { "name": "Air Lift", "tags": ["bright"], "params": { "freq": 6000, "loLlvl": 0, "loLpan": -1, "hiLlvl": 3, "hiLpan": -1, "loRlvl": 0, "loRpan": 1, "hiRlvl": 3, "hiRpan": 1, "output": 0 } },
+    { "name": "Crossed Image", "tags": ["wide"], "params": { "freq": 900, "loLlvl": 0, "loLpan": 1, "hiLlvl": 0, "hiLpan": -1, "loRlvl": 0, "loRpan": -1, "hiRlvl": 0, "hiRpan": 1, "output": 0 } },
+    { "name": "Low Centre, High Sides", "tags": ["wide"], "params": { "freq": 400, "loLlvl": 0, "loLpan": 0, "hiLlvl": 1, "hiLpan": -1, "loRlvl": 0, "loRpan": 0, "hiRlvl": 1, "hiRpan": 1, "output": 0 } },
+    { "name": "Poly Fuzz Feed", "tags": ["guitar", "aggressive"], "params": { "freq": 1200, "loLlvl": -2, "loLpan": -1, "hiLlvl": 0, "hiLpan": 1, "loRlvl": -2, "loRpan": -1, "hiRlvl": 0, "hiRpan": 1, "output": 0 } }
+  ]
+}

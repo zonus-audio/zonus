@@ -1,0 +1,21 @@
+# Paths here are relative to this directory, so they apply both when devices/ is a subtree of
+# the Zonus repository and when it stands on its own — where it is the only .gitignore there is.
+
+# Build output
+/build/
+/build-*/
+/cmake-build-*/
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
+compile_commands.json
+
+# The Rust devices (P9): build output, and the library repositories libs.toml names (see README)
+/target/
+/.deps/
+
+# Local assets and private source checkouts.
+/local/

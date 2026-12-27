@@ -1,0 +1,16 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addTrack", "name": "Double", "as": "b"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 192000, "offset": 0, "length": 192000, "as": "cb"},
+  {"op": "addClip", "track": "$b", "name": "take-c.wav", "sourceFile": "take-c.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "cc"},
+  {"op": "addCompGroup", "track": "$a", "start": 480000, "length": 192000, "as": "cg"},
+  {"op": "addCompGroup", "track": "$b", "start": 480000, "length": 192000, "as": "cg2"},
+  {"op": "moveClipToCompAsTake", "clip": "$ca", "comp": "$cg", "lane": 0, "at": 480000, "as": "k1"},
+  {"op": "moveClipToCompAsTake", "clip": "$cc", "comp": "$cg2", "lane": 0, "at": 480000, "as": "k3"},
+  {"op": "setCompFollowTempo", "comp": "$cg", "value": true},
+  {"op": "moveClipToCompAsTake", "clip": "$cb", "comp": "$cg", "lane": 1, "at": 490000, "as": "k2"},
+  {"op": "moveTakeToComp", "take": "$k3", "comp": "$cg", "lane": 2, "at": 500000, "as": "m"},
+  {"op": "addTempoPoint", "beat": 4.0, "bpm": 120.0},
+  {"op": "setTempoPointBpm", "index": 1, "bpm": 150.0}
+] }

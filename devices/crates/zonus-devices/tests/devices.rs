@@ -1,0 +1,50 @@
+//! The native Rust device and editor tests.
+
+#![allow(clippy::needless_range_loop)]
+
+mod amp;
+mod amp_tone_stack;
+mod arp;
+mod bank;
+mod bundles;
+mod cab;
+mod cab_behaviour;
+mod chord;
+mod class_b;
+mod colour;
+mod contract;
+mod device_files;
+mod dynamics;
+mod dynamics_bands;
+mod editor;
+mod eq_filters;
+mod fm_arp;
+mod fm_depth;
+mod fm_engine;
+mod fm_features;
+mod fm_matrix;
+mod irplayer;
+mod irplayer_behaviour;
+mod irplayer_editor_path;
+mod irplayer_fixtures;
+mod irplayer_robust;
+mod loudness;
+mod metronome;
+mod modulation;
+mod null;
+mod octaver;
+mod pitch_devices;
+mod render_reference;
+mod ringmod;
+mod rotary;
+mod rotary_behaviour;
+mod rta;
+mod saturation;
+mod surroundpan;
+mod time;
+mod time_delays;
+mod time_delays_more;
+mod time_loops;
+mod time_reverbs;
+mod tone;
+mod tuner;

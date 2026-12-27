@@ -1,0 +1,11 @@
+{ "ops": [
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addCompGroup", "track": "$a", "start": 48000, "length": 96000, "as": "cg" },
+  { "op": "addTake", "comp": "$cg", "sourceFile": "/t.wav", "offset": 0, "length": 96000, "name": "T", "as": "k" },
+  { "op": "setCompSegments", "comp": "$cg", "segments": [ {"from": 48000, "to": 90000, "lane": 0}, {"from": 90000, "to": 144000, "lane": 0} ] },
+  { "op": "setCompFollowTempo", "comp": "$cg", "value": true },
+  { "op": "addTempoPoint", "beat": 2.0, "bpm": 150.0 },
+  { "op": "setTempo", "bpm": 90.0 },
+  { "op": "setCompFollowTempo", "comp": "$cg", "value": false },
+  { "op": "setTempo", "bpm": 100.0 }
+] }

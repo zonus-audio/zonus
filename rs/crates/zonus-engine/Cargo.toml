@@ -1,0 +1,48 @@
+[package]
+# The tests are one binary, `tests/engine.rs`.
+autotests = false
+name = "zonus-engine"
+description = "The Zonus real-time engine: tracks, FX trees, transport, recording, rendering, the multi-clock bridge."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+zonus-box = { path = "../zonus-box" }
+zonus-model = { path = "../zonus-model" }
+zonus-media.workspace = true
+zonus-wav.workspace = true
+tempfile = "3"
+zonus-dsp.workspace = true
+zonus-io-api.workspace = true
+zonus-plugin-api.workspace = true
+# Agreed in docs/rust-phases/README.md: the structural snapshot the audio thread reads lock-free.
+arc-swap = "1.9.3"
+# Agreed in docs/rust-phases/README.md: the single-producer rings between the audio thread and others.
+rtrb = "0.4.0"
+
+[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dependencies]
+# Agreed in docs/rust-phases/README.md (dev-only in purpose): off by default. `--features rtsan`
+# with RTSAN_ENABLE=1 makes every RtScope a real-time region for RealtimeSanitizer, which aborts on
+# any allocation, lock or blocking call in it. Its build script downloads the runtime then.
+rtsan-standalone = { version = "0.3.0", optional = true }
+
+[features]
+rtsan = ["dep:rtsan-standalone"]
+
+[[test]]
+name = "engine"
+path = "tests/engine.rs"
+
+[target.'cfg(unix)'.dependencies]
+# A thread's own CPU clock, for the performance panel (`perf::thread_cpu_ns`).
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# The process's memory, for the performance panel (`perf::process_memory`).
+windows-sys = { version = "0.61", features = [
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }

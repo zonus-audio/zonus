@@ -1,0 +1,15 @@
+{
+  "device": "plate",
+  "presets": [
+    { "name": "Vocal Plate", "tags": ["vocal"], "params": { "predelay": 20, "size": 1, "decay": 1.8, "diffusion": 1, "bandwidth": 8000, "damping": 5500, "moddepth": 0.5, "modrate": 1, "width": 1, "mix": 0.28 } },
+    { "name": "Snare Plate", "tags": ["drums"], "params": { "predelay": 8, "size": 0.8, "decay": 1.1, "diffusion": 1, "bandwidth": 12000, "damping": 7500, "moddepth": 0.35, "modrate": 1.2, "width": 1, "mix": 0.3 } },
+    { "name": "Short Ambience", "tags": ["subtle"], "params": { "predelay": 0, "size": 0.6, "decay": 0.6, "diffusion": 0.9, "bandwidth": 11000, "damping": 6500, "moddepth": 0.3, "modrate": 0.8, "width": 1, "mix": 0.2 } },
+    { "name": "Bright Chamber", "tags": ["bright"], "params": { "predelay": 12, "size": 1.1, "decay": 2.2, "diffusion": 1, "bandwidth": 16000, "damping": 9000, "moddepth": 0.45, "modrate": 0.9, "width": 1, "mix": 0.32 } },
+    { "name": "Dark Hall", "tags": ["dark"], "params": { "predelay": 35, "size": 1.6, "decay": 4.5, "diffusion": 1, "bandwidth": 5500, "damping": 3200, "moddepth": 0.6, "modrate": 0.7, "width": 1, "mix": 0.35 } },
+    { "name": "Long Wash", "tags": ["lush"], "params": { "predelay": 50, "size": 2, "decay": 9, "diffusion": 1, "bandwidth": 6500, "damping": 3800, "moddepth": 0.7, "modrate": 0.5, "width": 1, "mix": 0.45 } },
+    { "name": "Slap Chamber", "tags": ["vintage"], "params": { "predelay": 90, "size": 1, "decay": 1.4, "diffusion": 1, "bandwidth": 9000, "damping": 6000, "moddepth": 0.4, "modrate": 1, "width": 1, "mix": 0.3 } },
+    { "name": "Undiffused Boing", "tags": ["lofi"], "params": { "predelay": 0, "size": 1, "decay": 3, "diffusion": 0.1, "bandwidth": 9000, "damping": 6000, "moddepth": 0.5, "modrate": 1, "width": 1, "mix": 0.4 } },
+    { "name": "Still Plate", "tags": ["clean"], "params": { "predelay": 15, "size": 1, "decay": 2, "diffusion": 1, "bandwidth": 9000, "damping": 6000, "moddepth": 0, "modrate": 1, "width": 1, "mix": 0.3 } },
+    { "name": "Mono Tail", "tags": ["subtle"], "params": { "predelay": 10, "size": 1, "decay": 2.4, "diffusion": 1, "bandwidth": 9000, "damping": 5000, "moddepth": 0.5, "modrate": 1, "width": 0, "mix": 0.3 } }
+  ]
+}

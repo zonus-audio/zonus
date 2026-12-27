@@ -1,0 +1,15 @@
+{
+  "device": "formant",
+  "presets": [
+    { "name": "Talking Wah", "tags": ["guitar"], "params": { "source": 1, "v1": 4, "v2": 8, "v3": 0, "control": 0, "reso": 0.62, "depth": 1, "sens": -24, "attack": 5, "release": 140, "rate": 0.6, "mix": 1, "output": 0 } },
+    { "name": "Vowel Sweep LFO", "params": { "source": 2, "v1": 2, "v2": 6, "v3": 4, "control": 0.5, "reso": 0.6, "depth": 0.5, "sens": -24, "attack": 8, "release": 120, "rate": 0.45, "mix": 1, "output": 0 } },
+    { "name": "Ah to Ee", "params": { "source": 0, "v1": 6, "v2": 5, "v3": 2, "control": 0, "reso": 0.6, "depth": 0.5, "sens": -24, "attack": 8, "release": 120, "rate": 0.6, "mix": 1, "output": 0 } },
+    { "name": "Oo Oh Aw", "params": { "source": 0, "v1": 4, "v2": 3, "v3": 7, "control": 0.5, "reso": 0.55, "depth": 0.5, "sens": -24, "attack": 8, "release": 120, "rate": 0.6, "mix": 1, "output": 0 } },
+    { "name": "Nasal Ee", "params": { "source": 0, "v1": 2, "v2": 2, "v3": 2, "control": 0.5, "reso": 0.85, "depth": 0.5, "sens": -24, "attack": 8, "release": 120, "rate": 0.6, "mix": 0.85, "output": 0 } },
+    { "name": "Robot Monotone", "tags": ["vocal"], "params": { "source": 2, "v1": 8, "v2": 9, "v3": 8, "control": 0.5, "reso": 0.8, "depth": 0.4, "sens": -24, "attack": 8, "release": 120, "rate": 3.5, "mix": 1, "output": 0 } },
+    { "name": "Envelope Yowl", "params": { "source": 1, "v1": 7, "v2": 0, "v3": 2, "control": 0, "reso": 0.7, "depth": 0.9, "sens": -24, "attack": 3, "release": 90, "rate": 0.6, "mix": 1, "output": 0 } },
+    { "name": "Soft Formant Colour", "tags": ["subtle"], "params": { "source": 0, "v1": 0, "v2": 5, "v3": 8, "control": 0.35, "reso": 0.3, "depth": 0.5, "sens": -24, "attack": 8, "release": 120, "rate": 0.6, "mix": 0.5, "output": 0 } },
+    { "name": "Slow Breath", "tags": ["subtle"], "params": { "source": 2, "v1": 4, "v2": 8, "v3": 3, "control": 0.5, "reso": 0.5, "depth": 0.45, "sens": -24, "attack": 8, "release": 120, "rate": 0.12, "mix": 0.7, "output": 0 } },
+    { "name": "Bert", "tags": ["vocal"], "params": { "source": 0, "v1": 9, "v2": 9, "v3": 9, "control": 0.5, "reso": 0.75, "depth": 0.5, "sens": -24, "attack": 8, "release": 120, "rate": 0.6, "mix": 1, "output": 0 } }
+  ]
+}

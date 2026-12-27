@@ -1,0 +1,21 @@
+{
+  "device": "multiband",
+  "presets": [
+    { "name": "Default (1 band)", "params": { "b1on": 1, "b1freq": 20, "b1thr": -18, "b1rat": 3 } },
+    { "name": "3-Band Master", "tags": ["master"], "params": {
+        "b1on": 1, "b1freq": 20,   "b1thr": -20, "b1rat": 2,   "b1att": 30, "b1rel": 200, "b1gain": 0.5,
+        "b2on": 1, "b2freq": 200,  "b2thr": -22, "b2rat": 1.8, "b2att": 20, "b2rel": 180, "b2gain": 0,
+        "b3on": 1, "b3freq": 3000, "b3thr": -20, "b3rat": 2,   "b3att": 10, "b3rel": 120, "b3gain": 0.5,
+        "b4on": 0, "b5on": 0 } },
+    { "name": "4-Band Wide", "tags": ["master", "wide"], "params": {
+        "b1on": 1, "b1freq": 20,   "b1thr": -20, "b1rat": 3,
+        "b2on": 1, "b2freq": 150,  "b2thr": -18, "b2rat": 2.5,
+        "b3on": 1, "b3freq": 900,  "b3thr": -18, "b3rat": 2,
+        "b4on": 1, "b4freq": 5000, "b4thr": -20, "b4rat": 3,   "b4att": 3, "b4rel": 90,
+        "b5on": 0 } },
+    { "name": "Tame Low End", "tags": ["bass", "tight"], "params": {
+        "b1on": 1, "b1freq": 20,  "b1thr": -24, "b1rat": 4, "b1att": 25, "b1rel": 150, "b1gain": 1,
+        "b2on": 1, "b2freq": 120, "b2thr": 0,   "b2rat": 1,
+        "b3on": 0, "b4on": 0, "b5on": 0 } }
+  ]
+}

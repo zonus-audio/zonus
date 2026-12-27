@@ -1,0 +1,24 @@
+{ "ops": [
+  { "op": "ensureMasterTrack", "as": "m" },
+  { "op": "addTrack", "name": "Target", "as": "t" },
+  { "op": "addVcaTrack", "name": "VCA", "as": "v" },
+  { "op": "setCompXfadeMs", "value": 12.5 },
+  { "op": "importClipBatch", "dest": 0, "start": 48000, "items": [
+      { "name": "Kick", "length": 24000, "sourceFile": "/m/Kick.wav", "sourceRate": 44100.0 },
+      { "name": "Snare", "length": 12000, "sourceFile": "/m/Snare.wav", "sourceRate": 48000.0 } ], "as": "a" },
+  { "op": "importClipBatch", "dest": 1, "target": "$t", "start": 96000, "items": [
+      { "name": "Take 1", "length": 30000, "sourceFile": "/m/T1.wav", "sourceRate": 48000.0 },
+      { "name": "Take 2", "length": 50000, "sourceFile": "", "sourceRate": 96000.0 },
+      { "name": "Take 3", "length": 10, "sourceFile": "/m/T3.wav", "sourceRate": 48000.0 } ], "as": "b" },
+  { "op": "importClipBatch", "dest": 2, "target": "$t", "start": 300000, "items": [
+      { "name": "One", "length": 1000, "sourceFile": "/m/One.wav", "sourceRate": 22050.0 },
+      { "name": "Two", "length": 2000, "sourceFile": "/m/Two.wav", "sourceRate": 22050.0 } ], "as": "c" },
+  { "op": "importClipBatch", "dest": 2, "target": "$v", "start": 0, "items": [
+      { "name": "Refused", "length": 100, "sourceFile": "/m/R.wav", "sourceRate": 48000.0 } ] },
+  { "op": "importClipBatch", "dest": 1, "target": "$m", "start": 0, "items": [
+      { "name": "Refused", "length": 100, "sourceFile": "/m/R.wav", "sourceRate": 48000.0 } ] },
+  { "op": "importClipBatch", "dest": 0, "start": 0, "items": [] },
+  { "op": "undo" },
+  { "op": "redo" },
+  { "op": "undo" }
+] }

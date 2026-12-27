@@ -1,0 +1,5 @@
+realfft 3.5.0
+Author listed in the upstream Cargo.toml: HEnquist.
+The upstream README declares: License: MIT
+The upstream revision does not provide a separate license text or copyright line.
+The standard MIT license terms follow in MIT-template.txt.

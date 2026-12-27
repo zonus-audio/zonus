@@ -1,0 +1,14 @@
+{
+  "device": "compressor",
+  "presets": [
+    { "name": "Default", "params": { "attack": 10, "knee": 0, "makeup": 0, "ratio": 4, "release": 100, "scfreq": 20, "threshold": -18 } },
+    { "name": "Gentle Glue", "tags": ["mix", "subtle"], "params": { "attack": 30, "knee": 12, "makeup": 1, "ratio": 2, "release": 150, "threshold": -12 } },
+    { "name": "Vocal Smooth", "tags": ["vocal", "subtle"], "params": { "attack": 5, "knee": 10, "makeup": 3, "ratio": 3, "release": 80, "threshold": -20 } },
+    { "name": "Drum Punch", "tags": ["drums"], "params": { "attack": 25, "knee": 3, "makeup": 3, "ratio": 4, "release": 60, "threshold": -16 } },
+    { "name": "Bass Tighten", "tags": ["bass", "tight"], "params": { "attack": 8, "knee": 6, "makeup": 4, "ratio": 5, "release": 120, "threshold": -22 } },
+    { "name": "Bus Master", "tags": ["mix", "master"], "params": { "attack": 50, "knee": 14, "makeup": 1, "ratio": 2, "release": 200, "scfreq": 120, "threshold": -10 } },
+    { "name": "Limiter-ish", "tags": ["master"], "params": { "attack": 1, "knee": 0, "makeup": 2, "ratio": 20, "release": 50, "threshold": -6 } },
+    { "name": "Pump", "tags": ["drums", "aggressive"], "params": { "attack": 1, "knee": 2, "makeup": 5, "ratio": 8, "release": 300, "scfreq": 20, "threshold": -24 } },
+    { "name": "Parallel Crush", "tags": ["drums", "aggressive"], "params": { "attack": 2, "knee": 0, "makeup": 8, "ratio": 12, "release": 100, "threshold": -36 } }
+  ]
+}

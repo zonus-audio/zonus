@@ -1,0 +1,13 @@
+[package]
+name = "checks"
+description = "Workspace-wide checks that run as tests: the crate dependency rule, no hardcoded keys, no mention of the old framework."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"

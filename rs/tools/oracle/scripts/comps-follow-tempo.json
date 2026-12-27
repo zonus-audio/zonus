@@ -1,0 +1,12 @@
+{ "ops": [
+  { "op": "set", "box": "root", "key": "tempoPoints", "value": [ {"beat": 0.0, "bpm": 100.0, "ramp": true}, {"beat": 8.0, "bpm": 140.0, "ramp": true} ] },
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addCompGroup", "track": "$a", "start": 24000, "length": 96000, "as": "cg" },
+  { "op": "addTake", "comp": "$cg", "sourceFile": "/t1.wav", "offset": 0, "length": 96000, "name": "T1", "as": "k1" },
+  { "op": "set", "box": "$cg", "key": "followTempo", "value": true },
+  { "op": "trimComp", "comp": "$cg", "delta": 4800, "left": true },
+  { "op": "setTakeEdit", "take": "$k1", "slide": 0, "trimLeft": 10, "trimRight": 10 },
+  { "op": "growCompRegion", "comp": "$cg", "start": 0, "end": 150000 },
+  { "op": "duplicateComps", "comps": ["$cg"], "as": "dup" },
+  { "op": "splitComp", "comp": "$dup", "at": 200000, "as": "half" }
+] }

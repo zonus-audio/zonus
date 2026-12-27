@@ -1,0 +1,16 @@
+{ "ops": [
+  { "op": "set", "box": "root", "key": "tempoPoints", "value": [ {"beat": 0.0, "bpm": 120.0, "ramp": true}, {"beat": 16.0, "bpm": 120.0, "ramp": true}, {"beat": 32.0, "bpm": 60.0, "ramp": true} ] },
+  { "op": "addTrack", "name": "T", "as": "t" },
+  { "op": "addClip", "track": "$t", "name": "f", "start": 0, "offset": 0, "length": 96000, "as": "f" },
+  { "op": "set", "box": "$f", "key": "followTempo", "value": true },
+  { "op": "set", "box": "$f", "key": "followBeats", "value": 4.0 },
+  { "op": "set", "box": "$f", "key": "warpMarkers", "value": [ {"srcSec": 0.5, "dstSec": 0.5}, {"srcSec": 1.0, "dstSec": 1.1, "auto": true, "beat": 2.0} ] },
+  { "op": "moveClip", "clip": "$f", "start": 480000 },
+  { "op": "trimClip", "clip": "$f", "start": 480000, "offset": 1000, "length": 50000 },
+  { "op": "splitClip", "clip": "$f", "at": 500000, "as": "g" },
+  { "op": "addClip", "track": "$t", "name": "h", "start": 520000, "offset": 0, "length": 40000, "as": "h" },
+  { "op": "moveClips", "clips": ["$h"], "delta": -5000 },
+  { "op": "undo" },
+  { "op": "undo" },
+  { "op": "redo" }
+] }

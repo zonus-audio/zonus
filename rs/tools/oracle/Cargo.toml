@@ -1,0 +1,24 @@
+[package]
+name = "oracle"
+description = "Compares the documents and renders of a private corpus with the answers recorded for them."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+zonus-box = { path = "../../crates/zonus-box" }
+zonus-model = { path = "../../crates/zonus-model" }
+zonus-engine = { path = "../../crates/zonus-engine" }
+# The app's device factory, so a render makes its devices as the app does.
+zonus-device-chain = { path = "../../crates/zonus-device-chain" }
+# The devices' CLAP bundle as the engine's DeviceFactory (P4 step 6's render oracle).
+zonus-plugin-api.workspace = true
+zonus-plugin-host.workspace = true
+zip = { version = "=9.0.5", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+zonus-io-api.workspace = true
+# The Shunt test's DC source.
+zonus-wav.workspace = true

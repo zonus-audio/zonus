@@ -1,0 +1,17 @@
+{ "ops": [
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addTrack", "name": "B", "as": "b" },
+  { "op": "addClip", "track": "$a", "name": "clip", "start": 48000, "offset": 0, "length": 24000, "as": "c" },
+  { "op": "addCompGroup", "track": "$a", "start": 96000, "length": 48000, "as": "cg" },
+  { "op": "addTake", "comp": "$cg", "sourceFile": "/t1.wav", "offset": 0, "length": 48000, "name": "T1", "as": "k1" },
+  { "op": "addMidiClip", "track": "$a", "start": 1920, "offset": 0, "length": 1920, "name": "M", "notes": [ {"t": 0, "len": 480, "n": 60} ], "as": "m" },
+  { "op": "addMidiClip", "track": "$b", "start": 0, "offset": 0, "length": 3840, "name": "Under", "notes": [ {"t": 0, "len": 480, "n": 62} ], "as": "u" },
+  { "op": "moveSelection", "clips": ["$c"], "comps": ["$cg"], "delta": 24000, "laneDelta": 0,
+    "midi": [ {"clip": "$m", "start": 2880, "offset": 0, "length": 1920, "target": "$b"} ] },
+  { "op": "undo" },
+  { "op": "redo" },
+  { "op": "moveSelection", "clips": [], "comps": [], "delta": 1000, "laneDelta": 0,
+    "midi": [ {"clip": "$m", "start": 0, "offset": 480, "length": 960, "target": "$a"} ] },
+  { "op": "moveSelection", "clips": ["$c"], "comps": [], "delta": 0, "laneDelta": 0,
+    "midi": [ {"clip": "$m", "start": 9999, "offset": 0, "length": 100, "target": "$a"} ] }
+] }

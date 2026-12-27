@@ -1,0 +1,10 @@
+{
+  "device": "expander",
+  "presets": [
+    { "name": "Gentle 2:1", "tags": ["subtle"], "params": { "attack": 3, "hold": 0, "hyst": 2, "ratio": 2, "range": -20, "release": 250, "scext": 0, "threshold": -40 } },
+    { "name": "Drum Tighten", "tags": ["drums", "tight"], "params": { "attack": 0.5, "hold": 0, "hyst": 3, "ratio": 4, "range": -30, "release": 120, "scext": 0, "threshold": -32 } },
+    { "name": "Room Down", "tags": ["drums"], "params": { "attack": 10, "hold": 0, "hyst": 2, "ratio": 2.5, "range": -14, "release": 400, "scext": 0, "scfreq": 150, "threshold": -36 } },
+    { "name": "Vocal Cleanup", "tags": ["vocal", "clean"], "params": { "attack": 5, "hold": 20, "hyst": 3, "ratio": 3, "range": -18, "release": 300, "scext": 0, "scfreq": 120, "threshold": -44 } },
+    { "name": "Near-Gate 12:1", "tags": ["drums", "tight"], "params": { "attack": 0.5, "hold": 10, "hyst": 5, "ratio": 12, "range": -50, "release": 150, "scext": 0, "threshold": -34 } }
+  ]
+}

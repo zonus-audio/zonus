@@ -1,0 +1,12 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addTrack", "name": "Double", "as": "b"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "addClip", "track": "$b", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 96000, "offset": 0, "length": 192000, "as": "cb"},
+  {"op": "addClip", "track": "$a", "name": "take-c.wav", "sourceFile": "take-c.wav", "sourceRate": 48000.0, "start": 240000, "offset": 0, "length": 96000, "as": "cc"},
+  {"op": "setClipGain", "clip": "$ca", "value": 0.5},
+  {"op": "setClipGain", "clip": "$cb", "value": 1.75},
+  {"op": "setClipFadeIn", "clip": "$cb", "length": 4800, "curve": 2},
+  {"op": "setClipFadeOut", "clip": "$ca", "length": 9600, "curve": 1},
+  {"op": "clipsToComp", "clips": ["$ca", "$cb", "$cc"], "as": "cg"}
+] }

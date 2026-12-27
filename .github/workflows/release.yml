@@ -1,0 +1,151 @@
+# Prepares a release from a tag `v<version>`: the checks and the package on each system, the source
+# archive and the checksums, and a draft release that holds them. Nobody but the maintainers sees a
+# draft, and nothing is public until one of them publishes it.
+#
+# Started by hand it is a rehearsal: the same files, kept as an artifact of the run, and no release.
+name: Release
+run-name: ${{ github.event_name == 'push' && format('Release {0}', github.ref_name) || format('Release rehearsal on {0}', github.ref_name) }}
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      # The whole history, to see which branch the tag is on.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Read the version and check the tag against it
+        id: version
+        run: |
+          version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' rs/Cargo.toml | head -1)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(beta|rc)\.[0-9]+)?$ ]] \
+            || { echo "::error::rs/Cargo.toml has the version '$version'"; exit 1; }
+          [[ -s "docs/release-notes/$version.md" ]] \
+            || { echo "::error::docs/release-notes/$version.md is missing"; exit 1; }
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            [[ "$GITHUB_REF_NAME" == "v$version" ]] \
+              || { echo "::error::the tag is $GITHUB_REF_NAME and rs/Cargo.toml has $version"; exit 1; }
+            git branch -r --contains "$GITHUB_SHA" | grep -qE '^ *origin/(main|release/.+)$' \
+              || { echo "::error::$GITHUB_REF_NAME is on neither main nor a release branch"; exit 1; }
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [macos-15, ubuntu-24.04, windows-2025]
+    uses: ./.github/workflows/ci.yml
+    with:
+      system: ${{ matrix.system }}
+      tests: true
+      package: true
+
+  # The source of exactly these packages with the five libraries, which the GPL asks for.
+  source:
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/prepare
+
+      - name: Pack the source
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: python3 rs/scripts/source-archive.py "Zonus-$VERSION-source.tar.gz"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Zonus-${{ needs.version.outputs.version }}-source
+          path: Zonus-*-source.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  collect:
+    needs: [version, build, source]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Zonus-*
+          merge-multiple: true
+          path: release
+
+      - name: Check that every file is there and write the checksums
+        working-directory: release
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          expected=("Zonus-$VERSION-Linux-x64.tar.gz" "Zonus-$VERSION-Windows-x64.zip"
+            "Zonus-$VERSION-macOS-arm64.dmg" "Zonus-$VERSION-source.tar.gz")
+          diff <(printf '%s\n' "${expected[@]}" | LC_ALL=C sort) <(ls | LC_ALL=C sort)
+          sha256sum "${expected[@]}" | tee SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ needs.version.outputs.version }}
+          path: release/*
+          if-no-files-found: error
+          retention-days: 3
+
+  # The only job that can write to the repository. It runs none of its code.
+  draft:
+    if: ${{ github.event_name == 'push' }}
+    needs: [version, collect]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/release-notes
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ needs.version.outputs.version }}
+          path: release
+
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          # A run repeated after a failure replaces the files of its draft, never those of a public release.
+          if draft="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)"; then
+            [[ "$draft" == "true" ]] || { echo "::error::$TAG is already published"; exit 1; }
+            gh release upload "$TAG" release/* --clobber
+          else
+            args=(--draft --verify-tag --title "Zonus $VERSION" --notes-file "docs/release-notes/$VERSION.md")
+            [[ "$VERSION" == *-* ]] && args+=(--prerelease)
+            gh release create "$TAG" release/* "${args[@]}"
+          fi

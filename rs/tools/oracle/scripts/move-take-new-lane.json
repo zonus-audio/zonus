@@ -1,0 +1,13 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addTrack", "name": "Double", "as": "b"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 96000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 96000, "offset": 0, "length": 96000, "as": "cb"},
+  {"op": "addClip", "track": "$b", "name": "take-c.wav", "sourceFile": "take-c.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 96000, "as": "cc"},
+  {"op": "addCompGroup", "track": "$a", "start": 192000, "length": 96000, "as": "cg1"},
+  {"op": "addCompGroup", "track": "$b", "start": 192000, "length": 96000, "as": "cg2"},
+  {"op": "moveClipToCompAsTake", "clip": "$ca", "comp": "$cg1", "newLane": true, "at": 192000, "as": "k1"},
+  {"op": "moveClipToCompAsTake", "clip": "$cb", "comp": "$cg1", "newLane": true, "at": 196000, "as": "k2"},
+  {"op": "moveClipToCompAsTake", "clip": "$cc", "comp": "$cg2", "newLane": true, "at": 192000, "as": "k3"},
+  {"op": "moveTakeToComp", "take": "$k1", "comp": "$cg2", "newLane": true, "at": 200000, "as": "m"}
+] }

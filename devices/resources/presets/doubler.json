@@ -1,0 +1,13 @@
+{
+  "device": "doubler",
+  "presets": [
+    { "name": "Two Guitars", "tags": ["guitar", "wide"], "params": { "dubs": 1, "tightness": 0.6, "effect": 0.55, "dry": 1, "lock": 1, "damp": 0.25, "pan1": 1, "pan2": -1, "pan3": 0.45, "drypan": 0 } },
+    { "name": "One Dub Wide", "tags": ["wide"], "params": { "dubs": 0, "tightness": 0.55, "effect": 0.7, "dry": 1, "lock": 1, "damp": 0.25, "pan1": 1, "drypan": -0.65 } },
+    { "name": "Tight Double", "tags": ["tight"], "params": { "dubs": 1, "tightness": 0.92, "effect": 0.5, "dry": 1, "lock": 1, "damp": 0.15, "pan1": 0.7, "pan2": -0.7, "drypan": 0 } },
+    { "name": "Loose Three", "tags": ["wide"], "params": { "dubs": 2, "tightness": 0.25, "effect": 0.5, "dry": 1, "lock": 1, "damp": 0.4, "pan1": 1, "pan2": -1, "pan3": 0.35, "drypan": 0 } },
+    { "name": "Vocal Thicken", "tags": ["vocal"], "params": { "dubs": 1, "tightness": 0.8, "effect": 0.35, "dry": 1, "lock": 1, "damp": 0.35, "pan1": 0.45, "pan2": -0.45, "drypan": 0 } },
+    { "name": "Wall of Guitars", "tags": ["guitar", "wide", "aggressive"], "params": { "dubs": 2, "tightness": 0.4, "effect": 0.75, "dry": 0.8, "lock": 1, "damp": 0.3, "pan1": 1, "pan2": -1, "pan3": -0.4, "drypan": 0.3 } },
+    { "name": "Mono Thickener", "tags": ["subtle"], "params": { "dubs": 0, "tightness": 0.85, "effect": 0.4, "dry": 1, "lock": 1, "damp": 0.2, "pan1": 0, "drypan": 0 } },
+    { "name": "Sloppy Punk", "tags": ["guitar", "aggressive"], "params": { "dubs": 1, "tightness": 0.05, "effect": 0.6, "dry": 1, "lock": 0, "damp": 0.5, "pan1": 1, "pan2": -1, "drypan": 0 } }
+  ]
+}

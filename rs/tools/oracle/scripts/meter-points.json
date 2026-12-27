@@ -1,0 +1,19 @@
+{ "ops": [
+  { "op": "setTimeSignature", "num": 3, "den": 4 },
+  { "op": "addMeterPoint", "bar": 4, "num": 6, "den": 8 },
+  { "op": "addMeterPoint", "bar": 4, "num": 7, "den": 8 },
+  { "op": "addMeterPoint", "bar": 2, "num": 5, "den": 4 },
+  { "op": "setMeterPoint", "index": 1, "bar": 3, "num": 2, "den": 2 },
+  { "op": "setMeterPoint", "index": 9, "bar": 1, "num": 2, "den": 2 },
+  { "op": "removeMeterPoint", "index": 5 },
+  { "op": "removeMeterPoint", "index": 0 },
+  { "op": "undo" },
+  { "op": "setMeterPoints", "points": [ {"bar": -1, "num": 0, "den": 0}, {"bar": 3, "num": 5, "den": 8}, {"bar": 3, "num": 9, "den": 8}, {"bar": 7, "num": 12, "den": 16} ] },
+  { "op": "undo" },
+  { "op": "redo" },
+  { "op": "removeMeterPoint", "index": 1 },
+  { "op": "setMeterPoints", "points": [] },
+  { "op": "undo" },
+  { "op": "set", "box": "root", "key": "meterPoints", "value": [ {"bar": 2}, {"num": 7}, {"bar": 5, "den": 8} ] },
+  { "op": "addMeterPoint", "bar": 9, "num": 3, "den": 2 }
+] }

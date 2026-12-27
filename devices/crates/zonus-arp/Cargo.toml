@@ -1,0 +1,11 @@
+[package]
+name = "zonus-arp"
+description = "The arpeggiator the Zonus devices share: Live's eighteen styles over octaves, an offset and a scale transposition, a swung grid on the song's beats, and a step lane of rests, ties, levels, ratchets and octaves."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+# `Lcg48`, which the random orders are drawn from.
+zonus-dsp.workspace = true

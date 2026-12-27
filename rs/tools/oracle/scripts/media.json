@@ -1,0 +1,23 @@
+{ "ops": [
+  { "op": "addTrack", "name": "T", "as": "t" },
+  { "op": "addTrack", "name": "U", "as": "u" },
+  { "op": "addClip", "track": "$t", "name": "vox", "start": 0, "offset": 0, "length": 4800, "sourceFile": "/old/Vox.wav", "sourceRate": 48000.0, "as": "vox" },
+  { "op": "addClip", "track": "$t", "name": "vox2", "start": 9600, "offset": 0, "length": 2400, "sourceFile": "/old/Vox.wav", "sourceRate": 48000.0, "as": "vox2" },
+  { "op": "addClip", "track": "$u", "name": "bass", "start": 0, "offset": 0, "length": 4800, "sourceFile": "/old/Bass.wav", "sourceRate": 44100.0, "as": "bass" },
+  { "op": "registerMediaSource", "file": "/old/Orphan.wav", "rate": 96000.0 },
+  { "op": "registerMediaSource", "file": "/old/Other orphan.wav", "rate": 22050.0 },
+  { "op": "removeMediaSource", "file": "/old/Vox.wav" },
+  { "op": "removeMediaSource", "file": "/old/Orphan.wav" },
+  { "op": "removeMediaSource", "file": "/old/Never registered.wav" },
+  { "op": "addCompGroup", "track": "$u", "start": 48000, "length": 24000, "as": "cg" },
+  { "op": "addTake", "comp": "$cg", "sourceFile": "lost.wav", "offset": 0, "length": 24000, "name": "take 1", "as": "k1" },
+  { "op": "addTake", "comp": "$cg", "sourceFile": "kept.wav", "offset": 0, "length": 24000, "name": "take 2", "as": "k2" },
+  { "op": "relinkMedia", "clip": "$vox", "file": "Vox (found).wav", "rate": 44100.0 },
+  { "op": "relinkMedia", "media": "lost.wav", "file": "Lost take.wav", "rate": 48000.0 },
+  { "op": "undo" },
+  { "op": "redo" },
+  { "op": "relinkMedia", "media": "nothing names this.wav", "file": "Unused.wav", "rate": 32000.0 },
+  { "op": "removeClips", "clips": ["$bass"], "ripple": 0 },
+  { "op": "removeMediaSource", "file": "/old/Bass.wav" },
+  { "op": "undo" }
+] }

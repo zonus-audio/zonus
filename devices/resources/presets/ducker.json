@@ -1,0 +1,10 @@
+{
+  "device": "ducker",
+  "presets": [
+    { "name": "Duck (kick)", "tags": ["drums"], "params": { "attack": 5, "hold": 30, "hyst": 2, "range": -9, "release": 180, "scext": 1, "threshold": -30 } },
+    { "name": "Duck (voice-over)", "tags": ["vocal"], "params": { "attack": 20, "hold": 250, "hyst": 3, "range": -14, "release": 600, "scext": 1, "scfreq": 150, "threshold": -35 } },
+    { "name": "Bass Under Kick", "tags": ["bass", "drums"], "params": { "attack": 2, "hold": 20, "hyst": 2, "range": -6, "release": 120, "scext": 1, "scfreq": 60, "threshold": -26 } },
+    { "name": "Pumping Pad", "tags": ["keys"], "params": { "attack": 1, "hold": 10, "hyst": 1, "range": -12, "release": 350, "scext": 1, "threshold": -32 } },
+    { "name": "Gentle Sit-Back", "tags": ["subtle"], "params": { "attack": 30, "hold": 150, "hyst": 4, "range": -4, "release": 500, "scext": 1, "scfreq": 200, "threshold": -38 } }
+  ]
+}

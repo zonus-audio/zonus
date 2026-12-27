@@ -1,0 +1,10 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 12000, "length": 48000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 96000, "offset": 6000, "length": 48000, "as": "cb"},
+  {"op": "setClipLooped", "clip": "$ca", "value": true},
+  {"op": "setClipLooped", "clip": "$cb", "value": true},
+  {"op": "addCompGroup", "track": "$a", "start": 192000, "length": 96000, "as": "cg"},
+  {"op": "moveClipToCompAsTake", "clip": "$ca", "comp": "$cg", "lane": 0, "at": 192000, "as": "k"},
+  {"op": "clipsToComp", "clips": ["$cb"], "as": "cg2"}
+] }

@@ -1,0 +1,45 @@
+{
+  "device": "multitap",
+  "presets": [
+    { "name": "Four Sixteenths", "params": {
+        "sync": 1, "div": 2, "dmod": 0, "feedback": 0, "mix": 0.35,
+        "t1on": 1, "t1pos": 0.25, "t1lvl": 0.9,  "t1pan": -0.6,
+        "t2on": 1, "t2pos": 0.5,  "t2lvl": 0.7,  "t2pan": 0.6,
+        "t3on": 1, "t3pos": 0.75, "t3lvl": 0.55, "t3pan": -0.35,
+        "t4on": 1, "t4pos": 1.0,  "t4lvl": 0.4,  "t4pan": 0.35,
+        "t5on": 0, "t6on": 0, "t7on": 0, "t8on": 0 } },
+    { "name": "Ping-Pong Eighths", "tags": ["wide"], "params": {
+        "sync": 1, "div": 2, "dmod": 0, "feedback": 0.45, "mix": 0.3,
+        "highcut": 6000,
+        "t1on": 1, "t1pos": 0.5, "t1lvl": 0.85, "t1pan": -1.0,
+        "t2on": 1, "t2pos": 1.0, "t2lvl": 0.65, "t2pan": 1.0,
+        "t3on": 0, "t4on": 0, "t5on": 0, "t6on": 0, "t7on": 0, "t8on": 0 } },
+    { "name": "Dotted Trail", "params": {
+        "sync": 1, "div": 3, "dmod": 1, "feedback": 0.35, "mix": 0.28,
+        "lowcut": 180, "highcut": 4500,
+        "t1on": 1, "t1pos": 1.0, "t1lvl": 0.8,  "t1pan": -0.4,
+        "t2on": 1, "t2pos": 2.0, "t2lvl": 0.45, "t2pan": 0.4,
+        "t3on": 0, "t4on": 0, "t5on": 0, "t6on": 0, "t7on": 0, "t8on": 0 } },
+    { "name": "Slapback Pair", "tags": ["vintage"], "params": {
+        "sync": 0, "time": 90, "feedback": 0, "mix": 0.4,
+        "highcut": 7000,
+        "t1on": 1, "t1pos": 1.0, "t1lvl": 0.9,  "t1pan": -0.25,
+        "t2on": 1, "t2pos": 1.4, "t2lvl": 0.35, "t2pan": 0.25,
+        "t3on": 0, "t4on": 0, "t5on": 0, "t6on": 0, "t7on": 0, "t8on": 0 } },
+    { "name": "Cascade", "tags": ["lush"], "params": {
+        "sync": 1, "div": 3, "dmod": 0, "feedback": 0.5, "mix": 0.32,
+        "lowcut": 120, "highcut": 5000,
+        "t1on": 1, "t1pos": 0.25, "t1lvl": 0.85, "t1pan": -0.8,
+        "t2on": 1, "t2pos": 0.5,  "t2lvl": 0.65, "t2pan": 0.5,
+        "t3on": 1, "t3pos": 0.75, "t3lvl": 0.5,  "t3pan": -0.3,
+        "t4on": 1, "t4pos": 1.0,  "t4lvl": 0.38, "t4pan": 0.15,
+        "t5on": 1, "t5pos": 1.5,  "t5lvl": 0.26, "t5pan": -0.1,
+        "t6on": 1, "t6pos": 2.0,  "t6lvl": 0.18, "t6pan": 0.05,
+        "t7on": 0, "t8on": 0 } },
+    { "name": "Wide Doubles", "tags": ["wide"], "params": {
+        "sync": 0, "time": 300, "feedback": 0, "mix": 0.5,
+        "t1on": 1, "t1pos": 0.06, "t1lvl": 0.8, "t1pan": -1.0,
+        "t2on": 1, "t2pos": 0.09, "t2lvl": 0.8, "t2pan": 1.0,
+        "t3on": 0, "t4on": 0, "t5on": 0, "t6on": 0, "t7on": 0, "t8on": 0 } }
+  ]
+}

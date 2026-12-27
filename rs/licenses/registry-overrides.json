@@ -1,0 +1,168 @@
+{
+  "packages": {
+    "accesskit-0.25.1": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "accesskit-0.25.2": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "accesskit_atspi_common-0.21.0": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "accesskit_consumer-0.39.1": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "accesskit_macos-0.27.1": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "accesskit_unix-0.24.0": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "accesskit_windows-0.35.1": [
+      "accesskit-LICENSE-APACHE",
+      "accesskit-LICENSE-MIT",
+      "accesskit-LICENSE.chromium"
+    ],
+    "block2-0.6.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "clipboard-win-5.4.1": [
+      "clipboard-win-LICENSE"
+    ],
+    "com-scrape-types-0.1.1": [
+      "vst3-rs-LICENSE-APACHE",
+      "vst3-rs-LICENSE-MIT"
+    ],
+    "cookie-factory-0.3.3": [
+      "cookie-factory-MIT.txt",
+      "cookie-factory-dep5"
+    ],
+    "dispatch2-0.3.1": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "gl_generator-0.14.0": [
+      "gl-rs-LICENSE"
+    ],
+    "khronos_api-3.1.0": [
+      "gl-rs-LICENSE"
+    ],
+    "objc-sys-0.3.5": [
+      "objc2-LICENSE.txt"
+    ],
+    "objc2-0.5.3": [
+      "objc2-LICENSE.txt"
+    ],
+    "objc2-0.6.5": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-app-kit-0.2.2": [
+      "objc2-LICENSE.txt"
+    ],
+    "objc2-app-kit-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-audio-toolbox-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-audio-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-audio-types-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-foundation-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-graphics-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-midi-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-text-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-core-video-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-encode-4.1.0": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-foundation-0.2.2": [
+      "objc2-LICENSE.txt"
+    ],
+    "objc2-foundation-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-metal-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "objc2-quartz-core-0.3.2": [
+      "objc2-LICENSE.md",
+      "MIT-template.txt"
+    ],
+    "profiling-1.0.18": [
+      "profiling-LICENSE-APACHE",
+      "profiling-LICENSE-MIT"
+    ],
+    "realfft-3.5.0": [
+      "realfft-NOTICE.txt",
+      "MIT-template.txt"
+    ],
+    "spirv-0.4.0+sdk-1.4.341.0": [
+      "rspirv-LICENSE"
+    ],
+    "taffy-0.15.0": [
+      "taffy-LICENSE"
+    ],
+    "taffy-0.15.1": [
+      "taffy-LICENSE"
+    ]
+  },
+  "sources": {
+    "MIT-template.txt": "https://opensource.org/license/mit",
+    "accesskit-LICENSE-APACHE": "https://github.com/AccessKit/accesskit/blob/ce8164ba92995cfa86005b6259115e08c8244253/LICENSE-APACHE",
+    "accesskit-LICENSE-MIT": "https://github.com/AccessKit/accesskit/blob/ce8164ba92995cfa86005b6259115e08c8244253/LICENSE-MIT",
+    "accesskit-LICENSE.chromium": "https://github.com/AccessKit/accesskit/blob/ce8164ba92995cfa86005b6259115e08c8244253/LICENSE.chromium",
+    "clipboard-win-LICENSE": "https://github.com/DoumanAsh/clipboard-win/blob/3b27cf2bfd1adcfa6e0264eb51c1025ddaf0f342/LICENSE",
+    "cookie-factory-MIT.txt": "https://github.com/rust-bakery/cookie-factory/blob/d36b805dbd7dd65f2df947235c5bcc573afe2c76/LICENSES/MIT.txt",
+    "cookie-factory-dep5": "https://github.com/rust-bakery/cookie-factory/blob/d36b805dbd7dd65f2df947235c5bcc573afe2c76/.reuse/dep5",
+    "gl-rs-LICENSE": "https://github.com/brendanzab/gl-rs/blob/ea503e8d5fb6d73c6030e6191ce738cd3bf3433e/LICENSE",
+    "objc2-LICENSE.md": "https://github.com/madsmtm/objc2/blob/d7d2fa23ceaa5e6096c923b081040e5d81b3b9df/LICENSE.md",
+    "objc2-LICENSE.txt": "https://github.com/madsmtm/objc2/blob/5237cbf081d04ef75a1f6a207b4018e7c1ae7438/LICENSE.txt",
+    "profiling-LICENSE-APACHE": "https://github.com/aclysma/profiling/blob/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE",
+    "profiling-LICENSE-MIT": "https://github.com/aclysma/profiling/blob/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT",
+    "realfft-NOTICE.txt": "https://github.com/HEnquist/realfft/blob/d0d4eee0525fd27c96c8a046d6d107acd5ed84a6/README.md",
+    "rspirv-LICENSE": "https://github.com/gfx-rs/rspirv/blob/8afc3d0ac8e158128cd1410bb2e4b4c26ab11bb4/LICENSE",
+    "taffy-LICENSE": "https://github.com/DioxusLabs/taffy/blob/eb6450694f33e2b7413e40677f230ff63f0fc194/LICENSE",
+    "vst3-rs-LICENSE-APACHE": "https://github.com/coupler-rs/vst3-rs/blob/33f1859fbdcfa247c1fdd17d565cb5285860e4ce/LICENSE-APACHE",
+    "vst3-rs-LICENSE-MIT": "https://github.com/coupler-rs/vst3-rs/blob/33f1859fbdcfa247c1fdd17d565cb5285860e4ce/LICENSE-MIT"
+  }
+}

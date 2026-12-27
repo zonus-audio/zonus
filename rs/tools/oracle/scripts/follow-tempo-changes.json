@@ -1,0 +1,23 @@
+{ "ops": [
+  { "op": "addTempoPoint", "beat": 8.0, "bpm": 90.0, "ramp": true },
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addClip", "track": "$a", "name": "f", "start": 24000, "offset": 1000, "length": 120000, "as": "f" },
+  { "op": "addClip", "track": "$a", "name": "g", "start": 300000, "offset": 0, "length": 48000, "as": "g" },
+  { "op": "addWarpMarker", "clip": "$f", "source": 60000 },
+  { "op": "setClipFollowTempo", "clip": "$f", "value": true },
+  { "op": "setClipFollowTempo", "clip": "$g", "value": true },
+  { "op": "addTempoPoint", "beat": 4.0, "bpm": 150.0, "ramp": false },
+  { "op": "setTempoPointBpm", "index": 2, "bpm": 70.0 },
+  { "op": "moveWarpMarker", "clip": "$f", "index": 1, "dst": 70000 },
+  { "op": "setTempo", "bpm": 133.0 },
+  { "op": "setGridBeatOffset", "value": 1.5 },
+  { "op": "addTempoPointAtTime", "seconds": 3.3 },
+  { "op": "removeWarpMarker", "clip": "$f", "index": 1 },
+  { "op": "undo" },
+  { "op": "setTempoPointRamp", "index": 1, "ramp": true },
+  { "op": "moveTempoPoint", "index": 1, "beat": 5.0, "bpm": 160.0 },
+  { "op": "setClipFollowTempo", "clip": "$g", "value": false },
+  { "op": "setGridBeatOffset", "value": -3.0 },
+  { "op": "undo" },
+  { "op": "redo" }
+] }

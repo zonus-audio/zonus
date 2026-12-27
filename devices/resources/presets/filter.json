@@ -1,0 +1,15 @@
+{
+  "device": "filter",
+  "presets": [
+    { "name": "Auto-Wah", "tags": ["guitar"], "params": { "source": 1, "shape": 1, "cutoff": 300, "reso": 0.6, "range": 3, "sens": -24, "attack": 8, "release": 120, "mix": 1 } },
+    { "name": "Funk Wah", "tags": ["guitar"], "params": { "source": 1, "shape": 1, "cutoff": 400, "reso": 0.8, "range": 2.5, "sens": -18, "attack": 3, "release": 70, "mix": 1 } },
+    { "name": "Slow Swell", "tags": ["subtle"], "params": { "source": 1, "shape": 0, "cutoff": 200, "reso": 0.4, "range": 4, "sens": -30, "attack": 60, "release": 400, "mix": 1 } },
+    { "name": "Bass Envelope", "tags": ["bass"], "params": { "source": 1, "shape": 0, "cutoff": 120, "reso": 0.65, "range": 2.5, "sens": -20, "attack": 5, "release": 150, "scfreq": 20, "mix": 1 } },
+    { "name": "LFO Sweep", "params": { "source": 2, "shape": 1, "cutoff": 250, "reso": 0.7, "range": 3.5, "rate": 0.8, "mix": 1 } },
+    { "name": "Tremolo Wah", "tags": ["guitar"], "params": { "source": 2, "shape": 1, "cutoff": 500, "reso": 0.85, "range": 2, "rate": 5.5, "mix": 1 } },
+    { "name": "Parked Wah", "tags": ["guitar"], "params": { "source": 0, "shape": 1, "cutoff": 800, "reso": 0.9, "range": 0, "mix": 1 } },
+    { "name": "Low Pass Tone", "tags": ["dark"], "params": { "source": 0, "shape": 0, "cutoff": 3000, "reso": 0.2, "range": 0, "mix": 1 } },
+    { "name": "Rumble Cut", "tags": ["tight"], "params": { "source": 0, "shape": 2, "cutoff": 120, "reso": 0.15, "range": 0, "mix": 1 } },
+    { "name": "Ducked Wah (sidechain)", "tags": ["guitar"], "params": { "source": 1, "shape": 1, "cutoff": 350, "reso": 0.7, "range": 3, "sens": -22, "attack": 4, "release": 100, "scext": 1, "mix": 1 } }
+  ]
+}

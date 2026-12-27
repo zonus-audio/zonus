@@ -1,0 +1,10 @@
+{
+  "device": "dimension",
+  "presets": [
+    { "name": "Default", "params": { "width": 1.2, "bassmono": 120, "space": 0.3, "rate": 0.4, "mix": 1.0 } },
+    { "name": "Wide", "tags": ["wide"], "params": { "width": 1.6, "bassmono": 150, "space": 0.5, "rate": 0.3, "mix": 1.0 } },
+    { "name": "Mono to Stereo", "tags": ["wide"], "params": { "width": 1.0, "bassmono": 100, "space": 0.8, "rate": 0.35, "mix": 1.0 } },
+    { "name": "Tight Low, Wide High", "tags": ["wide", "tight"], "params": { "width": 1.4, "bassmono": 250, "space": 0.4, "rate": 0.4, "mix": 1.0 } },
+    { "name": "Narrow", "tags": ["subtle"], "params": { "width": 0.5, "bassmono": 20, "space": 0.0, "rate": 0.4, "mix": 1.0 } }
+  ]
+}

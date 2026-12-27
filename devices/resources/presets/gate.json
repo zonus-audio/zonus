@@ -1,0 +1,10 @@
+{
+  "device": "gate",
+  "presets": [
+    { "name": "Gate", "params": { "attack": 1, "hold": 50, "hyst": 3, "range": -60, "release": 200, "scext": 0, "threshold": -40 } },
+    { "name": "Tight Drum Gate", "tags": ["drums", "tight"], "params": { "attack": 0.3, "hold": 20, "hyst": 6, "range": -70, "release": 80, "scext": 0, "threshold": -28 } },
+    { "name": "Noise Gate", "tags": ["clean"], "params": { "attack": 5, "hold": 120, "hyst": 4, "range": -30, "release": 400, "scext": 0, "scfreq": 120, "threshold": -55 } },
+    { "name": "Guitar Amp Hiss", "tags": ["guitar", "clean"], "params": { "attack": 2, "hold": 80, "hyst": 5, "range": -40, "release": 250, "scext": 0, "scfreq": 200, "threshold": -48 } },
+    { "name": "Hard Chop", "tags": ["drums", "aggressive"], "params": { "attack": 0.2, "hold": 5, "hyst": 8, "range": -80, "release": 30, "scext": 0, "threshold": -24 } }
+  ]
+}

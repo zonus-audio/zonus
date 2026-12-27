@@ -1,0 +1,11 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "addClip", "track": "$a", "name": "take-b.wav", "sourceFile": "take-b.wav", "sourceRate": 48000.0, "start": 288000, "offset": 0, "length": 192000, "as": "cb"},
+  {"op": "setClipStretchRatio", "clip": "$ca", "ratio": 1.5},
+  {"op": "setClipPhaseInvert", "clip": "$ca", "value": true},
+  {"op": "setClipTranspose", "clip": "$ca", "value": 3.0},
+  {"op": "setClipChannelMode", "clip": "$cb", "mode": 1, "channel": 0},
+  {"op": "setClipReversed", "clip": "$cb", "value": true},
+  {"op": "clipsToComp", "clips": ["$ca", "$cb"], "as": "cg"}
+] }

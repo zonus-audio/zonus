@@ -1,0 +1,10 @@
+{
+  "device": "enhancer",
+  "presets": [
+    { "name": "Default", "params": { "hffreq": 3000, "hfamt": 0.3, "lffreq": 120, "lfamt": 0.2, "mix": 1.0 } },
+    { "name": "Air", "tags": ["bright"], "params": { "hffreq": 6000, "hfamt": 0.45, "lffreq": 100, "lfamt": 0.0, "mix": 1.0 } },
+    { "name": "Vocal Presence", "tags": ["vocal", "bright"], "params": { "hffreq": 4000, "hfamt": 0.35, "lffreq": 150, "lfamt": 0.1, "mix": 0.8 } },
+    { "name": "Big Bottom", "tags": ["bass"], "params": { "hffreq": 8000, "hfamt": 0.1, "lffreq": 90, "lfamt": 0.5, "mix": 1.0 } },
+    { "name": "Full Fat", "tags": ["warm"], "params": { "hffreq": 3500, "hfamt": 0.4, "lffreq": 110, "lfamt": 0.4, "mix": 1.0 } }
+  ]
+}

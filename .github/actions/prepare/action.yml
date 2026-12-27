@@ -1,0 +1,36 @@
+# What every job needs before it builds: the system's libraries, the Zonus libraries pinned in
+# rs/libs.toml, and the Rust version of rust-toolchain.toml.
+name: Prepare the build
+runs:
+  using: composite
+  steps:
+    # alsa-sys, jack-sys and pipewire-sys look for their libraries at build time, and pipewire-sys
+    # runs bindgen, which needs libclang. The in-process GUI tests draw on Mesa's software Vulkan
+    # driver. X11, Wayland and fontconfig are loaded at run time.
+    - name: Install the system libraries
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq --no-install-recommends \
+          build-essential pkg-config \
+          libasound2-dev libjack-jackd2-dev libpipewire-0.3-dev libclang-dev \
+          mesa-vulkan-drivers libvulkan1
+
+    # Git Bash's ln copies a folder unless MSYS says otherwise, and a crate must not be at two paths.
+    - name: Fetch the Zonus libraries
+      shell: bash
+      env:
+        GIT_TERMINAL_PROMPT: "0"
+        MSYS: winsymlinks:nativestrict
+      run: |
+        rs/scripts/libs.sh fetch
+        mkdir -p devices/.deps
+        for lib in zonus-device-sdk zonus-ui; do
+          ln -s "$PWD/rs/.deps/$lib" "devices/.deps/$lib"
+        done
+
+    - name: Install Rust
+      shell: bash
+      working-directory: rs
+      run: rustup toolchain install

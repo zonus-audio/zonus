@@ -1,0 +1,15 @@
+{
+  "device": "chord",
+  "presets": [
+    { "name": "Clean guitar", "tags": ["guitar", "clean"],            "params": { "capo": 0, "sens": -45, "steady": 300 } },
+    { "name": "DI, quiet room", "tags": ["guitar", "clean"],          "params": { "sens": -55, "steady": 300 } },
+    { "name": "Loud amp in the room", "tags": ["guitar"],    "params": { "sens": -32 } },
+    { "name": "Fingerpicking (fast)", "tags": ["guitar"],    "params": { "steady": 120 } },
+    { "name": "Let it settle (slow)", "tags": ["guitar"],    "params": { "steady": 600 } },
+    { "name": "Capo 1st fret", "tags": ["guitar"],           "params": { "capo": 1 } },
+    { "name": "Capo 2nd fret", "tags": ["guitar"],           "params": { "capo": 2 } },
+    { "name": "Capo 3rd fret", "tags": ["guitar"],           "params": { "capo": 3 } },
+    { "name": "Capo 4th fret", "tags": ["guitar"],           "params": { "capo": 4 } },
+    { "name": "Capo 5th fret", "tags": ["guitar"],           "params": { "capo": 5 } }
+  ]
+}

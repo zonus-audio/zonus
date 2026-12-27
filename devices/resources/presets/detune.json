@@ -1,0 +1,15 @@
+{
+  "device": "detune",
+  "presets": [
+    { "name": "Subtle Thicken", "tags": ["subtle", "guitar"], "params": { "cents": 7, "width": 0.8, "mix": 0.35, "quality": 1, "output": 0 } },
+    { "name": "Classic Rack", "tags": ["wide", "vintage"], "params": { "cents": 12, "width": 1, "mix": 0.5, "quality": 1, "output": 0 } },
+    { "name": "Wide Doubler", "tags": ["guitar", "wide"], "params": { "cents": 18, "width": 1, "mix": 0.6, "quality": 1, "output": -1 } },
+    { "name": "Vocal Sheen", "tags": ["vocal", "lush"], "params": { "cents": 9, "width": 0.9, "mix": 0.3, "quality": 2, "output": 0 } },
+    { "name": "Bass Warmth", "tags": ["bass", "warm"], "params": { "cents": 6, "width": 0.35, "mix": 0.25, "quality": 2, "output": 0 } },
+    { "name": "Chorus Replacement", "tags": ["keys", "lush"], "params": { "cents": 22, "width": 1, "mix": 0.55, "quality": 1, "output": 0 } },
+    { "name": "Seasick", "tags": ["lofi", "aggressive"], "params": { "cents": 45, "width": 1, "mix": 0.7, "quality": 0, "output": -2 } },
+    { "name": "Low Latency Live", "tags": ["guitar", "tight"], "params": { "cents": 14, "width": 1, "mix": 0.45, "quality": 0, "output": 0 } },
+    { "name": "Mono Fatten", "tags": ["mix", "subtle"], "params": { "cents": 8, "width": 0, "mix": 0.3, "quality": 2, "output": 0 } },
+    { "name": "Drum Room Widen", "tags": ["drums", "wide"], "params": { "cents": 11, "width": 1, "mix": 0.25, "quality": 1, "output": 0 } }
+  ]
+}

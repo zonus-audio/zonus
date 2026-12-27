@@ -1,0 +1,28 @@
+[package]
+# The tests are one binary, `tests/app_core.rs`.
+autotests = false
+name = "zonus-app-core"
+description = "Zonus app logic without a GUI: commands, keymaps, view state, dock layout, editor models, settings."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+zonus-agent-protocol = { path = "../zonus-agent-protocol" }
+zonus-box = { path = "../zonus-box" }
+zonus-model = { path = "../zonus-model" }
+zonus-engine = { path = "../zonus-engine" }
+zonus-media.workspace = true
+zonus-dsp.workspace = true
+zonus-plugin-api.workspace = true
+realfft = "3.5"
+
+[dev-dependencies]
+serde_json = "1"
+zonus-wav.workspace = true
+
+[[test]]
+name = "app_core"
+path = "tests/app_core.rs"

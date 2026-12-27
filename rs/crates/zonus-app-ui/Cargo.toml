@@ -1,0 +1,16 @@
+[package]
+name = "zonus-app-ui"
+description = "The Zonus views on the own toolkit; render and delegate, no logic."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+zonus-app-core = { path = "../zonus-app-core" }
+zonus-ui.workspace = true
+
+[dev-dependencies]
+# The themes as the device editors get them, which `theme_set.rs`'s test holds to the app's.
+zonus-theme.workspace = true

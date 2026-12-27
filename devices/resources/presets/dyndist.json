@@ -1,0 +1,15 @@
+{
+  "device": "dyndist",
+  "presets": [
+    { "name": "Mid Scoop Drive", "tags": ["guitar", "aggressive"], "params": { "shape": 3, "ftype": 1, "ffreq": 900, "fq": 0.9, "fgain": 12, "drive": 12, "bias": 0, "mono": 0, "mix": 1, "output": 0 } },
+    { "name": "Presence Grind", "tags": ["guitar", "bright"], "params": { "shape": 4, "ftype": 1, "ffreq": 2600, "fq": 1.2, "fgain": 15, "drive": 18, "bias": 0, "mono": 0, "mix": 1, "output": -1 } },
+    { "name": "Low End Kept Clean", "tags": ["guitar", "clean", "tight"], "params": { "shape": 2, "ftype": 0, "ffreq": 180, "fq": 0.7, "fgain": -16, "drive": 20, "bias": 0, "mono": 0, "mix": 1, "output": 0 } },
+    { "name": "Fizz Tamer", "tags": ["guitar", "dark"], "params": { "shape": 3, "ftype": 2, "ffreq": 4500, "fq": 0.9, "fgain": 16, "drive": 22, "bias": 0, "mono": 0, "mix": 1, "output": -1.5 } },
+    { "name": "Fat Tube Mids", "tags": ["guitar", "warm"], "params": { "shape": 1, "ftype": 1, "ffreq": 700, "fq": 0.6, "fgain": -14, "drive": 14, "bias": 0.35, "mono": 0, "mix": 1, "output": 0 } },
+    { "name": "Bass Distort Only", "tags": ["bass"], "params": { "shape": 4, "ftype": 0, "ffreq": 140, "fq": 0.9, "fgain": 18, "drive": 26, "bias": 0, "mono": 1, "mix": 1, "output": -2 } },
+    { "name": "Parallel Crunch", "tags": ["guitar"], "params": { "shape": 5, "ftype": 1, "ffreq": 1200, "fq": 0.9, "fgain": 10, "drive": 30, "bias": 0, "mono": 0, "mix": 0.4, "output": 0 } },
+    { "name": "Wide Fuzz", "tags": ["guitar", "wide", "aggressive"], "params": { "shape": 5, "ftype": 1, "ffreq": 1800, "fq": 1.5, "fgain": 8, "drive": 36, "bias": -0.4, "mono": 0, "mix": 1, "output": -3 } },
+    { "name": "Gentle Tape Tilt", "tags": ["subtle", "warm"], "params": { "shape": 0, "ftype": 2, "ffreq": 3000, "fq": 0.9, "fgain": -10, "drive": 8, "bias": 0, "mono": 0, "mix": 0.7, "output": 0 } },
+    { "name": "Folded Mids", "tags": ["aggressive"], "params": { "shape": 6, "ftype": 1, "ffreq": 1000, "fq": 2, "fgain": 14, "drive": 20, "bias": 0, "mono": 0, "mix": 0.5, "output": -2 } }
+  ]
+}

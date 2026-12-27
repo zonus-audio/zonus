@@ -1,0 +1,11 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Guitar", "as": "a"},
+  {"op": "addClip", "track": "$a", "name": "take.wav", "sourceFile": "take.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "c"},
+  {"op": "trimClip", "clip": "$c", "start": 8000, "offset": 8000, "length": 172000},
+  {"op": "addWarpMarkerAtOutput", "clip": "$c", "output": 33333},
+  {"op": "moveWarpMarker", "clip": "$c", "index": 0, "dst": 42333},
+  {"op": "clipsToComp", "clips": ["$c"], "as": "cg"},
+  {"op": "setCompFollowTempo", "comp": "$cg", "value": true},
+  {"op": "addTempoPoint", "beat": 4.0, "bpm": 90.0, "ramp": false},
+  {"op": "addTempoPoint", "beat": 8.0, "bpm": 140.0, "ramp": true}
+] }

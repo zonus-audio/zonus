@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in Zonus does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public, so attach only audio and projects you may share.
+        Report a security problem [privately](https://github.com/zonus-audio/zonus/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw or heard, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Zonus version
+      description: Help > About, or the commit you built.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows]
+    validations:
+      required: true
+  - type: input
+    id: system-version
+    attributes:
+      label: System version and processor
+      placeholder: macOS 26.1, Apple silicon
+  - type: textarea
+    id: sound
+    attributes:
+      label: For a sound or recording problem
+      value: |
+        Audio interface:
+        Driver or backend (CoreAudio, PipeWire, JACK, ALSA, WASAPI, ASIO):
+        Sample rate and buffer size:
+  - type: textarea
+    id: plugin
+    attributes:
+      label: For a plug-in problem
+      value: |
+        Plug-in name and version:
+        Format (CLAP, VST3, AU, LV2, JSFX):
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, the text of an error, or a small project that shows the problem.

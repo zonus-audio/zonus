@@ -1,0 +1,2 @@
+// The executable's icon, which Explorer and shortcuts show (`build.rs`): `src/icon.rs` writes it.
+1 ICON "zonus.ico"

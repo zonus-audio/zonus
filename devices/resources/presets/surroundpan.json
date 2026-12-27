@@ -1,0 +1,12 @@
+{
+  "device": "surroundpan",
+  "presets": [
+    { "name": "Default", "params": { "layout": 2, "inputs": 2, "in1x": -0.35, "in1y": 0.8, "in2x": 0.35, "in2y": 0.8, "spread": 0, "center": 1 } },
+    { "name": "Mono Centre", "params": { "inputs": 1, "in1x": 0, "in1y": 1, "in1h": 0 } },
+    { "name": "Stereo All Around", "tags": ["wide"], "params": { "inputs": 2, "in1x": -1, "in1y": 0, "in2x": 1, "in2y": 0, "spread": 90 } },
+    { "name": "Stereo in the Room", "tags": ["wide", "subtle"], "params": { "inputs": 2, "in1x": -0.3, "in1y": 0.3, "in2x": 0.3, "in2y": 0.3 } },
+    { "name": "Phantom Centre", "params": { "inputs": 1, "in1x": 0, "in1y": 1, "center": 0 } },
+    { "name": "Overhead Pair", "params": { "layout": 7, "inputs": 2, "in1x": -0.5, "in1y": 0.6, "in1h": 1, "in2x": 0.5, "in2y": 0.6, "in2h": 1 } },
+    { "name": "Quad Corners", "params": { "layout": 0, "inputs": 4, "in1x": -0.7, "in1y": 0.7, "in2x": 0.7, "in2y": 0.7, "in3x": -0.7, "in3y": -0.7, "in4x": 0.7, "in4y": -0.7 } }
+  ]
+}

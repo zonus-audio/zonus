@@ -1,0 +1,12 @@
+{
+  "device": "phaser",
+  "presets": [
+    { "name": "Default", "params": { "rate": 0.35, "depth": 0.8, "centre": 800, "feedback": 0.4, "mix": 0.5, "spread": 0.4, "stages": 0 } },
+    { "name": "Classic 4-Stage", "tags": ["vintage"], "params": { "rate": 0.5, "depth": 0.75, "centre": 700, "feedback": 0.2, "mix": 0.5, "spread": 0.3, "stages": 0 } },
+    { "name": "Thick 8-Stage", "tags": ["lush"], "params": { "rate": 0.25, "depth": 0.9, "centre": 900, "feedback": 0.6, "mix": 0.5, "spread": 0.5, "stages": 2 } },
+    { "name": "Slow Twelve", "tags": ["lush"], "params": { "rate": 0.07, "depth": 1.0, "centre": 1000, "feedback": 0.55, "mix": 0.5, "spread": 0.6, "stages": 3 } },
+    { "name": "Hollow Sweep", "params": { "rate": 0.4, "depth": 0.7, "centre": 600, "feedback": -0.7, "mix": 0.5, "spread": 0.4, "stages": 1 } },
+    { "name": "Fast Vibe", "tags": ["vintage"], "params": { "rate": 3.5, "depth": 0.4, "centre": 1200, "feedback": 0.3, "mix": 0.45, "spread": 0.2, "stages": 0 } },
+    { "name": "Wide Stereo", "tags": ["wide"], "params": { "rate": 0.18, "depth": 0.85, "centre": 850, "feedback": 0.45, "mix": 0.5, "spread": 1.0, "stages": 2 } }
+  ]
+}

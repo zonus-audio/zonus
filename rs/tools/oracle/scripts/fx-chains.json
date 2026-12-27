@@ -1,0 +1,32 @@
+{ "ops": [
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addTrack", "name": "B", "as": "b" },
+  { "op": "addTrack", "name": "C", "as": "c" },
+  { "op": "addTrack", "name": "Wide", "as": "w" },
+  { "op": "addPluginEffect", "track": "$a", "plugin": { "format": "vst3", "id": "a", "name": "A1" }, "name": "A1", "as": "a1" },
+  { "op": "addEffect", "track": "$b", "device": "gain", "as": "bgain" },
+  { "op": "applyFxChain", "track": "$a", "chain": { "format": "zonus-fx-chain", "version": 3, "trees": [ {
+      "devices": [
+        { "device": "compressor", "state": { "data": "eyJmb3JtYXQiOiJ6b251cy1kZXZpY2Utc3RhdGUiLCJ2ZXJzaW9uIjoxLCJkZXZpY2UiOiJjb21wcmVzc29yIiwicGFyYW1ldGVycyI6eyJ0aHJlc2hvbGQiOi00MC4wMSwicmF0aW8iOjIuNX0sImV4dHJhIjp7fX0=" }, "params": { "ratio": 9.99, "knee": 3.33, "nosuch": 1 }, "mix": 0.8, "bypass": true, "preset": "Squash" },
+        { "device": "nosuchdevice", "params": { "zeta": 1, "alpha": 0.5 }, "state": { "data": "G9cBAAAAAAAAAAAA" }, "dryMute": true, "channelOffset": 2 },
+        { "plugin": { "format": "clap", "id": "p", "name": "P", "vendor": "", "version": "" }, "name": "P", "state": { "data": "G9cB" }, "soloed": true, "channels": -1 },
+        { "name": "neither" },
+        { "device": "eq" }
+      ],
+      "tree": { "k": 1, "c": [ { "k": 2, "c": [ { "k": 0, "d": 0 }, { "k": 0, "d": 2 } ] }, { "k": 0, "d": 1 }, { "k": 0, "d": 3 }, { "k": 0, "d": 9 } ] } } ] } },
+  { "op": "undo" },
+  { "op": "redo" },
+  { "op": "applyFxChain", "track": "$c", "chain": { "format": "zonus-fx-chain", "version": 3, "trees": [ { "devices": [ { "device": "delay" }, { "device": "surroundpan" } ] } ] } },
+  { "op": "appendFxChain", "track": "$b", "chain": { "format": "zonus-fx-chain", "version": 3, "chainBypass": true, "trees": [
+      { "tap": 0, "return": 0, "wet": 1.0, "tree": { "k": 0, "d": 0 }, "devices": [ { "plugin": { "format": "vst3", "id": "x", "name": "X", "vendor": "", "version": "" }, "name": "X" } ] },
+      { "tap": 1, "return": 2, "enabled": false, "wet": 0.25, "tree": { "k": 2, "c": [ { "k": 0, "d": 0 }, { "k": 0, "d": 1 } ] },
+        "devices": [ { "device": "chorus", "params": { "rate": 2.2 } }, { "plugin": { "format": "vst3", "id": "y", "name": "Y", "vendor": "", "version": "" }, "name": "Y", "mix": 0.5 } ] } ] } },
+  { "op": "applyFxChain", "track": "$w", "chain": { "format": "zonus-fx-chain", "version": 3, "trees": [] } },
+  { "op": "applyFxChain", "track": "$w", "chain": { "format": "zonus-fx-chain", "version": 9, "trees": [] } },
+  { "op": "addPluginEffect", "track": "$a", "plugin": { "format": "vst3", "id": "z", "name": "Z" }, "name": "Z", "as": "az" },
+  { "op": "setFxChainBypassed", "track": "$a", "value": true },
+  { "op": "removeEffect", "track": "$a", "device": "$a1" },
+  { "op": "copyFxChain", "from": "$a", "to": "$w", "name": "copied" },
+  { "op": "copyFxChain", "from": "$a", "to": "$c", "name": "appended", "append": true },
+  { "op": "undo" }
+] }

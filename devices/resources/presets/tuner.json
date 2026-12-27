@@ -1,0 +1,8 @@
+{
+  "device": "tuner",
+  "presets": [
+    { "name": "A 440", "params": { "refA": 440 } },
+    { "name": "A 432", "params": { "refA": 432 } },
+    { "name": "A 442 (orchestral)", "params": { "refA": 442 } }
+  ]
+}

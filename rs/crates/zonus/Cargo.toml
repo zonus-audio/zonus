@@ -1,0 +1,50 @@
+[package]
+name = "zonus"
+description = "The Zonus binary: wires backends, hosting and the UI together."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+getrandom = "0.4"
+serde_json = "1"
+zonus-agent-protocol = { path = "../zonus-agent-protocol" }
+zonus-app-core = { path = "../zonus-app-core" }
+zonus-app-ui = { path = "../zonus-app-ui" }
+# The device bundles, Rust first then C++ (shared with the oracle).
+zonus-device-chain = { path = "../zonus-device-chain" }
+zonus-engine = { path = "../zonus-engine" }
+zonus-model = { path = "../zonus-model" }
+zonus-media.workspace = true
+zonus-wav.workspace = true
+zonus-box = { path = "../zonus-box" }
+zonus-audio-io.workspace = true
+zonus-midi-io.workspace = true
+zonus-plugin-host.workspace = true
+zonus-plugin-api.workspace = true
+zonus-io-api.workspace = true
+zonus-ui.workspace = true
+zonus-ui-winit.workspace = true
+zonus-ui-wgpu.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The performance cores, for Auto audio threads (`audio::auto_render_threads`).
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+] }
+
+[build-dependencies]
+# The Windows executable's icon (`build.rs`).
+embed-resource = "3"
+
+[dev-dependencies]
+zonus-ui-testkit.workspace = true

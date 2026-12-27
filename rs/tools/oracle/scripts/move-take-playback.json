@@ -1,0 +1,16 @@
+{ "ops": [
+  {"op": "addTrack", "name": "Vocal", "as": "a"},
+  {"op": "addTrack", "name": "Double", "as": "b"},
+  {"op": "addClip", "track": "$a", "name": "take-a.wav", "sourceFile": "take-a.wav", "sourceRate": 48000.0, "start": 0, "offset": 0, "length": 192000, "as": "ca"},
+  {"op": "setClipFadeIn", "clip": "$ca", "length": 4800, "curve": 2},
+  {"op": "setClipFadeOut", "clip": "$ca", "length": 9600, "curve": 3},
+  {"op": "setClipPhaseInvert", "clip": "$ca", "value": true},
+  {"op": "setClipChannelMode", "clip": "$ca", "mode": 1, "channel": 0},
+  {"op": "setClipReversed", "clip": "$ca", "value": true},
+  {"op": "setClipStretchRatio", "clip": "$ca", "ratio": 1.5},
+  {"op": "setClipTranspose", "clip": "$ca", "value": 3.0},
+  {"op": "addCompGroup", "track": "$a", "start": 400000, "length": 300000, "as": "cg1"},
+  {"op": "addCompGroup", "track": "$b", "start": 400000, "length": 300000, "as": "cg2"},
+  {"op": "moveClipToCompAsTake", "clip": "$ca", "comp": "$cg1", "lane": 0, "at": 400000, "as": "k"},
+  {"op": "moveTakeToComp", "take": "$k", "comp": "$cg2", "lane": 0, "at": 410000, "as": "m"}
+] }

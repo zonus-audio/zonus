@@ -1,0 +1,14 @@
+{ "ops": [
+  { "op": "ensureMasterTrack", "as": "m" },
+  { "op": "addTrack", "name": "A", "as": "a" },
+  { "op": "addTrack", "name": "B", "as": "b" },
+  { "op": "addTrack", "name": "C", "as": "c" },
+  { "op": "setTrackFrozen", "track": "$a", "value": true },
+  { "op": "setTrackFrozen", "track": "$b", "value": true },
+  { "op": "setTrackFrozen", "track": "$m", "value": true },
+  { "op": "restoreFrozenTracks" },
+  { "op": "undo" },
+  { "op": "setTrackFrozen", "track": "$c", "value": true },
+  { "op": "restoreFrozenTracks" },
+  { "op": "setTrackFrozen", "track": "$c", "value": false }
+] }

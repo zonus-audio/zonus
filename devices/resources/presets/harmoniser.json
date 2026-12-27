@@ -1,0 +1,19 @@
+{
+  "device": "harmoniser",
+  "presets": [
+    { "name": "Fifth Above", "tags": ["guitar", "aggressive"], "params": { "mode": 0, "v1": 7, "v2": -12, "lvl1": 0, "lvl2": -60, "mix": 0.5, "quality": 1, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Fourth Below", "tags": ["guitar"], "params": { "mode": 0, "v1": -5, "v2": -12, "lvl1": 0, "lvl2": -60, "mix": 0.5, "quality": 1, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Power Fifths", "tags": ["guitar", "aggressive"], "params": { "mode": 0, "v1": 7, "v2": -12, "lvl1": -2, "lvl2": -6, "mix": 0.6, "quality": 0, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Octave Doubler", "tags": ["guitar", "tight"], "params": { "mode": 0, "v1": 12, "v2": -12, "lvl1": -4, "lvl2": -4, "mix": 0.45, "quality": 1, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Sub Octave", "tags": ["bass", "dark"], "params": { "mode": 0, "v1": -12, "v2": -12, "lvl1": 0, "lvl2": -60, "mix": 0.4, "quality": 2, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Diatonic Third in C", "tags": ["guitar", "bright"], "params": { "mode": 1, "v1": 2, "v2": -7, "key": 0, "scale": 0, "lvl1": 0, "lvl2": -60, "mix": 0.5, "quality": 1, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Diatonic Third in A Minor", "tags": ["guitar", "dark"], "params": { "mode": 1, "v1": 2, "v2": -7, "key": 9, "scale": 1, "lvl1": 0, "lvl2": -60, "mix": 0.5, "quality": 1, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Diatonic Sixth in G", "tags": ["guitar", "warm"], "params": { "mode": 1, "v1": 5, "v2": -7, "key": 7, "scale": 0, "lvl1": -1, "lvl2": -60, "mix": 0.45, "quality": 1, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Two Part Harmony in E Minor", "tags": ["guitar", "lush"], "params": { "mode": 1, "v1": 2, "v2": 4, "key": 4, "scale": 1, "lvl1": -2, "lvl2": -4, "mix": 0.55, "quality": 1, "output": -1, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Vocal Thirds in D", "tags": ["vocal", "lush"], "params": { "mode": 1, "v1": 2, "v2": -7, "key": 2, "scale": 0, "lvl1": -3, "lvl2": -60, "mix": 0.35, "quality": 2, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Shimmer Fifth Up Two Octaves", "tags": ["keys", "bright"], "params": { "mode": 0, "v1": 19, "v2": 24, "lvl1": -6, "lvl2": -10, "mix": 0.3, "quality": 2, "output": 0, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Detroit Drop", "tags": ["mix", "lofi"], "params": { "mode": 0, "v1": -24, "v2": -12, "lvl1": -3, "lvl2": -8, "mix": 0.5, "quality": 0, "output": -2, "voices": 2, "pan1": 0, "pan2": 0 } },
+    { "name": "Four Part Choir in C", "tags": ["vocal", "wide", "lush"], "params": { "mode": 1, "key": 0, "scale": 0, "voices": 4, "v1": 2, "v2": 4, "v3": -3, "v4": 7, "lvl1": -3, "lvl2": -5, "lvl3": -5, "lvl4": -8, "pan1": -0.6, "pan2": 0.6, "pan3": -0.3, "pan4": 0.3, "mix": 0.5, "quality": 1, "output": -3 } },
+    { "name": "Power Stack", "tags": ["guitar", "aggressive", "wide"], "params": { "mode": 0, "voices": 4, "v1": 7, "v2": -12, "v3": 12, "v4": -5, "lvl1": -2, "lvl2": -4, "lvl3": -8, "lvl4": -6, "pan1": -0.5, "pan2": 0, "pan3": 0.5, "pan4": 0, "mix": 0.6, "quality": 0, "output": -3 } }
+  ]
+}

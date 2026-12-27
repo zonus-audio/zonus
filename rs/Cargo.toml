@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+# The libraries under .deps/ belong to their own workspaces.
+exclude = [".deps"]
+members = [
+    "crates/zonus-agent-protocol",
+    "crates/zonus-mcp",
+    "crates/zonus-box",
+    "crates/zonus-model",
+    "crates/zonus-engine",
+    "crates/zonus-app-core",
+    "crates/zonus-device-chain",
+    "crates/zonus-app-ui",
+    "crates/zonus",
+    "tools/oracle",
+    "tools/checks",
+]
+
+[workspace.package]
+edition = "2024"
+version = "1.0.0-beta.1"
+publish = false
+license = "GPL-3.0-only"
+repository = "https://github.com/zonus-audio/zonus"
+
+# The library repositories, through `.deps/`. `scripts/libs.sh link` points `.deps/<repo>` at local
+# working copies (development); `scripts/libs.sh fetch` clones each repository at the tag pinned in
+# `libs.toml` (a clean build). Cargo itself never fetches them: it cannot resolve a git source that
+# a local patch overrides without reaching the remote first.
+[workspace.dependencies]
+zonus-io-api = { path = ".deps/zonus-io/crates/zonus-io-api" }
+zonus-audio-io = { path = ".deps/zonus-io/crates/zonus-audio-io" }
+zonus-midi-io = { path = ".deps/zonus-io/crates/zonus-midi-io" }
+zonus-plugin-api = { path = ".deps/zonus-plugin-host/crates/zonus-plugin-api" }
+zonus-plugin-host = { path = ".deps/zonus-plugin-host/crates/zonus-plugin-host" }
+zonus-media = { path = ".deps/zonus-media/crates/zonus-media" }
+zonus-wav = { path = ".deps/zonus-media/crates/zonus-wav" }
+zonus-dsp = { path = ".deps/zonus-device-sdk/crates/zonus-dsp" }
+zonus-theme = { path = ".deps/zonus-device-sdk/crates/zonus-theme" }
+zonus-ui = { path = ".deps/zonus-ui/crates/zonus-ui" }
+zonus-ui-winit = { path = ".deps/zonus-ui/crates/zonus-ui-winit" }
+zonus-ui-wgpu = { path = ".deps/zonus-ui/crates/zonus-ui-wgpu" }
+zonus-ui-testkit = { path = ".deps/zonus-ui/crates/zonus-ui-testkit" }
+
+# zonus-ui's patched winit macOS backend (its vendor/README.md): a loop wake while a modal panel or
+# an alert is up is kept for later instead of panicking. A [patch] applies only in the root
+# workspace, so this one names it too.
+[patch.crates-io]
+winit-appkit = { path = ".deps/zonus-ui/vendor/winit-appkit" }
+
+# Dependencies optimised in debug builds too: the app converts and streams audio in real time
+# (rubato, the media crate), which unoptimised runs ten times slower -- a project took 13.5 s to
+# open in a debug build against 1.3 s in a release one. The workspace's own crates stay
+# unoptimised for debugging.
+[profile.dev.package."*"]
+opt-level = 2

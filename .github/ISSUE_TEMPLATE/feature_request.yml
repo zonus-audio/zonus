@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest something Zonus should do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Look at the [roadmap](https://github.com/zonus-audio/zonus#roadmap) and the
+        [existing requests](https://github.com/zonus-audio/zonus/issues?q=is%3Aissue+label%3Aenhancement) first.
+        If yours is there, add your own use of it as a comment.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do?
+      description: The musical or technical task, not only the button you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: In Zonus or in another program, and what gets in the way.
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: Your idea, if you have one. Sketches and screenshots help.

@@ -1,0 +1,41 @@
+[package]
+name = "zonus-devices"
+description = "The Zonus devices, written in Rust: one CLAP library whose plugin factory lists them."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+autotests = false
+
+[lib]
+# cdylib is the bundle; rlib lets the tests call the processors without loading it.
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Counts allocations inside `process` (zonus-device-sdk's rt_guard), for the null tests.
+rt-guard = []
+
+[dependencies]
+zonus-dsp.workspace = true
+zonus-device-sdk.workspace = true
+zonus-arp.workspace = true
+zonus-fx.workspace = true
+zonus-stretch.workspace = true
+zonus-device-ui.workspace = true
+zonus-theme.workspace = true
+serde_json = "1.0.154"
+realfft = "3.4.0"
+# MTS-ESP: the client opens the master's library at run time, when it is installed.
+libloading = "0.8"
+zonus-ui.workspace = true
+zonus-ui-baseview.workspace = true
+
+[dev-dependencies]
+zonus-device-ui.workspace = true
+zonus-device-testkit.workspace = true
+zonus-ui-wgpu.workspace = true
+
+# One integration-test binary (the lanes' "Fast merges on macOS" rule).
+[[test]]
+name = "devices"
+path = "tests/devices.rs"

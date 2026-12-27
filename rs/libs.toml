@@ -1,0 +1,27 @@
+# The library repositories this workspace builds against, and the tag a clean build uses.
+# `scripts/libs.sh fetch` clones these into .deps/; `scripts/libs.sh link <dir>` symlinks local
+# working copies from <dir> instead (development). Bump the tag and checked commit together.
+[zonus-io]
+url = "https://github.com/zonus-audio/zonus-io.git"
+tag = "v0.11.1"
+rev = "3c030d9becf7e0beeadd857e7902078e2ce9ed0b"
+
+[zonus-plugin-host]
+url = "https://github.com/zonus-audio/zonus-plugin-host.git"
+tag = "v0.16.1"
+rev = "039896e248db1a845472941f7616c4e74d70c3eb"
+
+[zonus-media]
+url = "https://github.com/zonus-audio/zonus-media.git"
+tag = "v0.8.3"
+rev = "7d897c8cc599cdb4af103e47f8e946b88ea79d67"
+
+[zonus-ui]
+url = "https://github.com/zonus-audio/zonus-ui.git"
+tag = "v0.67.9"
+rev = "dc038e21f6f5fe1920aab8ec0d25cfe1bc440441"
+
+[zonus-device-sdk]
+url = "https://github.com/zonus-audio/zonus-device-sdk.git"
+tag = "v0.28.1"
+rev = "0e4ba9269681e7f20478b7e66f34f2139b8089b8"

@@ -1,0 +1,15 @@
+{
+  "device": "ringmod",
+  "presets": [
+    { "name": "Classic Ring", "tags": ["vintage"], "params": { "freq": 220, "shape": 0, "depth": 1, "spread": 0, "mix": 1 } },
+    { "name": "Low Growl", "tags": ["aggressive", "dark"], "params": { "freq": 55, "shape": 0, "depth": 1, "spread": 0, "mix": 1 } },
+    { "name": "Bell Metal", "tags": ["bright"], "params": { "freq": 1100, "shape": 0, "depth": 1, "spread": 0.3, "mix": 0.8 } },
+    { "name": "Bipolar Tremolo", "params": { "freq": 6, "shape": 0, "depth": 1, "spread": 0, "mix": 1 } },
+    { "name": "Amplitude Mod", "params": { "freq": 180, "shape": 0, "depth": 0.45, "spread": 0, "mix": 1 } },
+    { "name": "Square Fan", "tags": ["aggressive"], "params": { "freq": 330, "shape": 2, "depth": 1, "spread": 0.2, "mix": 0.9 } },
+    { "name": "Saw Buzz", "tags": ["aggressive"], "params": { "freq": 145, "shape": 3, "depth": 1, "spread": 0, "mix": 0.85 } },
+    { "name": "Triangle Soft", "tags": ["subtle"], "params": { "freq": 400, "shape": 1, "depth": 0.8, "spread": 0.4, "mix": 0.7 } },
+    { "name": "Wide Shimmer", "tags": ["wide", "bright"], "params": { "freq": 900, "shape": 0, "depth": 0.7, "spread": 1, "mix": 0.5 } },
+    { "name": "Subtle Grit", "tags": ["subtle"], "params": { "freq": 2400, "shape": 0, "depth": 1, "spread": 0, "mix": 0.25 } }
+  ]
+}

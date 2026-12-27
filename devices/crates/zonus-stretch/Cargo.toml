@@ -1,0 +1,25 @@
+[package]
+name = "zonus-stretch"
+description = "The pitch engine of the melodic shifters (detune, harmoniser, whammy): a Rust translation of signalsmith-stretch 1.3.2 and the parts of signalsmith-linear it uses (MIT, see LICENSE-signalsmith.txt), with the C++ devices' SpectralShifter and ShifterBank on top."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+zonus-dsp.workspace = true
+# The complex FFT inside the half-bin real FFT. realfft has no half-bin (modified) transform; the
+# C++ builds its own around a complex FFT of half the size, and so does src/fft.rs, around the
+# complex FFT realfft itself runs on.
+rustfft = "6.4.1"
+
+[dev-dependencies]
+# For the pitch tracker the tests measure with (zonus-devices' src/pitch_tracker.rs, compiled in by
+# path: zonus-devices depends on this crate, so it cannot be a dev-dependency here).
+realfft = "3.4.0"
+
+# One integration-test binary.
+[[test]]
+name = "stretch"
+path = "tests/stretch.rs"

@@ -1,0 +1,10 @@
+[package]
+name = "zonus-fx"
+description = "The effect blocks the Zonus devices share: a modulated delay (chorus, flanger), a stereo delay, the Dattorro plate, Freeverb, a shimmer, a phaser, a tremolo, a rotary, an ensemble, a saturator and crusher, a compressor and a polyphase IIR oversampler, on zonus-dsp's filters and delay lines."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+zonus-dsp.workspace = true

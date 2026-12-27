@@ -1,0 +1,11 @@
+{
+  "device": "chorus",
+  "presets": [
+    { "name": "Default", "params": { "rate": 0.6, "depth": 0.5, "mix": 0.5, "spread": 0.5 } },
+    { "name": "Lush", "tags": ["lush"], "params": { "rate": 0.35, "depth": 0.7, "mix": 0.45, "spread": 1.0 } },
+    { "name": "Subtle Widen", "tags": ["subtle", "wide"], "params": { "rate": 0.25, "depth": 0.3, "mix": 0.3, "spread": 0.9 } },
+    { "name": "Slow Swell", "tags": ["subtle"], "params": { "rate": 0.12, "depth": 0.85, "mix": 0.4, "spread": 0.8 } },
+    { "name": "Twelve String", "tags": ["guitar"], "params": { "rate": 0.9, "depth": 0.35, "mix": 0.5, "spread": 1.0 } },
+    { "name": "Warble", "tags": ["vintage"], "params": { "rate": 2.4, "depth": 0.5, "mix": 0.45, "spread": 0.6 } }
+  ]
+}

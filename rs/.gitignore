@@ -1,0 +1,9 @@
+/target
+/.deps
+# A cargo target dir made anywhere under rs/ (a clippy run from crates/ once committed one),
+# including a separate one such as target-clippy/
+target/
+target-*/
+# The GUI tests' Python caches (gui-tests/)
+__pycache__/
+.ruff_cache/

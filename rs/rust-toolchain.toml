@@ -1,0 +1,6 @@
+# The Rust version of this workspace; rustup installs it on first use. rs/ and devices/ hold the
+# same pin (devices/ is also a repository of its own), so change both together.
+[toolchain]
+channel = "1.93.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,12 @@
+{
+  "device": "whammy",
+  "presets": [
+    { "name": "Classic Up 1", "tags": ["guitar", "aggressive"], "params": { "pedal": 0, "mode": 0, "mix": 1, "quality": 0, "output": 0 } },
+    { "name": "Two Octaves Up", "tags": ["guitar", "bright"], "params": { "pedal": 0, "mode": 1, "mix": 1, "quality": 0, "output": 0 } },
+    { "name": "Dive Bomb", "tags": ["guitar", "aggressive"], "params": { "pedal": 0, "mode": 3, "mix": 1, "quality": 0, "output": 0 } },
+    { "name": "Whammy Bar", "tags": ["guitar", "vintage"], "params": { "pedal": 0.5, "mode": 4, "mix": 1, "quality": 0, "output": 0 } },
+    { "name": "Blend Harmony Up", "tags": ["guitar", "lush"], "params": { "pedal": 1, "mode": 0, "mix": 0.5, "quality": 1, "output": 0 } },
+    { "name": "Sub Drop", "tags": ["bass", "dark"], "params": { "pedal": 1, "mode": 2, "mix": 0.7, "quality": 2, "output": -1 } },
+    { "name": "Studio Sweep", "tags": ["keys", "modern"], "params": { "pedal": 0.5, "mode": 1, "mix": 0.6, "quality": 2, "output": 0 } }
+  ]
+}

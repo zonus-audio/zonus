@@ -1,0 +1,16 @@
+{
+  "device": "tone",
+  "presets": [
+    { "name": "A String 110 Hz", "tags": ["guitar"], "params": { "freq": 110, "level": -30, "on": 1, "rate": 8, "span": 1, "sweep": 0, "wave": 0 } },
+    { "name": "A String Rattle Hunt", "tags": ["guitar"], "params": { "freq": 110, "level": -24, "on": 1, "rate": 12, "span": 1.5, "sweep": 1, "wave": 0 } },
+    { "name": "Low E Rattle Hunt", "tags": ["guitar"], "params": { "freq": 82.41, "level": -24, "on": 1, "rate": 12, "span": 1.5, "sweep": 1, "wave": 0 } },
+    { "name": "Cabinet Sweep 40-400", "tags": ["guitar"], "params": { "freq": 126.5, "level": -24, "on": 1, "rate": 15, "span": 1.66, "sweep": 1, "wave": 0 } },
+    { "name": "Speaker Resonance", "tags": ["guitar"], "params": { "freq": 98, "level": -24, "on": 1, "rate": 10, "span": 0.71, "sweep": 1, "wave": 0 } },
+    { "name": "Full Range Sweep", "params": { "freq": 632, "level": -30, "on": 1, "rate": 25, "span": 4, "sweep": 1, "wave": 0 } },
+    { "name": "Buzz Finder (Square)", "params": { "freq": 110, "level": -30, "on": 1, "rate": 15, "span": 1.5, "sweep": 1, "wave": 1 } },
+    { "name": "1 kHz Reference", "params": { "freq": 1000, "level": -18, "on": 1, "rate": 8, "span": 1, "sweep": 0, "wave": 0 } },
+    { "name": "440 Hz Tuning", "params": { "freq": 440, "level": -24, "on": 1, "rate": 8, "span": 1, "sweep": 0, "wave": 0 } },
+    { "name": "Pink Noise", "params": { "freq": 110, "level": -24, "on": 1, "rate": 8, "span": 1, "sweep": 0, "wave": 3 } },
+    { "name": "White Noise", "params": { "freq": 110, "level": -24, "on": 1, "rate": 8, "span": 1, "sweep": 0, "wave": 2 } }
+  ]
+}

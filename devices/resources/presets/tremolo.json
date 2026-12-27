@@ -1,0 +1,15 @@
+{
+  "device": "tremolo",
+  "presets": [
+    { "name": "Amp Tremolo", "tags": ["guitar", "vintage"], "params": { "sync": 1, "div": 3, "dmod": 0, "depth": 0.5, "shape": 0, "stereo": 0, "output": 0 } },
+    { "name": "Deep Sine", "params": { "sync": 1, "div": 3, "dmod": 0, "depth": 0.9, "shape": 0, "stereo": 0, "output": 3 } },
+    { "name": "Chopper", "tags": ["aggressive"], "params": { "sync": 1, "div": 4, "dmod": 0, "depth": 1, "shape": 2, "stereo": 0, "output": 3 } },
+    { "name": "Triplet Chop", "tags": ["aggressive"], "params": { "sync": 1, "div": 3, "dmod": 2, "depth": 1, "shape": 2, "stereo": 0, "output": 3 } },
+    { "name": "Auto-Pan", "tags": ["wide"], "params": { "sync": 1, "div": 2, "dmod": 0, "depth": 1, "shape": 0, "stereo": 1, "output": 0 } },
+    { "name": "Wide Slow Pan", "tags": ["wide", "subtle"], "params": { "sync": 0, "rate": 0.25, "depth": 0.8, "shape": 0, "stereo": 1, "output": 0 } },
+    { "name": "Breathing", "tags": ["subtle"], "params": { "sync": 1, "div": 2, "dmod": 0, "depth": 0.45, "shape": 0, "stereo": 0.3, "output": 1 } },
+    { "name": "Repeating Swell", "params": { "sync": 1, "div": 3, "dmod": 0, "depth": 1, "shape": 4, "stereo": 0, "output": 3 } },
+    { "name": "Repeating Fall", "params": { "sync": 1, "div": 3, "dmod": 0, "depth": 1, "shape": 3, "stereo": 0, "output": 3 } },
+    { "name": "Fast Shimmer", "tags": ["bright"], "params": { "sync": 0, "rate": 9, "depth": 0.35, "shape": 1, "stereo": 0.5, "output": 0 } }
+  ]
+}

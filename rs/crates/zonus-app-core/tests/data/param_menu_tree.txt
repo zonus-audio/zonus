@@ -1,0 +1,447 @@
+== bank
++ 1  …  24 (48)
+  + 1 (2)
+    - Ramp Up {modulation_1_ramp_up}
+    - Ramp Down {modulation_1_ramp_down}
+  + 2 (2)
+    - Ramp Up {modulation_2_ramp_up}
+    - Ramp Down {modulation_2_ramp_down}
+  + 3 (2)
+    - Ramp Up {modulation_3_ramp_up}
+    - Ramp Down {modulation_3_ramp_down}
+  + 4 (2)
+    - Ramp Up {modulation_4_ramp_up}
+    - Ramp Down {modulation_4_ramp_down}
+  + 5 (2)
+    - Ramp Up {modulation_5_ramp_up}
+    - Ramp Down {modulation_5_ramp_down}
+  + 6 (2)
+    - Ramp Up {modulation_6_ramp_up}
+    - Ramp Down {modulation_6_ramp_down}
+  + 7 (2)
+    - Ramp Up {modulation_7_ramp_up}
+    - Ramp Down {modulation_7_ramp_down}
+  + 8 (2)
+    - Ramp Up {modulation_8_ramp_up}
+    - Ramp Down {modulation_8_ramp_down}
+  + 9 (2)
+    - Ramp Up {modulation_9_ramp_up}
+    - Ramp Down {modulation_9_ramp_down}
+  + 10 (2)
+    - Ramp Up {modulation_10_ramp_up}
+    - Ramp Down {modulation_10_ramp_down}
+  + 11 (2)
+    - Ramp Up {modulation_11_ramp_up}
+    - Ramp Down {modulation_11_ramp_down}
+  + 12 (2)
+    - Ramp Up {modulation_12_ramp_up}
+    - Ramp Down {modulation_12_ramp_down}
+  + 13 (2)
+    - Ramp Up {modulation_13_ramp_up}
+    - Ramp Down {modulation_13_ramp_down}
+  + 14 (2)
+    - Ramp Up {modulation_14_ramp_up}
+    - Ramp Down {modulation_14_ramp_down}
+  + 15 (2)
+    - Ramp Up {modulation_15_ramp_up}
+    - Ramp Down {modulation_15_ramp_down}
+  + 16 (2)
+    - Ramp Up {modulation_16_ramp_up}
+    - Ramp Down {modulation_16_ramp_down}
+  + 17 (2)
+    - Ramp Up {modulation_17_ramp_up}
+    - Ramp Down {modulation_17_ramp_down}
+  + 18 (2)
+    - Ramp Up {modulation_18_ramp_up}
+    - Ramp Down {modulation_18_ramp_down}
+  + 19 (2)
+    - Ramp Up {modulation_19_ramp_up}
+    - Ramp Down {modulation_19_ramp_down}
+  + 20 (2)
+    - Ramp Up {modulation_20_ramp_up}
+    - Ramp Down {modulation_20_ramp_down}
+  + 21 (2)
+    - Ramp Up {modulation_21_ramp_up}
+    - Ramp Down {modulation_21_ramp_down}
+  + 22 (2)
+    - Ramp Up {modulation_22_ramp_up}
+    - Ramp Down {modulation_22_ramp_down}
+  + 23 (2)
+    - Ramp Up {modulation_23_ramp_up}
+    - Ramp Down {modulation_23_ramp_down}
+  + 24 (2)
+    - Ramp Up {modulation_24_ramp_up}
+    - Ramp Down {modulation_24_ramp_down}
++ 25  …  48 (48)
+  + 25 (2)
+    - Ramp Up {modulation_25_ramp_up}
+    - Ramp Down {modulation_25_ramp_down}
+  + 26 (2)
+    - Ramp Up {modulation_26_ramp_up}
+    - Ramp Down {modulation_26_ramp_down}
+  + 27 (2)
+    - Ramp Up {modulation_27_ramp_up}
+    - Ramp Down {modulation_27_ramp_down}
+  + 28 (2)
+    - Ramp Up {modulation_28_ramp_up}
+    - Ramp Down {modulation_28_ramp_down}
+  + 29 (2)
+    - Ramp Up {modulation_29_ramp_up}
+    - Ramp Down {modulation_29_ramp_down}
+  + 30 (2)
+    - Ramp Up {modulation_30_ramp_up}
+    - Ramp Down {modulation_30_ramp_down}
+  + 31 (2)
+    - Ramp Up {modulation_31_ramp_up}
+    - Ramp Down {modulation_31_ramp_down}
+  + 32 (2)
+    - Ramp Up {modulation_32_ramp_up}
+    - Ramp Down {modulation_32_ramp_down}
+  + 33 (2)
+    - Ramp Up {modulation_33_ramp_up}
+    - Ramp Down {modulation_33_ramp_down}
+  + 34 (2)
+    - Ramp Up {modulation_34_ramp_up}
+    - Ramp Down {modulation_34_ramp_down}
+  + 35 (2)
+    - Ramp Up {modulation_35_ramp_up}
+    - Ramp Down {modulation_35_ramp_down}
+  + 36 (2)
+    - Ramp Up {modulation_36_ramp_up}
+    - Ramp Down {modulation_36_ramp_down}
+  + 37 (2)
+    - Ramp Up {modulation_37_ramp_up}
+    - Ramp Down {modulation_37_ramp_down}
+  + 38 (2)
+    - Ramp Up {modulation_38_ramp_up}
+    - Ramp Down {modulation_38_ramp_down}
+  + 39 (2)
+    - Ramp Up {modulation_39_ramp_up}
+    - Ramp Down {modulation_39_ramp_down}
+  + 40 (2)
+    - Ramp Up {modulation_40_ramp_up}
+    - Ramp Down {modulation_40_ramp_down}
+  + 41 (2)
+    - Ramp Up {modulation_41_ramp_up}
+    - Ramp Down {modulation_41_ramp_down}
+  + 42 (2)
+    - Ramp Up {modulation_42_ramp_up}
+    - Ramp Down {modulation_42_ramp_down}
+  + 43 (2)
+    - Ramp Up {modulation_43_ramp_up}
+    - Ramp Down {modulation_43_ramp_down}
+  + 44 (2)
+    - Ramp Up {modulation_44_ramp_up}
+    - Ramp Down {modulation_44_ramp_down}
+  + 45 (2)
+    - Ramp Up {modulation_45_ramp_up}
+    - Ramp Down {modulation_45_ramp_down}
+  + 46 (2)
+    - Ramp Up {modulation_46_ramp_up}
+    - Ramp Down {modulation_46_ramp_down}
+  + 47 (2)
+    - Ramp Up {modulation_47_ramp_up}
+    - Ramp Down {modulation_47_ramp_down}
+  + 48 (2)
+    - Ramp Up {modulation_48_ramp_up}
+    - Ramp Down {modulation_48_ramp_down}
++ 49  …  64 (32)
+  + 49 (2)
+    - Ramp Up {modulation_49_ramp_up}
+    - Ramp Down {modulation_49_ramp_down}
+  + 50 (2)
+    - Ramp Up {modulation_50_ramp_up}
+    - Ramp Down {modulation_50_ramp_down}
+  + 51 (2)
+    - Ramp Up {modulation_51_ramp_up}
+    - Ramp Down {modulation_51_ramp_down}
+  + 52 (2)
+    - Ramp Up {modulation_52_ramp_up}
+    - Ramp Down {modulation_52_ramp_down}
+  + 53 (2)
+    - Ramp Up {modulation_53_ramp_up}
+    - Ramp Down {modulation_53_ramp_down}
+  + 54 (2)
+    - Ramp Up {modulation_54_ramp_up}
+    - Ramp Down {modulation_54_ramp_down}
+  + 55 (2)
+    - Ramp Up {modulation_55_ramp_up}
+    - Ramp Down {modulation_55_ramp_down}
+  + 56 (2)
+    - Ramp Up {modulation_56_ramp_up}
+    - Ramp Down {modulation_56_ramp_down}
+  + 57 (2)
+    - Ramp Up {modulation_57_ramp_up}
+    - Ramp Down {modulation_57_ramp_down}
+  + 58 (2)
+    - Ramp Up {modulation_58_ramp_up}
+    - Ramp Down {modulation_58_ramp_down}
+  + 59 (2)
+    - Ramp Up {modulation_59_ramp_up}
+    - Ramp Down {modulation_59_ramp_down}
+  + 60 (2)
+    - Ramp Up {modulation_60_ramp_up}
+    - Ramp Down {modulation_60_ramp_down}
+  + 61 (2)
+    - Ramp Up {modulation_61_ramp_up}
+    - Ramp Down {modulation_61_ramp_down}
+  + 62 (2)
+    - Ramp Up {modulation_62_ramp_up}
+    - Ramp Down {modulation_62_ramp_down}
+  + 63 (2)
+    - Ramp Up {modulation_63_ramp_up}
+    - Ramp Down {modulation_63_ramp_down}
+  + 64 (2)
+    - Ramp Up {modulation_64_ramp_up}
+    - Ramp Down {modulation_64_ramp_down}
+== uniq
++ a0unique  …  c184unique (24)
+  - a0unique {a0unique}
+  - a26unique {a26unique}
+  - a52unique {a52unique}
+  - a78unique {a78unique}
+  - a104unique {a104unique}
+  - a130unique {a130unique}
+  - a156unique {a156unique}
+  - a182unique {a182unique}
+  - b1unique {b1unique}
+  - b27unique {b27unique}
+  - b53unique {b53unique}
+  - b79unique {b79unique}
+  - b105unique {b105unique}
+  - b131unique {b131unique}
+  - b157unique {b157unique}
+  - b183unique {b183unique}
+  - c2unique {c2unique}
+  - c28unique {c28unique}
+  - c54unique {c54unique}
+  - c80unique {c80unique}
+  - c106unique {c106unique}
+  - c132unique {c132unique}
+  - c158unique {c158unique}
+  - c184unique {c184unique}
++ d3unique  …  f187unique (24)
+  - d3unique {d3unique}
+  - d29unique {d29unique}
+  - d55unique {d55unique}
+  - d81unique {d81unique}
+  - d107unique {d107unique}
+  - d133unique {d133unique}
+  - d159unique {d159unique}
+  - d185unique {d185unique}
+  - e4unique {e4unique}
+  - e30unique {e30unique}
+  - e56unique {e56unique}
+  - e82unique {e82unique}
+  - e108unique {e108unique}
+  - e134unique {e134unique}
+  - e160unique {e160unique}
+  - e186unique {e186unique}
+  - f5unique {f5unique}
+  - f31unique {f31unique}
+  - f57unique {f57unique}
+  - f83unique {f83unique}
+  - f109unique {f109unique}
+  - f135unique {f135unique}
+  - f161unique {f161unique}
+  - f187unique {f187unique}
++ g6unique  …  i190unique (24)
+  - g6unique {g6unique}
+  - g32unique {g32unique}
+  - g58unique {g58unique}
+  - g84unique {g84unique}
+  - g110unique {g110unique}
+  - g136unique {g136unique}
+  - g162unique {g162unique}
+  - g188unique {g188unique}
+  - h7unique {h7unique}
+  - h33unique {h33unique}
+  - h59unique {h59unique}
+  - h85unique {h85unique}
+  - h111unique {h111unique}
+  - h137unique {h137unique}
+  - h163unique {h163unique}
+  - h189unique {h189unique}
+  - i8unique {i8unique}
+  - i34unique {i34unique}
+  - i60unique {i60unique}
+  - i86unique {i86unique}
+  - i112unique {i112unique}
+  - i138unique {i138unique}
+  - i164unique {i164unique}
+  - i190unique {i190unique}
++ j9unique  …  l193unique (24)
+  - j9unique {j9unique}
+  - j35unique {j35unique}
+  - j61unique {j61unique}
+  - j87unique {j87unique}
+  - j113unique {j113unique}
+  - j139unique {j139unique}
+  - j165unique {j165unique}
+  - j191unique {j191unique}
+  - k10unique {k10unique}
+  - k36unique {k36unique}
+  - k62unique {k62unique}
+  - k88unique {k88unique}
+  - k114unique {k114unique}
+  - k140unique {k140unique}
+  - k166unique {k166unique}
+  - k192unique {k192unique}
+  - l11unique {l11unique}
+  - l37unique {l37unique}
+  - l63unique {l63unique}
+  - l89unique {l89unique}
+  - l115unique {l115unique}
+  - l141unique {l141unique}
+  - l167unique {l167unique}
+  - l193unique {l193unique}
++ m12unique  …  o196unique (24)
+  - m12unique {m12unique}
+  - m38unique {m38unique}
+  - m64unique {m64unique}
+  - m90unique {m90unique}
+  - m116unique {m116unique}
+  - m142unique {m142unique}
+  - m168unique {m168unique}
+  - m194unique {m194unique}
+  - n13unique {n13unique}
+  - n39unique {n39unique}
+  - n65unique {n65unique}
+  - n91unique {n91unique}
+  - n117unique {n117unique}
+  - n143unique {n143unique}
+  - n169unique {n169unique}
+  - n195unique {n195unique}
+  - o14unique {o14unique}
+  - o40unique {o40unique}
+  - o66unique {o66unique}
+  - o92unique {o92unique}
+  - o118unique {o118unique}
+  - o144unique {o144unique}
+  - o170unique {o170unique}
+  - o196unique {o196unique}
++ p15unique  …  r199unique (24)
+  - p15unique {p15unique}
+  - p41unique {p41unique}
+  - p67unique {p67unique}
+  - p93unique {p93unique}
+  - p119unique {p119unique}
+  - p145unique {p145unique}
+  - p171unique {p171unique}
+  - p197unique {p197unique}
+  - q16unique {q16unique}
+  - q42unique {q42unique}
+  - q68unique {q68unique}
+  - q94unique {q94unique}
+  - q120unique {q120unique}
+  - q146unique {q146unique}
+  - q172unique {q172unique}
+  - q198unique {q198unique}
+  - r17unique {r17unique}
+  - r43unique {r43unique}
+  - r69unique {r69unique}
+  - r95unique {r95unique}
+  - r121unique {r121unique}
+  - r147unique {r147unique}
+  - r173unique {r173unique}
+  - r199unique {r199unique}
++ s18unique  …  v73unique (24)
+  - s18unique {s18unique}
+  - s44unique {s44unique}
+  - s70unique {s70unique}
+  - s96unique {s96unique}
+  - s122unique {s122unique}
+  - s148unique {s148unique}
+  - s174unique {s174unique}
+  - t19unique {t19unique}
+  - t45unique {t45unique}
+  - t71unique {t71unique}
+  - t97unique {t97unique}
+  - t123unique {t123unique}
+  - t149unique {t149unique}
+  - t175unique {t175unique}
+  - u20unique {u20unique}
+  - u46unique {u46unique}
+  - u72unique {u72unique}
+  - u98unique {u98unique}
+  - u124unique {u124unique}
+  - u150unique {u150unique}
+  - u176unique {u176unique}
+  - v21unique {v21unique}
+  - v47unique {v47unique}
+  - v73unique {v73unique}
++ v99unique  …  y154unique (24)
+  - v99unique {v99unique}
+  - v125unique {v125unique}
+  - v151unique {v151unique}
+  - v177unique {v177unique}
+  - w22unique {w22unique}
+  - w48unique {w48unique}
+  - w74unique {w74unique}
+  - w100unique {w100unique}
+  - w126unique {w126unique}
+  - w152unique {w152unique}
+  - w178unique {w178unique}
+  - x23unique {x23unique}
+  - x49unique {x49unique}
+  - x75unique {x75unique}
+  - x101unique {x101unique}
+  - x127unique {x127unique}
+  - x153unique {x153unique}
+  - x179unique {x179unique}
+  - y24unique {y24unique}
+  - y50unique {y50unique}
+  - y76unique {y76unique}
+  - y102unique {y102unique}
+  - y128unique {y128unique}
+  - y154unique {y154unique}
++ y180unique  …  z181unique (8)
+  - y180unique {y180unique}
+  - z25unique {z25unique}
+  - z51unique {z51unique}
+  - z77unique {z77unique}
+  - z103unique {z103unique}
+  - z129unique {z129unique}
+  - z155unique {z155unique}
+  - z181unique {z181unique}
+== sec
++ Chorus (7)
+  - Mix {chorus_mix}
+  - Switch {chorus_switch}
+  - Frequency {chorus_frequency}
+  - Feedback {chorus_feedback}
+  - Depth {chorus_depth}
+  - Tempo {chorus_tempo}
+  - Sync {chorus_sync}
++ Compressor (7)
+  - Mix {compressor_mix}
+  - Switch {compressor_switch}
+  - Frequency {compressor_frequency}
+  - Feedback {compressor_feedback}
+  - Depth {compressor_depth}
+  - Tempo {compressor_tempo}
+  - Sync {compressor_sync}
++ Delay (7)
+  - Mix {delay_mix}
+  - Switch {delay_switch}
+  - Frequency {delay_frequency}
+  - Feedback {delay_feedback}
+  - Depth {delay_depth}
+  - Tempo {delay_tempo}
+  - Sync {delay_sync}
++ Distortion (7)
+  - Mix {distortion_mix}
+  - Switch {distortion_switch}
+  - Frequency {distortion_frequency}
+  - Feedback {distortion_feedback}
+  - Depth {distortion_depth}
+  - Tempo {distortion_tempo}
+  - Sync {distortion_sync}
++ Reverb (7)
+  - Mix {reverb_mix}
+  - Switch {reverb_switch}
+  - Frequency {reverb_frequency}
+  - Feedback {reverb_feedback}
+  - Depth {reverb_depth}
+  - Tempo {reverb_tempo}
+  - Sync {reverb_sync}

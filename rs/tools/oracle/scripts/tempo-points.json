@@ -1,0 +1,19 @@
+{ "ops": [
+  { "op": "setTempo", "bpm": 100.0 },
+  { "op": "addTempoPoint", "beat": 4.0, "bpm": 120.0 },
+  { "op": "addTempoPoint", "beat": 8.0, "bpm": 2000.0, "ramp": false },
+  { "op": "addTempoPoint", "beat": 4.0000000001, "bpm": 125.0, "ramp": false },
+  { "op": "addTempoPoint", "beat": 12.0, "bpm": 80.0 },
+  { "op": "addTempoPoint", "beat": 16.0, "bpm": 60.0 },
+  { "op": "setTempoPoint", "index": 3, "beat": 13.0, "bpm": 81.0, "ramp": false },
+  { "op": "moveTempoPoints", "indices": [0, 2, 9], "beatDelta": 0.5, "bpmDelta": -10.0 },
+  { "op": "averageTempoPointsBpm", "indices": [1, 2] },
+  { "op": "averageTempoPointsBpm", "indices": [1] },
+  { "op": "mergeTempoPoints", "indices": [3, 4] },
+  { "op": "mergeTempoPoints", "indices": [0, 1] },
+  { "op": "removeTempoPoints", "indices": [0, 1] },
+  { "op": "removeTempoPoint", "index": 0 },
+  { "op": "setTempoPointsFromClip", "points": [ {"beat": 2.0, "bpm": 110.0}, {"beat": 6.0, "bpm": 115.0, "ramp": false} ], "firstSeconds": 1.1 },
+  { "op": "undo" },
+  { "op": "setTempoPoints", "points": [] }
+] }
