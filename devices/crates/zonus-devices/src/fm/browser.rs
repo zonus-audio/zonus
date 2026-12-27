@@ -223,10 +223,15 @@ mod tests {
     }
 
     fn browser() -> Browser {
-        // Favourites are read from the user's folder: pointed at one of this test's own.
-        let root = std::env::temp_dir().join(format!("zonus-browser-test-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&root);
-        unsafe { std::env::set_var("ZONUS_USER_PRESET_ROOT", &root) };
+        // Favourites are read from the user's folder: pointed at one of these tests' own. Emptied once,
+        // since the tests run side by side; only one of them keeps favourites there.
+        static ROOT: std::sync::Once = std::sync::Once::new();
+        ROOT.call_once(|| {
+            let root =
+                std::env::temp_dir().join(format!("zonus-browser-test-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&root);
+            unsafe { std::env::set_var("ZONUS_USER_PRESET_ROOT", &root) };
+        });
         Browser::new(
             "fmsix",
             vec![

@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
-# The libraries under .deps/ belong to their own workspaces.
-exclude = [".deps"]
+# The libraries under .deps/ belong to their own workspaces; vendor/ holds patched copies of crates.
+exclude = [".deps", "vendor"]
 members = [
     "crates/zonus-agent-protocol",
     "crates/zonus-mcp",
@@ -47,6 +47,8 @@ zonus-ui-testkit = { path = ".deps/zonus-ui/crates/zonus-ui-testkit" }
 # workspace, so this one names it too.
 [patch.crates-io]
 winit-appkit = { path = ".deps/zonus-ui/vendor/winit-appkit" }
+# The fix for RUSTSEC-2026-0724 carried to zbus 5 (vendor/README.md).
+zbus = { path = "vendor/zbus" }
 
 # Dependencies optimised in debug builds too: the app converts and streams audio in real time
 # (rubato, the media crate), which unoptimised runs ten times slower -- a project took 13.5 s to

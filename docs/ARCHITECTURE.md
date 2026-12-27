@@ -208,3 +208,5 @@ and fake plug-ins (`zonus-io-api`, `zonus-plugin-api`).
 - The relevant `docs/*.md` is updated in the same commit as the code.
 - `cargo clippy --workspace --all-targets -- -D warnings` stays clean, and `cargo deny` checks
   licences, bans, sources and advisories (`rs/deny.toml`).
+- `rs/vendor/` holds patched copies of crates (`rs/vendor/README.md`: what, why, when each goes).
+  `cargo deny` does not check them for advisories.

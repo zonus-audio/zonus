@@ -49,6 +49,7 @@ TREES = (
     "rs/crates/",
     "rs/tools/checks/",
     "rs/tools/oracle/src/",
+    "rs/vendor/",
     "resources/icons/lucide/",
     "resources/icons/zonus/",
     "resources/logos/asio/",
