@@ -41,31 +41,13 @@ pub fn audio_settings(dir: Option<&Path>) -> AudioSettings {
     s
 }
 
-/// The engine on the device the settings name, else the default output; silent, with the reason,
-/// when none opens.
+/// The engine on a device ([`open_at_start`]) with the built-in devices, and what went wrong.
 pub fn start_audio(settings: &AudioSettings) -> (Audio, Option<String>) {
     let backends: Vec<std::sync::Arc<dyn zonus_io_api::AudioBackend>> =
         (zonus_audio_io::backends().into_iter())
             .map(std::sync::Arc::from)
             .collect();
-    // The driver the settings name (C++ `deviceType`), else the platform's first.
-    let Some(backend) = audio_settings::backend_for(&backends, &settings.device_type) else {
-        return (
-            Audio::silent(),
-            Some("No audio backend on this system".into()),
-        );
-    };
-    let opened = device_named(backend.as_ref(), &settings.output_device).and_then(|d| {
-        let buffer = u32::try_from(settings.buffer_size_for(&d.name))
-            .ok()
-            .filter(|b| *b > 0);
-        Audio::open(backend.as_ref(), d.clone(), buffer)
-            .or_else(|_| Audio::open(backend.as_ref(), d, None))
-    });
-    let (mut audio, why) = match opened {
-        Ok(a) => (a, None),
-        Err(e) => (Audio::silent(), Some(format!("No audio device: {e}"))),
-    };
+    let (mut audio, why) = open_at_start(&backends, settings);
     // The tracks on as many threads as the settings ask, each in the device's real-time context,
     // and the chains that can be rendered as far ahead as they ask (the build makes the rings).
     if let Err(e) = audio.set_render_threads(settings.render_threads) {
@@ -82,6 +64,46 @@ pub fn start_audio(settings: &AudioSettings) -> (Audio, Option<String>) {
     }
     let _ = audio.use_device_bundles(&bundles);
     (audio, why)
+}
+
+/// The engine on the device the settings name, else on another driver's (an ASIO driver whose
+/// interface is unplugged or held by another program), else on none; and what the status bar says
+/// when it is not the one named. The settings stay as they are: the next start tries it again.
+pub(crate) fn open_at_start(
+    backends: &[std::sync::Arc<dyn zonus_io_api::AudioBackend>],
+    settings: &AudioSettings,
+) -> (Audio, Option<String>) {
+    let open = |backend: &dyn zonus_io_api::AudioBackend| {
+        device_named(backend, &settings.output_device).and_then(|d| {
+            let buffer = u32::try_from(settings.buffer_size_for(&d.name))
+                .ok()
+                .filter(|b| *b > 0);
+            Audio::open(backend, d.clone(), buffer).or_else(|_| Audio::open(backend, d, None))
+        })
+    };
+    // The driver the settings name (C++ `deviceType`), else the platform's first.
+    let Some(chosen) = audio_settings::backend_for(backends, &settings.device_type) else {
+        let why = "No audio backend on this system".into();
+        return (Audio::without_device(), Some(why));
+    };
+    let why = match open(chosen.as_ref()) {
+        Ok(audio) => return (audio, None),
+        Err(e) => e,
+    };
+    // Never one that silences the other programs unasked.
+    let others = backends.iter().filter(|b| {
+        b.kind() != chosen.kind() && b.kind() != zonus_io_api::BackendKind::WasapiExclusive
+    });
+    for other in others {
+        if let Ok(audio) = open(other.as_ref()) {
+            let device = audio.device.as_ref().map_or("", |d| d.name.as_str());
+            let driver = driver_name(other.as_ref());
+            let why = format!("{why}. Playing through {device} ({driver}) instead.");
+            return (audio, Some(why));
+        }
+    }
+    let why = format!("No audio device: {why}");
+    (Audio::without_device(), Some(why))
 }
 
 pub struct ZonusApp {

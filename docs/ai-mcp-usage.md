@@ -66,7 +66,7 @@ Mix checks read the mixer's current clipping latches, from the meter tap selecte
 Play the section you want to check if those meters have not captured it. An empty FX tree is
 reported only when it is enabled and is not the track's default insert chain, because it still
 passes the unprocessed signal from its tap to its return. A MIDI track is reported when it has
-clips but no running instrument and no MIDI output port. This check needs a running audio device.
+clips but no running instrument and no MIDI output port.
 A missing device can still report its saved parameters. For a hosted plug-in the saved values are
 normalised and the live values and ranges use the plug-in's own units.
 

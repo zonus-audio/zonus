@@ -95,6 +95,9 @@ A gesture writes the live value while it moves and commits one undoable edit on 
   the message thread. The callback swaps it in at block start through a command ring, and hands the
   old one back on a second ring, so it is dropped on the message thread, never on the audio thread
   (`zonus-engine/src/live.rs`, `live_callback.rs`).
+- **Without an audio device** a thread asks the callback for blocks at a device's pace and drops the
+  sound (`zonus/src/audio_silent.rs`), because devices exist only in tracks built for a stream and
+  the callback is what takes a stage over: editors open and the transport moves all the same.
 - **Parameter edits** are atomics written in place (`atomic.rs`, the track parameters).
 - **Parallel rendering:** a block's track tasks run as a dependency graph on a worker pool
   (`dag.rs`, `block_plan.rs`, `block_schedule.rs`, `worker_pool.rs`); each track pulls its inputs

@@ -15,6 +15,8 @@ pub const MESSAGE_TIME: Duration = Duration::from_secs(6);
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Readouts {
     pub track: Option<String>,
+    /// The engine runs without an audio device: said in place of the rate and the buffer.
+    pub unheard: bool,
     pub rate: Option<f64>,
     pub buffer: Option<u32>,
     /// 0..1 of the block's time the audio callback took.
@@ -22,18 +24,22 @@ pub struct Readouts {
 }
 
 impl Readouts {
-    /// "Track: Vox       SR: 48000 Hz       Buffer: 512       CPU: 3%".
+    /// "Track: Vox       SR: 48000 Hz       Buffer: 512       CPU: 3%", or
+    /// "Track: Vox       No audio device       CPU: 3%".
     pub fn text(&self) -> String {
         let dash = || "-".to_string();
         let gap = "       ";
+        let rate = (self.rate.filter(|r| *r > 0.0))
+            .map_or_else(dash, |r| format!("{} Hz", r.round() as i64));
+        let buffer = (self.buffer.filter(|b| *b > 0)).map_or_else(dash, |b| b.to_string());
+        let device = if self.unheard {
+            "No audio device".to_string()
+        } else {
+            format!("SR: {rate}{gap}Buffer: {buffer}")
+        };
         format!(
-            "Track: {}{gap}SR: {}{gap}Buffer: {}{gap}CPU: {}",
+            "Track: {}{gap}{device}{gap}CPU: {}",
             self.track.clone().unwrap_or_else(dash),
-            (self.rate.filter(|r| *r > 0.0))
-                .map_or_else(dash, |r| format!("{} Hz", r.round() as i64)),
-            self.buffer
-                .filter(|b| *b > 0)
-                .map_or_else(dash, |b| b.to_string()),
             self.cpu.map_or_else(dash, cpu_percent),
         )
     }

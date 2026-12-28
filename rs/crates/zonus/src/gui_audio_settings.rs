@@ -561,8 +561,15 @@ impl ZonusApp {
         let Some(backend) = self.backend() else {
             return;
         };
+        // The running device's own driver, to fall back to: another one does not know it.
+        let running_on = self.audio.device.as_ref().map(|d| d.backend);
+        let previous = (self.io().audio.iter())
+            .find(|b| Some(b.kind()) == running_on)
+            .unwrap_or(&backend)
+            .clone();
         // The project is rebuilt for the new rate and block after the satellites (`reroute`).
-        match self.audio.reopen(backend.as_ref(), device, buffer, rate) {
+        let (new, previous) = (backend.as_ref(), previous.as_ref());
+        match self.audio.reopen(new, previous, device, buffer, rate) {
             Err(e) => self.settings_ui.audio.error = e,
             Ok(_) if warning.is_some() => self.pending_status = warning,
             Ok(_) => {}

@@ -26,6 +26,7 @@ impl ZonusApp {
             track: (self.view.selected_track())
                 .filter(|t| p.track_box(*t).is_some())
                 .map(|t| p.track_name(t)),
+            unheard: self.audio.is_unheard(),
             rate: config.map(|c| f64::from(c.sample_rate)),
             buffer: config.map(|c| c.max_frames),
             // Measured while a device runs the engine (lane A2's `cpu_load`).

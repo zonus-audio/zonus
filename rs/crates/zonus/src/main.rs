@@ -24,6 +24,7 @@
 
 mod agent_endpoint;
 mod audio;
+mod audio_silent;
 mod console;
 mod gui;
 mod icon;

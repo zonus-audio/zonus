@@ -15,6 +15,8 @@ use zonus_media::source::ReadAhead;
 use zonus_model::project::Project;
 use zonus_plugin_host::clap::ClapLibrary;
 
+use crate::audio_silent::{HostClock, SilentStream};
+
 /// The rate a project opens at when no device runs.
 pub const FALLBACK_RATE: f64 = 48000.0;
 
@@ -128,7 +130,8 @@ fn performance_cores() -> usize {
 }
 
 impl Audio {
-    /// The engine with no device: its transport answers, nothing plays.
+    /// The engine with no stream: its transport answers, nothing is built and nothing plays (a
+    /// picture of the window needs no more; the app runs [`without_device`](Self::without_device)).
     pub fn silent() -> Self {
         let (_, handle) = split(Engine::new(Arc::new(Transport::new())));
         Self {
@@ -142,6 +145,27 @@ impl Audio {
             device_theme: default_device_theme(),
             render_threads: 1,
             anticipation_ms: 0,
+        }
+    }
+
+    /// The engine with no device on a stream nobody hears ([`SilentStream`]), so the project's
+    /// devices run, their editors open and the transport moves.
+    pub fn without_device() -> Self {
+        let mut audio = Self::silent();
+        audio.run_silently();
+        audio
+    }
+
+    /// The engine moved to the silent stream, no device open. The caller rebuilds the project.
+    fn run_silently(&mut self) {
+        self.device = None;
+        self.config = None;
+        let opened = self.handle.reopen_with(&mut self.stream, |callback| {
+            let rate = FALLBACK_RATE as u32;
+            Ok(Box::new(SilentStream::open(callback, rate, host_clock())))
+        });
+        if let Err(e) = opened.and_then(|_| self.apply_render_threads()) {
+            eprintln!("zonus: the engine does not run without a device: {e}");
         }
     }
 
@@ -225,11 +249,13 @@ impl Audio {
     /// The running engine moved to `device` at `rate` (else its current one) and `buffer` frames
     /// (else its own), every channel open: the same engine, so the transport, the tracks and the
     /// devices stay (lane A2's `EngineHandle::reopen`). The caller rebuilds the project for the new
-    /// block. When the new device will not open, the one before is opened again, as C++ fell
-    /// back, and the reason is returned.
+    /// block. When the new device will not open, the one before is opened again on `previous`, the
+    /// backend it came from (another driver does not know it), as C++ fell back, and the reason is
+    /// returned; when that will not open either, the engine runs with no device.
     pub fn reopen(
         &mut self,
         backend: &dyn AudioBackend,
+        previous: &dyn AudioBackend,
         device: DeviceInfo,
         buffer: Option<u32>,
         rate: Option<u32>,
@@ -247,23 +273,20 @@ impl Audio {
             }
             Err(e) => {
                 let why = format!("{}: {e}", device.name);
-                if let Some(before) = self.device.clone() {
+                let again = self.device.clone().and_then(|before| {
                     let buffer = self.config.as_ref().map(|c| c.max_frames);
                     let rate = self.config.as_ref().map(|c| c.sample_rate);
                     let config = stream_config(&before, buffer, rate);
-                    match self
-                        .handle
-                        .reopen(&mut self.stream, backend, &before.id, &config)
-                    {
-                        Ok(active) => {
-                            self.config = Some(active);
-                            let _ = self.apply_render_threads();
-                        }
-                        Err(_) => {
-                            self.device = None;
-                            self.config = None;
-                        }
+                    self.handle
+                        .reopen(&mut self.stream, previous, &before.id, &config)
+                        .ok()
+                });
+                match again {
+                    Some(active) => {
+                        self.config = Some(active);
+                        let _ = self.apply_render_threads();
                     }
+                    None => self.run_silently(),
                 }
                 Err(why)
             }
@@ -364,9 +387,14 @@ impl Audio {
         }));
     }
 
-    /// A device stream runs the engine.
+    /// A stream runs the engine: a device's, or the silent one.
     pub fn is_running(&self) -> bool {
         self.stream.is_some()
+    }
+
+    /// The engine runs, on no device: nothing it plays is heard.
+    pub fn is_unheard(&self) -> bool {
+        self.stream.is_some() && self.device.is_none()
     }
 
     /// The rate projects open at: the device's, or `FALLBACK_RATE` without one.
@@ -377,7 +405,7 @@ impl Audio {
     }
 
     /// `project` built into tracks and handed to the engine, with its maps; returns where its
-    /// content ends, in samples. Without a device only the transport's maps follow it.
+    /// content ends, in samples. Without a stream only the transport's maps follow it.
     pub fn load(&mut self, project: &mut Project) -> Result<i64, String> {
         self.attach_devices(project);
         if self.stream.is_none() {
@@ -391,7 +419,7 @@ impl Audio {
     }
 
     /// One tick of the background stretch renders around `playhead`; how many landed (the project
-    /// is then rebuilt). Nothing without a device: nothing is built to stretch.
+    /// is then rebuilt). Nothing without a stream: nothing is built to stretch.
     pub fn pump_stretches(&mut self, project: &Project, playhead: i64) -> usize {
         if self.stream.is_none() {
             return 0;
@@ -410,6 +438,18 @@ impl Drop for Audio {
         self.handle.transport().stop();
         if let Some(s) = &mut self.stream {
             s.stop();
+        }
+    }
+}
+
+/// The clock the MIDI ports stamp their events with, read through a backend of its own; where the
+/// system has none, no event is stamped either, and the time since now serves.
+fn host_clock() -> HostClock {
+    match zonus_midi_io::backends().into_iter().next() {
+        Some(midi) => Box::new(move || midi.host_time_ns()),
+        None => {
+            let started = std::time::Instant::now();
+            Box::new(move || started.elapsed().as_nanos() as u64)
         }
     }
 }

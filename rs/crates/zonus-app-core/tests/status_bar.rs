@@ -11,6 +11,7 @@ use zonus_app_core::status_bar::{
 fn the_read_outs_say_dash_for_what_is_not_known() {
     let known = Readouts {
         track: Some("Vox".into()),
+        unheard: false,
         rate: Some(48000.0),
         buffer: Some(512),
         cpu: Some(0.034),
@@ -22,6 +23,14 @@ fn the_read_outs_say_dash_for_what_is_not_known() {
     assert_eq!(
         Readouts::default().text(),
         "Track: -       SR: -       Buffer: -       CPU: -"
+    );
+    let unheard = Readouts {
+        unheard: true,
+        ..known
+    };
+    assert_eq!(
+        unheard.text(),
+        "Track: Vox       No audio device       CPU: 3%"
     );
 }
 
