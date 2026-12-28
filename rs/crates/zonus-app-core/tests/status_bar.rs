@@ -4,7 +4,8 @@
 use std::time::{Duration, Instant};
 
 use zonus_app_core::status_bar::{
-    AGENT_ACTIVE_TIME, AgentStatus, MESSAGE_TIME, Readouts, StatusBar, Work, macro_text, work,
+    AGENT_ACTIVE_TIME, AgentStatus, CPU_INTERVAL, CpuReadout, MESSAGE_TIME, Readouts, StatusBar,
+    Work, cpu_percent, macro_text, work,
 };
 
 #[test]
@@ -18,7 +19,7 @@ fn the_read_outs_say_dash_for_what_is_not_known() {
     };
     assert_eq!(
         known.text(),
-        "Track: Vox       SR: 48000 Hz       Buffer: 512       CPU: 3%"
+        "Track: Vox       SR: 48000 Hz       Buffer: 512       CPU: \u{2007}\u{2007}3%"
     );
     assert_eq!(
         Readouts::default().text(),
@@ -30,8 +31,30 @@ fn the_read_outs_say_dash_for_what_is_not_known() {
     };
     assert_eq!(
         unheard.text(),
-        "Track: Vox       No audio device       CPU: 3%"
+        "Track: Vox       No audio device       CPU: \u{2007}\u{2007}3%"
     );
+}
+
+#[test]
+fn the_cpu_load_is_read_twice_a_second_and_at_once_when_the_engine_starts_or_stops() {
+    assert_eq!(cpu_percent(0.09), "\u{2007}\u{2007}9%");
+    assert_eq!(cpu_percent(0.10), "\u{2007}10%");
+    assert_eq!(cpu_percent(1.0), "100%");
+
+    let t0 = Instant::now();
+    let ms = |n| t0 + Duration::from_millis(n);
+    let mut cpu = CpuReadout::default();
+    assert_eq!((cpu.load(), cpu.next()), (None, None));
+    cpu.follow(Some(0.1), t0);
+    assert_eq!(cpu.next(), Some(t0 + CPU_INTERVAL));
+    cpu.follow(Some(0.2), ms(499));
+    assert_eq!(cpu.load(), Some(0.1), "too soon");
+    cpu.follow(Some(0.3), ms(500));
+    assert_eq!(cpu.load(), Some(0.3));
+    cpu.follow(None, ms(510));
+    assert_eq!((cpu.load(), cpu.next()), (None, None), "stopped");
+    cpu.follow(Some(0.4), ms(520));
+    assert_eq!(cpu.load(), Some(0.4), "started");
 }
 
 #[test]

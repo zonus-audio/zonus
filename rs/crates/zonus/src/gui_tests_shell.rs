@@ -298,14 +298,18 @@ fn an_opened_project_plays_and_the_readouts_follow_the_transport() {
         "a paused Play pulses"
     );
     f.command(commands::TRANSPORT_STOP);
-    // Stopped, it is followed only while the meters fall, and then not at all -- once the
-    // status bar's report ("Opened ...") has gone, which wakes the app when it expires.
+    // Stopped, it is followed only while the meters fall, and then the CPU load alone is read
+    // again -- once the status bar's report ("Opened ...") has gone, which wakes the app when it expires.
     let now = Instant::now() + zonus_app_core::status_bar::MESSAGE_TIME;
     let wakes = (0..200)
-        .take_while(|_| f.app.idle(&mut f.h.ui, now).is_some())
+        .take_while(|_| f.app.idle(&mut f.h.ui, now) == Some(now + READOUT_INTERVAL))
         .count();
     assert!(wakes < 200, "the meters come to rest after {wakes} frames");
-    assert_eq!(f.app.idle(&mut f.h.ui, now), None, "a still one is not");
+    assert_eq!(
+        f.app.idle(&mut f.h.ui, now),
+        Some(now + zonus_app_core::status_bar::CPU_INTERVAL),
+        "a still one is not"
+    );
 
     // Loop from the menu ticks, and the project keeps the region.
     assert!(!transport_menu_ticks(&mut f, "Loop / Cycle"));

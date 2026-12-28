@@ -29,11 +29,7 @@ impl ZonusApp {
             unheard: self.audio.is_unheard(),
             rate: config.map(|c| f64::from(c.sample_rate)),
             buffer: config.map(|c| c.max_frames),
-            // Measured while a device runs the engine (lane A2's `cpu_load`).
-            cpu: self
-                .audio
-                .is_running()
-                .then(|| self.audio.handle.cpu_load()),
+            cpu: self.cpu.load(),
         };
         let library = self.arrangement.spectral.library();
         let work = work(
