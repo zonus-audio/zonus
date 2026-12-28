@@ -5346,7 +5346,7 @@ version = "0.28.1"
 
 [[package]]
 name = "zonus-ui"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "accesskit",
  "fontique",
@@ -5360,7 +5360,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-ui-testkit"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "accesskit_consumer",
  "png",
@@ -5369,7 +5369,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-ui-wgpu"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "bytemuck",
  "pollster",
@@ -5380,7 +5380,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-ui-winit"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "accesskit",
  "accesskit_macos",

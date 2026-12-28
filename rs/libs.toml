@@ -18,8 +18,8 @@ rev = "7d897c8cc599cdb4af103e47f8e946b88ea79d67"
 
 [zonus-ui]
 url = "https://github.com/zonus-audio/zonus-ui.git"
-tag = "v0.67.9"
-rev = "dc038e21f6f5fe1920aab8ec0d25cfe1bc440441"
+tag = "v0.68.0"
+rev = "887505eca24125721dae130c45e69ebf8a4c702b"
 
 [zonus-device-sdk]
 url = "https://github.com/zonus-audio/zonus-device-sdk.git"
