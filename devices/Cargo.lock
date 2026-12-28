@@ -2518,7 +2518,7 @@ version = "0.28.1"
 
 [[package]]
 name = "zonus-ui"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "accesskit",
  "fontique",
@@ -2532,7 +2532,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-ui-baseview"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "baseview",
  "keyboard-types",
@@ -2547,7 +2547,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-ui-raster"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "swash",
  "zonus-ui",
@@ -2555,7 +2555,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-ui-wgpu"
-version = "0.67.9"
+version = "0.68.0"
 dependencies = [
  "bytemuck",
  "pollster",
