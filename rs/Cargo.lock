@@ -654,7 +654,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "checks"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "serde_json",
  "zbus",
@@ -2281,7 +2281,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "oracle"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "zip",
  "zonus-box",
@@ -5123,7 +5123,7 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zonus"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "embed-resource",
  "getrandom",
@@ -5152,7 +5152,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-agent-protocol"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "schemars",
  "serde",
@@ -5162,7 +5162,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-app-core"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "realfft",
  "serde_json",
@@ -5178,7 +5178,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-app-ui"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "zonus-app-core",
  "zonus-theme",
@@ -5203,7 +5203,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-box"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -5224,7 +5224,7 @@ version = "0.28.1"
 
 [[package]]
 name = "zonus-device-chain"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "zonus-plugin-api",
  "zonus-plugin-host",
@@ -5239,7 +5239,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-engine"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "arc-swap",
  "libc",
@@ -5269,7 +5269,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-mcp"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "rmcp",
  "schemars",
@@ -5308,7 +5308,7 @@ dependencies = [
 
 [[package]]
 name = "zonus-model"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 dependencies = [
  "zip",
  "zonus-box",

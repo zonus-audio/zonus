@@ -4,7 +4,7 @@ A free, open source digital audio workstation (DAW) for **macOS, Linux and Windo
 edits and mixes audio and MIDI in one window. Built in **Rust**, on its own GUI toolkit, audio I/O
 and plug-in host. The website is [zonus.eu](https://zonus.eu).
 
-> **Status: 1.0.0-beta.1 is being prepared**, the first public version. Zonus records audio and MIDI
+> **Status: public beta** ([download](https://zonus.eu)). Zonus records audio and MIDI
 > (loop-record with takes → comping), edits audio clips non-destructively with a Smart Tool and MIDI
 > clips in a piano roll, and hosts VST3, LV2, CLAP, AU (macOS) and JSFX plugins
 > alongside its own 50 devices on a recursive serial/parallel FX graph. It has
@@ -105,7 +105,7 @@ Started by hand, the workflow is a rehearsal: the same files, kept as the artifa
 
 The version is **`MAJOR.MINOR.PATCH`**, with a suffix such as `-beta.1` before a stable version
 (shown in **Help → About**). It is set by hand in `rs/Cargo.toml` (`[workspace.package] version`). The
-first public version is **1.0.0-beta.1**.
+first public version was **1.0.0-beta.1**.
 
 ## Project layout
 
