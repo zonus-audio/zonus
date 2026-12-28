@@ -11,7 +11,9 @@
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
-use zonus_io_api::{ActiveConfig, AudioBackend, AudioStream, DeviceId, StreamConfig};
+use zonus_io_api::{
+    ActiveConfig, AudioBackend, AudioCallback, AudioStream, DeviceId, IoResult, StreamConfig,
+};
 
 use crate::live_callback::{EngineCallback, EngineHandle};
 
@@ -36,15 +38,22 @@ impl EngineHandle {
         device: &DeviceId,
         config: &StreamConfig,
     ) -> Result<ActiveConfig, String> {
+        self.reopen_with(stream, |callback| backend.open(device, config, callback))
+    }
+
+    /// [`reopen`](Self::reopen) onto the stream `open` makes with the callback it is given.
+    pub fn reopen_with(
+        &mut self,
+        stream: &mut Option<Box<dyn AudioStream>>,
+        open: impl FnOnce(Box<dyn AudioCallback>) -> IoResult<Box<dyn AudioStream>>,
+    ) -> Result<ActiveConfig, String> {
         let old_rate = self.shape().sample_rate();
         let old_pos = self.transport().position();
         if let Some(mut s) = stream.take() {
             s.stop();
         }
         let callback = self.stream_callback();
-        let mut s = backend
-            .open(device, config, Box::new(callback))
-            .map_err(|e| e.to_string())?;
+        let mut s = open(Box::new(callback)).map_err(|e| e.to_string())?;
         let active = s.config();
         // The position in seconds: a sample count means nothing without its rate.
         let new_rate = f64::from(active.sample_rate);

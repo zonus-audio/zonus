@@ -382,6 +382,8 @@ mod clip_audio;
 
 #[path = "gui_tests_devices.rs"]
 mod devices;
+#[path = "gui_tests_no_device.rs"]
+mod no_device;
 
 #[path = "gui_tests_freeze_undo.rs"]
 mod freeze_undo;

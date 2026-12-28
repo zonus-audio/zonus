@@ -167,3 +167,32 @@ fn a_long_report_ends_in_an_ellipsis_and_a_short_one_is_whole() {
 fn shown_message_scene(f: &mut Fixture) -> Option<String> {
     shown(f).message
 }
+
+/// The figure spaces before a short CPU load are as wide as the digits they stand for.
+#[test]
+fn the_bar_is_as_wide_at_any_cpu_load() {
+    let mut f = Fixture::new();
+    let bar = f.app.views[0].1.status_bar().expect("the bar");
+    let mut width = |cpu: f32| {
+        let readouts = zonus_app_core::status_bar::Readouts {
+            cpu: Some(cpu),
+            ..Default::default()
+        };
+        let scene = StatusScene {
+            readouts: readouts.text(),
+            ..Default::default()
+        };
+        (f.h.ui)
+            .with_widget::<zonus_app_ui::status_bar_view::StatusBarView, _>(bar, |b, ctx| {
+                b.set_scene(ctx, scene);
+                b.readouts_width()
+            })
+            .expect("a status bar widget")
+    };
+    let widths = [0.01, 0.09, 0.10, 0.99, 1.0].map(&mut width);
+    println!("{widths:?}");
+    assert!(
+        widths.iter().all(|w| (w - widths[4]).abs() < 0.05),
+        "{widths:?}"
+    );
+}

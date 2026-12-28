@@ -15,6 +15,8 @@ pub const MESSAGE_TIME: Duration = Duration::from_secs(6);
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Readouts {
     pub track: Option<String>,
+    /// The engine runs without an audio device: said in place of the rate and the buffer.
+    pub unheard: bool,
     pub rate: Option<f64>,
     pub buffer: Option<u32>,
     /// 0..1 of the block's time the audio callback took.
@@ -22,26 +24,65 @@ pub struct Readouts {
 }
 
 impl Readouts {
-    /// "Track: Vox       SR: 48000 Hz       Buffer: 512       CPU: 3%".
+    /// "Track: Vox       SR: 48000 Hz       Buffer: 512       CPU: 3%", or
+    /// "Track: Vox       No audio device       CPU: 3%".
     pub fn text(&self) -> String {
         let dash = || "-".to_string();
         let gap = "       ";
+        let rate = (self.rate.filter(|r| *r > 0.0))
+            .map_or_else(dash, |r| format!("{} Hz", r.round() as i64));
+        let buffer = (self.buffer.filter(|b| *b > 0)).map_or_else(dash, |b| b.to_string());
+        let device = if self.unheard {
+            "No audio device".to_string()
+        } else {
+            format!("SR: {rate}{gap}Buffer: {buffer}")
+        };
         format!(
-            "Track: {}{gap}SR: {}{gap}Buffer: {}{gap}CPU: {}",
+            "Track: {}{gap}{device}{gap}CPU: {}",
             self.track.clone().unwrap_or_else(dash),
-            (self.rate.filter(|r| *r > 0.0))
-                .map_or_else(dash, |r| format!("{} Hz", r.round() as i64)),
-            self.buffer
-                .filter(|b| *b > 0)
-                .map_or_else(dash, |b| b.to_string()),
             self.cpu.map_or_else(dash, cpu_percent),
         )
     }
 }
 
-/// The callback's load as the status bar and the toolbar's CPU read-out say it: "3%".
+/// How often the CPU load shown is read again: faster, its last digit only flickers.
+pub const CPU_INTERVAL: Duration = Duration::from_millis(500);
+
+/// The callback's load as the status bar and the toolbar's CPU read-out say it: "3%", always three
+/// digits wide, so nothing moves from 9 to 10 or from 99 to 100. The missing digits are figure
+/// spaces, each as wide as a tabular digit.
 pub fn cpu_percent(load: f32) -> String {
-    format!("{}%", (load * 100.0).round() as i64)
+    let digits = ((load * 100.0).round() as i64).to_string();
+    let blank = "\u{2007}".repeat(3usize.saturating_sub(digits.len()));
+    format!("{blank}{digits}%")
+}
+
+/// The CPU load as it is shown: the engine's, read again every [`CPU_INTERVAL`].
+#[derive(Clone, Copy, Debug, Default)]
+pub struct CpuReadout {
+    shown: Option<f32>,
+    read: Option<Instant>,
+}
+
+impl CpuReadout {
+    /// `load` is the engine's now, None when it does not run: taken when the reading shown is
+    /// old enough, and at once when the engine started or stopped.
+    pub fn follow(&mut self, load: Option<f32>, now: Instant) {
+        let due = self.read.is_none_or(|at| now >= at + CPU_INTERVAL);
+        if due || load.is_some() != self.shown.is_some() {
+            self.shown = load;
+            self.read = Some(now);
+        }
+    }
+
+    pub fn load(&self) -> Option<f32> {
+        self.shown
+    }
+
+    /// When to read again, while the engine runs.
+    pub fn next(&self) -> Option<Instant> {
+        self.shown.and(self.read).map(|at| at + CPU_INTERVAL)
+    }
 }
 
 /// The background work shown: a count and how far the work in hand is (None: not known).

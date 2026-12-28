@@ -82,6 +82,11 @@ impl StatusBarView {
         &self.scene
     }
 
+    /// How wide the read-outs are drawn.
+    pub fn readouts_width(&self) -> f32 {
+        self.readouts.as_ref().map_or(0.0, TextLayout::width)
+    }
+
     /// The report as it is drawn: whole, or shortened to the room it has with an ellipsis.
     pub fn shown_message(&self) -> &str {
         &self.fitted

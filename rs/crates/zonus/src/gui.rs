@@ -41,31 +41,13 @@ pub fn audio_settings(dir: Option<&Path>) -> AudioSettings {
     s
 }
 
-/// The engine on the device the settings name, else the default output; silent, with the reason,
-/// when none opens.
+/// The engine on a device ([`open_at_start`]) with the built-in devices, and what went wrong.
 pub fn start_audio(settings: &AudioSettings) -> (Audio, Option<String>) {
     let backends: Vec<std::sync::Arc<dyn zonus_io_api::AudioBackend>> =
         (zonus_audio_io::backends().into_iter())
             .map(std::sync::Arc::from)
             .collect();
-    // The driver the settings name (C++ `deviceType`), else the platform's first.
-    let Some(backend) = audio_settings::backend_for(&backends, &settings.device_type) else {
-        return (
-            Audio::silent(),
-            Some("No audio backend on this system".into()),
-        );
-    };
-    let opened = device_named(backend.as_ref(), &settings.output_device).and_then(|d| {
-        let buffer = u32::try_from(settings.buffer_size_for(&d.name))
-            .ok()
-            .filter(|b| *b > 0);
-        Audio::open(backend.as_ref(), d.clone(), buffer)
-            .or_else(|_| Audio::open(backend.as_ref(), d, None))
-    });
-    let (mut audio, why) = match opened {
-        Ok(a) => (a, None),
-        Err(e) => (Audio::silent(), Some(format!("No audio device: {e}"))),
-    };
+    let (mut audio, why) = open_at_start(&backends, settings);
     // The tracks on as many threads as the settings ask, each in the device's real-time context,
     // and the chains that can be rendered as far ahead as they ask (the build makes the rings).
     if let Err(e) = audio.set_render_threads(settings.render_threads) {
@@ -84,6 +66,46 @@ pub fn start_audio(settings: &AudioSettings) -> (Audio, Option<String>) {
     (audio, why)
 }
 
+/// The engine on the device the settings name, else on another driver's (an ASIO driver whose
+/// interface is unplugged or held by another program), else on none; and what the status bar says
+/// when it is not the one named. The settings stay as they are: the next start tries it again.
+pub(crate) fn open_at_start(
+    backends: &[std::sync::Arc<dyn zonus_io_api::AudioBackend>],
+    settings: &AudioSettings,
+) -> (Audio, Option<String>) {
+    let open = |backend: &dyn zonus_io_api::AudioBackend| {
+        device_named(backend, &settings.output_device).and_then(|d| {
+            let buffer = u32::try_from(settings.buffer_size_for(&d.name))
+                .ok()
+                .filter(|b| *b > 0);
+            Audio::open(backend, d.clone(), buffer).or_else(|_| Audio::open(backend, d, None))
+        })
+    };
+    // The driver the settings name (C++ `deviceType`), else the platform's first.
+    let Some(chosen) = audio_settings::backend_for(backends, &settings.device_type) else {
+        let why = "No audio backend on this system".into();
+        return (Audio::without_device(), Some(why));
+    };
+    let why = match open(chosen.as_ref()) {
+        Ok(audio) => return (audio, None),
+        Err(e) => e,
+    };
+    // Never one that silences the other programs unasked.
+    let others = backends.iter().filter(|b| {
+        b.kind() != chosen.kind() && b.kind() != zonus_io_api::BackendKind::WasapiExclusive
+    });
+    for other in others {
+        if let Ok(audio) = open(other.as_ref()) {
+            let device = audio.device.as_ref().map_or("", |d| d.name.as_str());
+            let driver = driver_name(other.as_ref());
+            let why = format!("{why}. Playing through {device} ({driver}) instead.");
+            return (audio, Some(why));
+        }
+    }
+    let why = format!("No audio device: {why}");
+    (Audio::without_device(), Some(why))
+}
+
 pub struct ZonusApp {
     model: ShellModel,
     ctx: NameContext,
@@ -98,6 +120,8 @@ pub struct ZonusApp {
     pub(crate) audio_settings: AudioSettings,
     /// Whether the satellite inputs are open: only while a track wants input (`gui_input_need`).
     inputs_wanted: bool,
+    /// The CPU load the status bar and the toolbar show.
+    cpu: zonus_app_core::status_bar::CpuReadout,
     /// What the status bar says once the windows are open (the device that did not open).
     pending_status: Option<String>,
     pub(crate) view: ViewState,
@@ -255,6 +279,7 @@ impl ZonusApp {
             session,
             audio_settings,
             inputs_wanted: false,
+            cpu: Default::default(),
             pending_status: None,
             view: ViewState::default(),
             follow: Default::default(),
@@ -377,6 +402,12 @@ impl ZonusApp {
         }
     }
 
+    /// The CPU load shown, measured while a stream runs the engine (lane A2's `cpu_load`).
+    fn follow_cpu(&mut self, now: Instant) {
+        let load = (self.audio.is_running()).then(|| self.audio.handle.cpu_load());
+        self.cpu.follow(load, now);
+    }
+
     /// The toolbars' readouts from the transport and the device, and the status bar's.
     fn refresh_readouts(&mut self, ui: &mut Ui) {
         let t = self.audio.transport().clone();
@@ -387,10 +418,9 @@ impl ZonusApp {
                 f64::from(c.sample_rate),
             )
         });
-        let cpu = (self.audio.is_running()).then(|| {
-            let load = self.audio.handle.cpu_load();
-            format!("CPU {}", zonus_app_core::status_bar::cpu_percent(load))
-        });
+        self.follow_cpu(Instant::now());
+        let cpu = (self.cpu.load())
+            .map(|load| format!("CPU {}", zonus_app_core::status_bar::cpu_percent(load)));
         let text = |w: &str| match w {
             "transport.position" => Some(tc::position_text(&t)),
             "transport.tempo" => Some(tc::tempo_text(&t)),
@@ -414,9 +444,11 @@ impl ZonusApp {
     }
 
     /// Before the loop sleeps: the engine's leftovers freed, the readouts brought up to date, and
-    /// while the transport runs a wake-up for the next reading.
+    /// while the transport runs a wake-up for the next reading (for the CPU load's while the engine
+    /// does).
     pub fn idle(&mut self, ui: &mut Ui, now: Instant) -> Option<Instant> {
         self.audio.collect();
+        self.follow_cpu(now);
         self.refresh_readouts(ui);
         self.tick_playhead = None;
         self.tick_playhead = Some(self.playhead_seconds());
@@ -437,6 +469,7 @@ impl ZonusApp {
             .chain(lamp)
             .chain(perf)
             .chain(self.status_bar.expires(now))
+            .chain(self.cpu.next())
             .chain(self.agent_activity_expires(now))
             .chain(self.paused_pulse.next_flip(paused))
             .min()
